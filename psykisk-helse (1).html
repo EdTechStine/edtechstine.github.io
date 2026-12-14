@@ -1,0 +1,684 @@
+<!DOCTYPE html>
+<html lang="nb">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Psykiske lidelser og diagnoser – interaktiv intro</title>
+<meta name="claude:search" content="Interaktiv gjennomgang om psykisk helse for klasserommet, med elleve sider. Elevene trykker på et tre med råd for god psykisk helse, stemmer over hva som løfter eller tynger, snur kort med begreper og leser et dikt som får motsatt budskap baklengs. Flate tegnede illustrasjoner i grønt og gult.">
+<style>
+:root{
+  --teal:#1f7a78;--teal-soft:#d8eeec;--amber:#e3a024;--amber-soft:#fbefd4;--coral:#e0644f;--coral-soft:#fbe1db;--safe:#3f8f5a;--safe-soft:#dcefe2;
+  --bg:#f7f4ee;--card:#ffffff;--ink:#1f2a2e;--muted:#5d6b70;--line:#e3ddd2;--shadow:0 6px 24px rgba(31,42,46,.10);
+  --serif:Georgia,"Iowan Old Style","Palatino Linotype",Palatino,"Times New Roman",serif;
+  --sans:"Segoe UI",system-ui,-apple-system,Roboto,"Helvetica Neue",Arial,sans-serif;
+  box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --teal:#4fb3ae;--teal-soft:#183736;--amber:#f0b84a;--amber-soft:#3a2f17;--coral:#f08a76;--coral-soft:#3d2420;--safe:#6cc08a;--safe-soft:#1b3424;
+  --bg:#141a1c;--card:#1e2629;--ink:#eef2f1;--muted:#a3b0b3;--line:#2f3a3d;--shadow:0 6px 24px rgba(0,0,0,.4);}}
+:root[data-theme="dark"]{
+  --teal:#4fb3ae;--teal-soft:#183736;--amber:#f0b84a;--amber-soft:#3a2f17;--coral:#f08a76;--coral-soft:#3d2420;--safe:#6cc08a;--safe-soft:#1b3424;
+  --bg:#141a1c;--card:#1e2629;--ink:#eef2f1;--muted:#a3b0b3;--line:#2f3a3d;--shadow:0 6px 24px rgba(0,0,0,.4);}
+*,*::before,*::after{box-sizing:border-box}
+html{height:100%;scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;height:100vh;height:100dvh;max-height:100%;background:var(--bg);color:var(--ink);font-family:var(--sans);font-size:18px;line-height:1.45;display:flex;flex-direction:column;overflow:hidden}
+img{max-width:100%;display:block}
+button{font:inherit;color:inherit;cursor:pointer}
+h1,h2,h3{font-family:var(--serif);font-weight:600;line-height:1.12;margin:0 0 .4em}
+h1{font-size:clamp(2rem,5vw,3.6rem)}
+h2{font-size:clamp(1.6rem,3.6vw,2.6rem)}
+h3{font-size:1.2rem}
+.lead{color:var(--muted);font-size:1.1rem;margin:0 0 1rem}
+/* topbar */
+.topbar{display:flex;align-items:center;gap:.75rem;padding:.6rem 1rem;border-bottom:1px solid var(--line);background:var(--card)}
+.brand{font-family:var(--serif);font-weight:700;color:var(--teal);white-space:nowrap}
+.brand span{color:var(--muted);font-weight:400;font-family:var(--sans);font-size:.85rem;margin-left:.4rem}
+.dots{display:flex;gap:6px;margin:0 auto;flex-wrap:wrap;justify-content:center}
+.dot{width:12px;height:12px;border-radius:50%;border:2px solid var(--teal);background:transparent;padding:0}
+.dot.on{background:var(--teal)}
+.dot.seen{background:var(--teal-soft)}
+.iconbtn{width:38px;height:38px;border-radius:50%;border:1px solid var(--line);background:var(--bg);display:grid;place-items:center;font-size:1.1rem;flex:none}
+.iconbtn:hover{border-color:var(--teal);color:var(--teal)}
+/* stage */
+main{flex:1;position:relative;overflow:hidden}
+.slide{position:absolute;inset:0;overflow-y:auto;padding:clamp(.9rem,2.5vw,2rem) clamp(1rem,3vw,2rem);display:none}
+.slide.on{display:block;animation:in .35s ease}
+@keyframes in{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.wrap{width:100%;max-width:1040px;margin:0 auto;min-height:100%;display:flex;flex-direction:column;justify-content:safe center}
+.split{display:grid;grid-template-columns:1fr 1fr;gap:clamp(1rem,3vw,2.5rem);align-items:center}
+.card{background:var(--card);border-radius:18px;box-shadow:var(--shadow);padding:1.25rem 1.4rem;border:1px solid var(--line)}
+.photo{border-radius:18px;overflow:hidden;box-shadow:var(--shadow)}
+.photo img{width:100%;height:100%;object-fit:cover}
+.btn{display:inline-flex;align-items:center;gap:.5rem;padding:.65rem 1.1rem;border-radius:999px;border:2px solid var(--teal);background:var(--teal);color:#fff;font-weight:600;text-decoration:none;margin:.3rem .4rem .3rem 0}
+.btn.ghost{background:transparent;color:var(--teal)}
+.btn:hover{filter:brightness(1.08)}
+.tag{display:inline-block;font-size:.8rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--coral);margin-bottom:.4rem}
+.rule{width:70px;height:4px;border-radius:2px;background:var(--amber);margin:.2rem 0 1rem}
+.hint{font-size:.9rem;color:var(--muted);margin-top:.8rem}
+/* nav arrows */
+.nav{display:flex;justify-content:space-between;align-items:center;padding:.5rem 1rem;border-top:1px solid var(--line);background:var(--card)}
+.arrow{border:2px solid var(--teal);background:transparent;color:var(--teal);border-radius:999px;padding:.45rem 1.1rem;font-weight:700}
+.arrow:disabled{opacity:.3;cursor:default}
+.counter{color:var(--muted);font-size:.9rem}
+footer{font-size:.8rem;color:var(--muted);text-align:center;padding:.35rem 1rem;background:var(--card)}
+footer a{color:var(--teal)}
+/* slide 2 tree */
+.tree{position:relative;border-radius:18px;overflow:hidden;box-shadow:var(--shadow)}
+.hot{position:absolute;transform:translate(-50%,-50%);width:13%;aspect-ratio:1;border-radius:50%;border:3px solid transparent;background:transparent;animation:pulse 2.2s infinite}
+.hot.wide{width:22%;aspect-ratio:2.2;border-radius:40%}
+.hot.done{animation:none;border-color:rgba(31,122,120,.55)}
+@keyframes pulse{0%,100%{box-shadow:0 0 0 0 rgba(227,160,36,.0)}50%{box-shadow:0 0 0 8px rgba(227,160,36,.55)}}
+.info{min-height:180px}
+.info .big{font-family:var(--serif);font-size:1.6rem;color:var(--teal);margin-bottom:.3rem}
+.progress-mini{font-size:.85rem;color:var(--muted)}
+/* slide 3 collage */
+.collage{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.tile{position:relative;aspect-ratio:16/10;border-radius:14px;overflow:hidden;border:4px solid transparent;padding:0;background:var(--line)}
+.tile img{width:100%;height:100%;object-fit:cover;transition:transform .3s}
+.tile:hover img{transform:scale(1.04)}
+.tile .lbl{position:absolute;left:0;right:0;bottom:0;padding:.35rem .5rem;background:rgba(20,26,28,.78);color:#fff;font-weight:700;font-size:.95rem;transform:translateY(100%);transition:transform .25s}
+.tile.open .lbl{transform:none}
+.tile .q{position:absolute;top:8px;right:8px;width:30px;height:30px;border-radius:50%;background:var(--amber);color:#1f2a2e;font-weight:800;display:grid;place-items:center}
+.tile.open .q{display:none}
+.tile.up{border-color:var(--safe)} .tile.down{border-color:var(--coral)} .tile.both{border-color:var(--amber)}
+.tile .mark{position:absolute;top:8px;left:8px;font-size:1.3rem;filter:drop-shadow(0 1px 2px rgba(0,0,0,.5))}
+.center-tile{position:relative;aspect-ratio:16/10;border-radius:14px;overflow:hidden;display:grid;place-items:center;text-align:center}
+.center-tile img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.35}
+.center-tile b{position:relative;font-family:var(--serif);font-size:clamp(1rem,2vw,1.4rem);padding:.4rem}
+.vote{display:flex;gap:.5rem;flex-wrap:wrap;margin:.6rem 0}
+.vote button{border:2px solid var(--line);background:var(--card);border-radius:999px;padding:.45rem .9rem;font-weight:600}
+.vote button[data-v=up]{border-color:var(--safe)} .vote button[data-v=down]{border-color:var(--coral)} .vote button[data-v=both]{border-color:var(--amber)}
+.vote button:disabled{opacity:.35;cursor:default}
+.legend{display:flex;gap:1rem;flex-wrap:wrap;font-size:.9rem;color:var(--muted);margin-top:.6rem}
+.aha{display:none;margin-top:1rem;background:var(--amber-soft);border-left:5px solid var(--amber);padding:.8rem 1rem;border-radius:10px}
+.aha.show{display:block;animation:in .4s}
+/* slide 4 chips */
+.chips{display:flex;flex-wrap:wrap;gap:.7rem}
+.chip{border:2px solid var(--teal);background:var(--card);border-radius:999px;padding:.6rem 1.2rem;font-size:1.25rem;font-weight:600;opacity:0;transform:scale(.6);transition:all .35s cubic-bezier(.3,1.6,.6,1)}
+.chip.vis{opacity:1;transform:none}
+.chip.hit{background:var(--teal);color:#fff}
+.count-badge{font-family:var(--serif);font-size:1.3rem;color:var(--teal)}
+/* slide 6 timer & board */
+.timer{display:flex;align-items:center;gap:.8rem;flex-wrap:wrap;margin:.5rem 0 1rem}
+.clock{font-family:var(--serif);font-size:2.6rem;min-width:5ch;color:var(--teal);font-variant-numeric:tabular-nums}
+.clock.end{color:var(--coral);animation:blink 1s 3}
+@keyframes blink{50%{opacity:.2}}
+.pill{border:2px solid var(--line);background:var(--card);border-radius:999px;padding:.35rem .8rem;font-weight:600}
+.pill.on{border-color:var(--teal);color:var(--teal)}
+.board{display:flex;flex-wrap:wrap;gap:.5rem;min-height:48px;margin-top:.6rem}
+.board span{background:var(--amber-soft);border:1px solid var(--amber);border-radius:999px;padding:.35rem .5rem .35rem .9rem;display:inline-flex;align-items:center;gap:.4rem;animation:in .3s}
+.board span button{border:0;background:transparent;font-size:1rem;color:var(--muted);padding:0 .3rem}
+.addrow{display:flex;gap:.5rem}
+.addrow input{flex:1;font:inherit;padding:.55rem .9rem;border-radius:999px;border:2px solid var(--line);background:var(--bg);color:var(--ink);min-width:0}
+.addrow input:focus{outline:none;border-color:var(--teal)}
+/* slide 7 bubbles */
+.bubblestage{position:relative;border-radius:18px;overflow:hidden;box-shadow:var(--shadow);aspect-ratio:16/9;max-height:62vh;width:100%}
+.bubblestage>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.bubblestage::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(15,30,35,.55),rgba(15,30,35,0) 70%)}
+.bub{position:absolute;z-index:2;background:#fff;color:#1f2a2e;border-radius:22px;padding:.5rem .9rem;font-weight:600;font-size:clamp(.8rem,1.6vw,1.05rem);box-shadow:0 4px 14px rgba(0,0,0,.25);opacity:0;transform:scale(.4) translateY(20px);transition:all .45s cubic-bezier(.3,1.6,.6,1);max-width:40%}
+.bub.vis{opacity:1;transform:none}
+.bub::after{content:"";position:absolute;left:18px;bottom:-8px;width:14px;height:14px;background:#fff;border-radius:50%}
+/* slide 8 definitions */
+.defs{display:grid;grid-template-columns:1fr 1fr;gap:1.2rem}
+.def{position:relative}
+.blank{display:inline-block;min-width:11ch;border-bottom:3px dashed var(--amber);font-weight:800;color:var(--teal);text-align:center;padding:0 .3rem}
+.def.ok{border-color:var(--safe);background:var(--safe-soft)}
+.shake{animation:shake .4s}
+@keyframes shake{20%,60%{transform:translateX(-8px)}40%,80%{transform:translateX(8px)}}
+.fb{font-weight:700;min-height:1.4em;margin-top:.4rem}
+/* slide 9 flip */
+.flipgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:.8rem}
+.flip{perspective:900px;height:150px;border:0;background:none;padding:0;text-align:left}
+.flip .in{position:relative;width:100%;height:100%;transition:transform .55s;transform-style:preserve-3d}
+.flip.on .in{transform:rotateY(180deg)}
+.face{position:absolute;inset:0;border-radius:14px;padding:.8rem 1rem;backface-visibility:hidden;-webkit-backface-visibility:hidden;display:flex;flex-direction:column;justify-content:center;border:1px solid var(--line)}
+.front{background:var(--card);box-shadow:var(--shadow)}
+.front b{font-family:var(--serif);font-size:1.35rem;color:var(--teal)}
+.front small{color:var(--muted)}
+.back{background:var(--teal);color:#fff;transform:rotateY(180deg);font-size:.92rem;line-height:1.35}
+.ours[hidden]{display:none}
+.ours{display:inline-block;margin-top:.3rem;font-size:.75rem;font-weight:700;background:var(--amber);color:#1f2a2e;border-radius:999px;padding:.1rem .5rem;width:max-content}
+/* slide 10 poem */
+.poem{position:relative;background:var(--card);border-radius:18px;box-shadow:var(--shadow);padding:1.2rem 1.4rem;border-left:6px solid var(--safe);border-right:6px solid var(--safe)}
+.poem .line{display:block;font-family:var(--serif);font-size:clamp(1.05rem,1.9vw,1.3rem);line-height:1.5;color:var(--ink);transition:color .4s;animation:in .4s}
+.poem.rev .line{color:var(--teal)}
+.help{margin-top:1rem;background:var(--teal-soft);border-radius:14px;padding:.9rem 1.1rem;font-size:.95rem}
+/* værlinje */
+.vl-top{display:flex;justify-content:space-between;align-items:baseline;font-family:var(--serif);font-size:1.2rem;color:var(--teal)}
+.vl-top span{font-family:var(--sans);font-size:.85rem;color:var(--muted)}
+.vl-claim{font-family:var(--serif);font-size:clamp(1.25rem,2.4vw,1.7rem);line-height:1.25;margin:.2rem 0 1rem;min-height:2.6em;animation:in .4s}
+.vl-line{display:grid;grid-template-columns:repeat(5,1fr);height:96px;border-radius:14px;overflow:hidden;background:linear-gradient(90deg,var(--safe-soft),var(--amber-soft) 50%,var(--coral-soft));border:2px solid var(--line)}
+.vl-zone{border:0;border-right:1px dashed var(--line);background:transparent;display:flex;flex-wrap:wrap-reverse;align-content:flex-start;justify-content:center;gap:3px;padding:6px 4px}
+.vl-zone:last-child{border-right:0}
+.vl-zone:hover{background:rgba(255,255,255,.25)}
+.vl-dot{width:14px;height:14px;border-radius:50%;background:var(--teal);animation:in .25s}
+.vl-dot.old{background:transparent;border:2px solid var(--muted);opacity:.6}
+.vl-ends{display:flex;justify-content:space-between;font-size:.85rem;font-weight:700;color:var(--muted);margin-top:.3rem}
+.vl-follow{display:none;margin-top:.8rem;background:var(--amber-soft);border-left:5px solid var(--amber);padding:.7rem 1rem;border-radius:10px}
+.vl-follow.show{display:block;animation:in .35s}
+/* par-runde */
+.steps{display:flex;gap:.4rem;margin:.2rem 0 .8rem}
+.step{border:2px solid var(--line);background:var(--card);border-radius:999px;padding:.45rem 1rem;font-weight:700;color:var(--muted)}
+.step.on{border-color:var(--teal);background:var(--teal);color:#fff}
+.turnrow{display:flex;justify-content:space-between;align-items:center;gap:.6rem;flex-wrap:wrap}
+.mini{width:28px;height:28px;border-radius:50%;border:2px solid var(--teal);background:transparent;color:var(--teal);font-weight:800;line-height:1;padding:0}
+.turn{font-family:var(--serif);font-size:1.4rem;color:var(--coral);font-weight:700}
+.turn.pop{animation:in .35s}
+.board span.dup{background:var(--teal-soft);border-color:var(--teal)}
+.board span sup{font-weight:800;color:var(--teal);margin-left:.1rem}
+.board span.flash{animation:shake .4s}
+/* snakk om tankene */
+.talk{display:grid;grid-template-columns:1fr 1fr;gap:.9rem}
+.tstep{display:flex;gap:.9rem;background:var(--card);border:2px solid var(--line);border-radius:16px;padding:1rem 1.1rem;opacity:.28;filter:grayscale(.6);transition:all .4s}
+.tstep.on{opacity:1;filter:none;border-color:var(--teal);box-shadow:var(--shadow)}
+.tstep.past{opacity:.75;filter:none}
+.tstep p{margin:.15rem 0}
+.tstep h3 small{font-family:var(--sans);font-size:.75rem;font-weight:700;color:var(--coral);text-transform:uppercase;letter-spacing:.05em;margin-left:.3rem}
+.tnum{flex:none;width:42px;height:42px;border-radius:50%;background:var(--amber);color:#1f2a2e;font-family:var(--serif);font-weight:700;font-size:1.3rem;display:grid;place-items:center}
+.tstep.on .tnum{background:var(--teal);color:#fff}
+.tcats{display:flex;flex-wrap:wrap;gap:.4rem;margin:.4rem 0}
+.tcats span{background:var(--teal-soft);border-radius:999px;padding:.25rem .7rem;font-weight:600;font-size:.95rem}
+.treveal{display:none;background:var(--amber-soft);border-left:5px solid var(--amber);padding:.5rem .8rem;border-radius:8px}
+.treveal.show{display:block;animation:in .35s}
+@media (max-width:640px){.talk{grid-template-columns:1fr}}
+.split.g-a{grid-template-columns:1.6fr 1fr;align-items:start}
+.split.g-b{grid-template-columns:1fr 1.3fr}
+.split.g-c{grid-template-columns:.8fr 1.4fr;align-items:start}
+.split.g-d{grid-template-columns:1.5fr 1fr}
+.split.g-e{grid-template-columns:1.4fr 1fr;align-items:start}
+.split.g-f{grid-template-columns:1.1fr 1fr}
+.split.top{align-items:start}
+/* modal */
+.modal{position:fixed;inset:0;background:rgba(10,15,17,.55);display:none;place-items:start center;padding-top:3rem;z-index:50;padding:1rem}
+.modal.show{display:grid}
+.modal .card{max-width:640px;width:100%;max-height:85vh;overflow:auto}
+.modal li{margin:.5rem 0}
+.modal a{color:var(--teal);word-break:break-word}
+@media (max-width:640px){
+  .split,.split.g-a,.split.g-b,.split.g-c,.split.g-d,.split.g-e,.split.g-f{grid-template-columns:1fr}
+  .topbar{gap:.4rem;padding:.5rem .6rem}
+  .iconbtn{width:32px;height:32px;font-size:.95rem}
+  .brand{flex:1 1 auto;min-width:0}
+  body{font-size:16px}
+  .split,.defs{grid-template-columns:1fr}
+  .collage{grid-template-columns:repeat(2,1fr)}
+  .center-tile{grid-column:1/-1;aspect-ratio:3/1}
+  .brand span{display:none}
+  .dot{width:9px;height:9px}
+  .bub{max-width:62%}
+  .hot{width:17%}
+}
+
+/* mobil */
+@media (max-width:640px){
+  .slide{padding:.8rem .9rem 1.2rem}
+  .wrap{justify-content:flex-start}
+  h2{font-size:1.45rem}
+  .lead{font-size:1rem}
+  .btn{padding:.6rem 1rem}
+  .hot{width:11%}
+  .hot.wide{width:20%}
+  .info{min-height:0}
+  .collage{gap:8px}
+  .center-tile{order:-1;aspect-ratio:3/1}
+  .split.g-a>.card{position:sticky;bottom:0;z-index:5;padding:.8rem 1rem;box-shadow:0 -6px 24px rgba(31,42,46,.18)}
+  .split.g-a>.card p#pickText{font-size:.95rem}
+  .vote{margin:.4rem 0}
+  .vote button{padding:.4rem .75rem}
+  .aha{margin-top:.6rem;font-size:.95rem}
+  .photo{max-height:210px}
+  .photo img{height:210px}
+  .bubblestage{aspect-ratio:auto;max-height:none;overflow:visible;box-shadow:none;border-radius:0;display:flex;flex-wrap:wrap;gap:.45rem}
+  .bubblestage>img{position:static;width:100%;height:150px;border-radius:16px;box-shadow:var(--shadow);margin-bottom:.3rem}
+  .bubblestage::after{display:none}
+  .bub{position:static;max-width:100%;font-size:.95rem;border:1px solid var(--line)}
+  .bub:not(.vis){display:none}
+  .bub.vis{animation:in .35s}
+  .bub::after{display:none}
+  .flipgrid{grid-template-columns:repeat(2,minmax(0,1fr));gap:.6rem}
+  .flip{height:165px}
+  .front b{font-size:1.05rem;hyphens:auto;overflow-wrap:anywhere}
+  .back{font-size:.8rem;line-height:1.3;padding:.6rem .7rem}
+  .timer{gap:.5rem}
+  .clock{font-size:2.1rem}
+  .vl-line{height:80px}
+  .tstep{padding:.8rem .9rem;gap:.7rem}
+  .tnum{width:34px;height:34px;font-size:1.1rem}
+  .poem{padding:1rem 1.1rem}
+  .nav{padding:.4rem .7rem}
+  .arrow{padding:.4rem .9rem}
+  footer{padding:.25rem .6rem;font-size:.72rem}
+}
+</style>
+</head>
+<body>
+<header class="topbar">
+  <div class="brand">EdTechStine<span>Psykisk helse · H2</span></div>
+  <div class="dots" id="dots"></div>
+  <button class="iconbtn" id="srcBtn" title="Se kilder">i</button>
+  <button class="iconbtn" id="fsBtn" title="Fullskjerm">⛶</button>
+  <button class="iconbtn" id="resetBtn" title="Start på nytt" aria-label="Start på nytt">↻</button>
+</header>
+
+<main id="stage">
+
+<!-- 1 -->
+<section class="slide" data-title="Start">
+ <div class="wrap"><div class="split">
+  <div>
+   <span class="tag">Helsefremmende arbeid</span>
+   <h1>Psykiske lidelser og diagnoser</h1>
+   <div class="rule"></div>
+   <p class="lead">Hva er det? Kort og konkret.</p>
+   <a class="btn" href="https://ndla.no/subject:1:2cbe8089-7d7b-407f-8f04-fbfdc116abc1/topic:2:183730/topic:2:184442/resource:1:54443" target="_blank" rel="noopener">▶ Vi spør barn: Hva er lykke? (NDLA)</a>
+   <p class="hint">Bruk pilene, prikkene eller piltastene for å bla.</p>
+  </div>
+  <div class="photo"><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0naHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmcnIHZpZXdCb3g9JzAgMCA1NjAgNDIwJyB3aWR0aD0nNTYwJyBoZWlnaHQ9JzQyMCc+PHJlY3Qgd2lkdGg9JzU2MCcgaGVpZ2h0PSc0MjAnIGZpbGw9JyNmZGY2ZjgnLz48Y2lyY2xlIGN4PScyODAnIGN5PScyMDAnIHI9JzE3MCcgZmlsbD0nI2ZkZTNlYycvPjxjaXJjbGUgY3g9JzI4MCcgY3k9JzIwMCcgcj0nMTIwJyBmaWxsPScjZmZmJyBvcGFjaXR5PScuNicvPjxjaXJjbGUgY3g9JzkwJyBjeT0nODAnIHI9JzEwJyBmaWxsPScjZTNhMDI0JyBvcGFjaXR5PScuNycvPjxjaXJjbGUgY3g9JzQ3MCcgY3k9JzkwJyByPSc4JyBmaWxsPScjMWY3YTc4JyBvcGFjaXR5PScuNycvPjxjaXJjbGUgY3g9JzUwMCcgY3k9JzMwMCcgcj0nMTInIGZpbGw9JyNmMjliYjgnIG9wYWNpdHk9Jy43Jy8+PGNpcmNsZSBjeD0nNjAnIGN5PSczMjAnIHI9JzcnIGZpbGw9JyMzZjhmNWEnIG9wYWNpdHk9Jy43Jy8+PGNpcmNsZSBjeD0nNDIwJyBjeT0nNDAnIHI9JzYnIGZpbGw9JyNlMDY0NGYnIG9wYWNpdHk9Jy43Jy8+PHBhdGggZD0nTTIwMCw5OCBMMjAzLDEwNyBMMjEyLDExMCBMMjAzLDExMyBMMjAwLDEyMiBMMTk3LDExMyBMMTg4LDExMCBMMTk3LDEwNyBaJyBmaWxsPScjZTNhMDI0Jy8+PHBhdGggZD0nTTM2MCw4NCBMMzYzLDkzIEwzNzIsOTYgTDM2Myw5OSBMMzYwLDEwOCBMMzU3LDk5IEwzNDgsOTYgTDM1Nyw5MyBaJyBmaWxsPScjZTNhMDI0Jy8+PHBhdGggZD0nTTM5MiwxNTggTDM5NSwxNjcgTDQwNCwxNzAgTDM5NSwxNzMgTDM5MiwxODIgTDM4OSwxNzMgTDM4MCwxNzAgTDM4OSwxNjcgWicgZmlsbD0nI2UzYTAyNCcvPjxwYXRoIGQ9J00xNzAsMTc0IEwxNzMsMTgzIEwxODIsMTg2IEwxNzMsMTg5IEwxNzAsMTk4IEwxNjcsMTg5IEwxNTgsMTg2IEwxNjcsMTgzIFonIGZpbGw9JyNlM2EwMjQnLz48cGF0aCB0cmFuc2Zvcm09J3RyYW5zbGF0ZSgyODAsMjAwKSBzY2FsZSgyLjQpJyBkPSdNMCwzMCBDLTQwLDAgLTQwLC0zMCAtMjAsLTM0IEMtOCwtMzYgMCwtMjYgMCwtMjAgQzAsLTI2IDgsLTM2IDIwLC0zNCBDNDAsLTMwIDQwLDAgMCwzMCBaJyBmaWxsPScjZTA2NDRmJyAvPjxwYXRoIHRyYW5zZm9ybT0ndHJhbnNsYXRlKDI2NiwxODYpIHNjYWxlKDAuNyknIGQ9J00wLDMwIEMtNDAsMCAtNDAsLTMwIC0yMCwtMzQgQy04LC0zNiAwLC0yNiAwLC0yMCBDMCwtMjYgOCwtMzYgMjAsLTM0IEM0MCwtMzAgNDAsMCAwLDMwIFonIGZpbGw9JyNmZmYnIG9wYWNpdHk9Jy4zNScvPjxwYXRoIGQ9J00xMTAsMzMwIFExNTAsMjUwIDIyMCwyNjIgUTI2MiwyNzAgMjcwLDMwMCBMMjYyLDMxOCBRMjMwLDMwMCAyMDAsMzA2IFExODAsMzMwIDE0MCwzNjAgWicgZmlsbD0nI2Q5YTA3YScvPjxwYXRoIGQ9J000NTAsMzMwIFE0MTAsMjUwIDM0MCwyNjIgUTI5OCwyNzAgMjkwLDMwMCBMMjk4LDMxOCBRMzMwLDMwMCAzNjAsMzA2IFEzODAsMzMwIDQyMCwzNjAgWicgZmlsbD0nI2E4NmI0NScvPjxwYXRoIGQ9J002MCw0MjAgTDExMCwzMzAgTDE1MCwzNjUgTDEyMCw0MjAgWicgZmlsbD0nIzFmN2E3OCcvPjxwYXRoIGQ9J001MDAsNDIwIEw0NTAsMzMwIEw0MTAsMzY1IEw0NDAsNDIwIFonIGZpbGw9JyNlM2EwMjQnLz48L3N2Zz4=" alt="Tegning av to hender som holder et hjerte"></div>
+ </div></div>
+</section>
+
+<!-- 2 -->
+<section class="slide" data-title="Hva er psykisk helse?">
+ <div class="wrap">
+  <span class="tag">Hva er psykisk helse?</span>
+  <h2>Hva kan vi gjøre for å ta vare på den psykiske helsen?</h2>
+  <p style="margin:0 0 1rem"><a class="btn" href="https://www.nrk.no/video/kort-fortalt---hva-er-psykisk-helse_a39f9d93-0edd-47d1-840f-c173c92aabc0" target="_blank" rel="noopener">▶ Start med videoen: Kort fortalt – Hva er psykisk helse? (NRK)</a></p>
+  <div class="split top">
+   <div class="tree" id="tree">
+    <img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0naHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmcnIHZpZXdCb3g9JzAgMCA1NjAgNDMyJyB3aWR0aD0nNTYwJyBoZWlnaHQ9JzQzMic+PHJlY3Qgd2lkdGg9JzU2MCcgaGVpZ2h0PScyOTAnIGZpbGw9JyNlNGYyZjYnLz48cmVjdCB5PScyOTAnIHdpZHRoPSc1NjAnIGhlaWdodD0nMTQyJyBmaWxsPScjZThkY2M2Jy8+PGxpbmUgeDE9JzcwJyB5MT0nMjQnIHgyPSc3MCcgeTI9JzE0JyBzdHJva2U9JyNlM2EwMjQnIHN0cm9rZS13aWR0aD0nNCcgc3Ryb2tlLWxpbmVjYXA9J3JvdW5kJyB0cmFuc2Zvcm09J3JvdGF0ZSgwIDcwIDUyKScvPjxsaW5lIHgxPSc3MCcgeTE9JzI0JyB4Mj0nNzAnIHkyPScxNCcgc3Ryb2tlPScjZTNhMDI0JyBzdHJva2Utd2lkdGg9JzQnIHN0cm9rZS1saW5lY2FwPSdyb3VuZCcgdHJhbnNmb3JtPSdyb3RhdGUoMzAgNzAgNTIpJy8+PGxpbmUgeDE9JzcwJyB5MT0nMjQnIHgyPSc3MCcgeTI9JzE0JyBzdHJva2U9JyNlM2EwMjQnIHN0cm9rZS13aWR0aD0nNCcgc3Ryb2tlLWxpbmVjYXA9J3JvdW5kJyB0cmFuc2Zvcm09J3JvdGF0ZSg2MCA3MCA1MiknLz48bGluZSB4MT0nNzAnIHkxPScyNCcgeDI9JzcwJyB5Mj0nMTQnIHN0cm9rZT0nI2UzYTAyNCcgc3Ryb2tlLXdpZHRoPSc0JyBzdHJva2UtbGluZWNhcD0ncm91bmQnIHRyYW5zZm9ybT0ncm90YXRlKDkwIDcwIDUyKScvPjxsaW5lIHgxPSc3MCcgeTE9JzI0JyB4Mj0nNzAnIHkyPScxNCcgc3Ryb2tlPScjZTNhMDI0JyBzdHJva2Utd2lkdGg9JzQnIHN0cm9rZS1saW5lY2FwPSdyb3VuZCcgdHJhbnNmb3JtPSdyb3RhdGUoMTIwIDcwIDUyKScvPjxsaW5lIHgxPSc3MCcgeTE9JzI0JyB4Mj0nNzAnIHkyPScxNCcgc3Ryb2tlPScjZTNhMDI0JyBzdHJva2Utd2lkdGg9JzQnIHN0cm9rZS1saW5lY2FwPSdyb3VuZCcgdHJhbnNmb3JtPSdyb3RhdGUoMTUwIDcwIDUyKScvPjxsaW5lIHgxPSc3MCcgeTE9JzI0JyB4Mj0nNzAnIHkyPScxNCcgc3Ryb2tlPScjZTNhMDI0JyBzdHJva2Utd2lkdGg9JzQnIHN0cm9rZS1saW5lY2FwPSdyb3VuZCcgdHJhbnNmb3JtPSdyb3RhdGUoMTgwIDcwIDUyKScvPjxsaW5lIHgxPSc3MCcgeTE9JzI0JyB4Mj0nNzAnIHkyPScxNCcgc3Ryb2tlPScjZTNhMDI0JyBzdHJva2Utd2lkdGg9JzQnIHN0cm9rZS1saW5lY2FwPSdyb3VuZCcgdHJhbnNmb3JtPSdyb3RhdGUoMjEwIDcwIDUyKScvPjxsaW5lIHgxPSc3MCcgeTE9JzI0JyB4Mj0nNzAnIHkyPScxNCcgc3Ryb2tlPScjZTNhMDI0JyBzdHJva2Utd2lkdGg9JzQnIHN0cm9rZS1saW5lY2FwPSdyb3VuZCcgdHJhbnNmb3JtPSdyb3RhdGUoMjQwIDcwIDUyKScvPjxsaW5lIHgxPSc3MCcgeTE9JzI0JyB4Mj0nNzAnIHkyPScxNCcgc3Ryb2tlPScjZTNhMDI0JyBzdHJva2Utd2lkdGg9JzQnIHN0cm9rZS1saW5lY2FwPSdyb3VuZCcgdHJhbnNmb3JtPSdyb3RhdGUoMjcwIDcwIDUyKScvPjxsaW5lIHgxPSc3MCcgeTE9JzI0JyB4Mj0nNzAnIHkyPScxNCcgc3Ryb2tlPScjZTNhMDI0JyBzdHJva2Utd2lkdGg9JzQnIHN0cm9rZS1saW5lY2FwPSdyb3VuZCcgdHJhbnNmb3JtPSdyb3RhdGUoMzAwIDcwIDUyKScvPjxsaW5lIHgxPSc3MCcgeTE9JzI0JyB4Mj0nNzAnIHkyPScxNCcgc3Ryb2tlPScjZTNhMDI0JyBzdHJva2Utd2lkdGg9JzQnIHN0cm9rZS1saW5lY2FwPSdyb3VuZCcgdHJhbnNmb3JtPSdyb3RhdGUoMzMwIDcwIDUyKScvPjxjaXJjbGUgY3g9JzcwJyBjeT0nNTInIHI9JzIyJyBmaWxsPScjZTNhMDI0Jy8+PGcgdHJhbnNmb3JtPSd0cmFuc2xhdGUoNDMwLDUwKSBzY2FsZSgxKScgZmlsbD0nI2ZmZic+PGNpcmNsZSBjeD0nMCcgY3k9JzAnIHI9JzE4Jy8+PGNpcmNsZSBjeD0nMjInIGN5PSctMTAnIHI9JzIyJy8+PGNpcmNsZSBjeD0nNDYnIGN5PScwJyByPScxOCcvPjxyZWN0IHg9JzAnIHk9JzAnIHdpZHRoPSc0NicgaGVpZ2h0PScxOCcvPjwvZz48ZyB0cmFuc2Zvcm09J3RyYW5zbGF0ZSg0NzAsMTUwKSBzY2FsZSgwLjcpJyBmaWxsPScjZmZmJz48Y2lyY2xlIGN4PScwJyBjeT0nMCcgcj0nMTgnLz48Y2lyY2xlIGN4PScyMicgY3k9Jy0xMCcgcj0nMjInLz48Y2lyY2xlIGN4PSc0NicgY3k9JzAnIHI9JzE4Jy8+PHJlY3QgeD0nMCcgeT0nMCcgd2lkdGg9JzQ2JyBoZWlnaHQ9JzE4Jy8+PC9nPjxlbGxpcHNlIGN4PScyODAnIGN5PScxMDUnIHJ4PScxNzUnIHJ5PScxMDAnIGZpbGw9JyNjZmU5ZDYnLz48cGF0aCBkPSdNMjY2LDI5MCBMMjcwLDEzMCBMMjkwLDEzMCBMMjk0LDI5MCBaJyBmaWxsPScjNmI0YTM1Jy8+PHBhdGggZD0nTTI4MCwxMzYgUTI4MC4wLDExNiAyODAsNzYnIHN0cm9rZT0nIzZiNGEzNScgc3Ryb2tlLXdpZHRoPSc1JyBmaWxsPSdub25lJy8+PHBhdGggZD0nTTI4MCwxNTkgUTI0OC4wLDEzOSAyMTYsOTknIHN0cm9rZT0nIzZiNGEzNScgc3Ryb2tlLXdpZHRoPSc1JyBmaWxsPSdub25lJy8+PHBhdGggZD0nTTI4MCwxNjQgUTMxMy41LDE0NCAzNDcsMTA0JyBzdHJva2U9JyM2YjRhMzUnIHN0cm9rZS13aWR0aD0nNScgZmlsbD0nbm9uZScvPjxwYXRoIGQ9J00yODAsMjAwIFEzMjMuNSwyMDYgMzY3LDE2Nicgc3Ryb2tlPScjNmI0YTM1JyBzdHJva2Utd2lkdGg9JzUnIGZpbGw9J25vbmUnLz48cGF0aCBkPSdNMjgwLDIwMCBRMjM5LjUsMjA2IDE5OSwxNjYnIHN0cm9rZT0nIzZiNGEzNScgc3Ryb2tlLXdpZHRoPSc1JyBmaWxsPSdub25lJy8+PGNpcmNsZSBjeD0nMjgwJyBjeT0nNzYnIHI9JzIxJyBmaWxsPScjZmZmJyBzdHJva2U9JyNlM2EwMjQnIHN0cm9rZS13aWR0aD0nNCcvPjxjaXJjbGUgY3g9JzI3NCcgY3k9JzcwJyByPSc0JyBmaWxsPScjZTNhMDI0Jy8+PGNpcmNsZSBjeD0nMjg2JyBjeT0nNzAnIHI9JzQnIGZpbGw9JyNlM2EwMjQnLz48cmVjdCB4PScyNjknIHk9Jzc1JyB3aWR0aD0nMTAnIGhlaWdodD0nMTInIHJ4PSc0JyBmaWxsPScjZTNhMDI0Jy8+PHJlY3QgeD0nMjgxJyB5PSc3NScgd2lkdGg9JzEwJyBoZWlnaHQ9JzEyJyByeD0nNCcgZmlsbD0nI2UzYTAyNCcvPjx0ZXh0IHg9JzI4MCcgeT0nNDgnIHRleHQtYW5jaG9yPSdtaWRkbGUnIGZvbnQtZmFtaWx5PSdTZWdvZSBVSSxBcmlhbCxzYW5zLXNlcmlmJyBmb250LXNpemU9JzE1JyBmb250LXdlaWdodD0nNzAwJyBmaWxsPScjMWYyYTJlJz5Lbnl0dCBiw6VuZDwvdGV4dD48Y2lyY2xlIGN4PScyMTYnIGN5PSc5OScgcj0nMjEnIGZpbGw9JyNmZmYnIHN0cm9rZT0nIzFmN2E3OCcgc3Ryb2tlLXdpZHRoPSc0Jy8+PGNpcmNsZSBjeD0nMjE5JyBjeT0nODknIHI9JzQnIGZpbGw9JyMxZjdhNzgnLz48cGF0aCBkPSdNMjE2LDk1IEwyMTMsMTA0IEwyMDcsMTEwIE0yMTMsMTA0IEwyMjEsMTEwIE0yMTYsOTcgTDIyNCwxMDEgTTIxNiw5NyBMMjA4LDk1JyBzdHJva2U9JyMxZjdhNzgnIHN0cm9rZS13aWR0aD0nMy41JyBmaWxsPSdub25lJyBzdHJva2UtbGluZWNhcD0ncm91bmQnLz48dGV4dCB4PScxOTAnIHk9JzEwMycgdGV4dC1hbmNob3I9J2VuZCcgZm9udC1mYW1pbHk9J1NlZ29lIFVJLEFyaWFsLHNhbnMtc2VyaWYnIGZvbnQtc2l6ZT0nMTUnIGZvbnQtd2VpZ2h0PSc3MDAnIGZpbGw9JyMxZjJhMmUnPlbDpnIgYWt0aXY8L3RleHQ+PGNpcmNsZSBjeD0nMzQ3JyBjeT0nMTA0JyByPScyMScgZmlsbD0nI2ZmZicgc3Ryb2tlPScjZjI5YmI4JyBzdHJva2Utd2lkdGg9JzQnLz48Y2lyY2xlIGN4PSczNDcnIGN5PScxMDEnIHI9JzgnIGZpbGw9JyNmMjliYjgnLz48cmVjdCB4PSczNDMnIHk9JzEwOScgd2lkdGg9JzgnIGhlaWdodD0nNicgcng9JzEnIGZpbGw9JyNmMjliYjgnLz48dGV4dCB4PSczNzMnIHk9JzEwOCcgdGV4dC1hbmNob3I9J3N0YXJ0JyBmb250LWZhbWlseT0nU2Vnb2UgVUksQXJpYWwsc2Fucy1zZXJpZicgZm9udC1zaXplPScxNScgZm9udC13ZWlnaHQ9JzcwMCcgZmlsbD0nIzFmMmEyZSc+Rm9ydHNldHQgw6UgbMOmcmU8L3RleHQ+PGNpcmNsZSBjeD0nMzY3JyBjeT0nMTY2JyByPScyMScgZmlsbD0nI2ZmZicgc3Ryb2tlPScjZTA2NDRmJyBzdHJva2Utd2lkdGg9JzQnLz48cmVjdCB4PSczNTcnIHk9JzE2Micgd2lkdGg9JzIwJyBoZWlnaHQ9JzE0JyBmaWxsPScjZTA2NDRmJy8+PHJlY3QgeD0nMzU1JyB5PScxNTcnIHdpZHRoPScyNCcgaGVpZ2h0PSc2JyBmaWxsPScjZTA2NDRmJy8+PHJlY3QgeD0nMzY1JyB5PScxNTcnIHdpZHRoPSc0JyBoZWlnaHQ9JzE5JyBmaWxsPScjZmZmJy8+PHRleHQgeD0nMzkzJyB5PScxNzEnIHRleHQtYW5jaG9yPSdzdGFydCcgZm9udC1mYW1pbHk9J1NlZ29lIFVJLEFyaWFsLHNhbnMtc2VyaWYnIGZvbnQtc2l6ZT0nMTUnIGZvbnQtd2VpZ2h0PSc3MDAnIGZpbGw9JyMxZjJhMmUnPkdpPC90ZXh0PjxjaXJjbGUgY3g9JzE5OScgY3k9JzE2Nicgcj0nMjEnIGZpbGw9JyNmZmYnIHN0cm9rZT0nIzNmOGY1YScgc3Ryb2tlLXdpZHRoPSc0Jy8+PHBhdGggZD0nTTE4NywxNjYgUTE5OSwxNTUgMjExLDE2NiBRMTk5LDE3NyAxODcsMTY2IFonIGZpbGw9J25vbmUnIHN0cm9rZT0nIzNmOGY1YScgc3Ryb2tlLXdpZHRoPSczJy8+PGNpcmNsZSBjeD0nMTk5JyBjeT0nMTY2JyByPSc0JyBmaWxsPScjM2Y4ZjVhJy8+PHRleHQgeD0nMTczJyB5PScxNzEnIHRleHQtYW5jaG9yPSdlbmQnIGZvbnQtZmFtaWx5PSdTZWdvZSBVSSxBcmlhbCxzYW5zLXNlcmlmJyBmb250LXNpemU9JzE1JyBmb250LXdlaWdodD0nNzAwJyBmaWxsPScjMWYyYTJlJz5Ww6ZyIG9wcG1lcmtzb208L3RleHQ+PGVsbGlwc2UgY3g9JzI4MCcgY3k9JzM2NScgcng9JzIwMCcgcnk9JzU4JyBmaWxsPScjZDljN2E2Jy8+PHBhdGggZD0nTTI4MCwyOTAgUTI0MCwzMjAgMTYwLDMzMCcgc3Ryb2tlPScjNmI0YTM1JyBzdHJva2Utd2lkdGg9JzQnIGZpbGw9J25vbmUnLz48cGF0aCBkPSdNMjgwLDI5MCBRMzIwLDMyMCA0MDAsMzI4JyBzdHJva2U9JyM2YjRhMzUnIHN0cm9rZS13aWR0aD0nNCcgZmlsbD0nbm9uZScvPjxwYXRoIGQ9J00yODAsMjkwIFEyNjAsMzQwIDIwMCwzODUnIHN0cm9rZT0nIzZiNGEzNScgc3Ryb2tlLXdpZHRoPSc0JyBmaWxsPSdub25lJy8+PHBhdGggZD0nTTI4MCwyOTAgUTMwMCwzNDUgMzcwLDM5Micgc3Ryb2tlPScjNmI0YTM1JyBzdHJva2Utd2lkdGg9JzQnIGZpbGw9J25vbmUnLz48cGF0aCBkPSdNMjgwLDI5MCBMMjgyLDQwMCcgc3Ryb2tlPScjNmI0YTM1JyBzdHJva2Utd2lkdGg9JzQnIGZpbGw9J25vbmUnLz48dGV4dCB4PScxNjAnIHk9JzMyMicgdGV4dC1hbmNob3I9J21pZGRsZScgZm9udC1mYW1pbHk9J1NlZ29lIFVJLEFyaWFsLHNhbnMtc2VyaWYnIGZvbnQtc2l6ZT0nMTIuNScgZm9udC13ZWlnaHQ9JzcwMCcgZmlsbD0nIzFmMmEyZSc+QWt0aXZpdGV0ZXI8L3RleHQ+PHRleHQgeD0nNDAwJyB5PSczMjAnIHRleHQtYW5jaG9yPSdtaWRkbGUnIGZvbnQtZmFtaWx5PSdTZWdvZSBVSSxBcmlhbCxzYW5zLXNlcmlmJyBmb250LXNpemU9JzEyLjUnIGZvbnQtd2VpZ2h0PSc3MDAnIGZpbGw9JyMxZjJhMmUnPlRqZW5lc3RlcjwvdGV4dD48dGV4dCB4PScyMzInIHk9JzM1MicgdGV4dC1hbmNob3I9J21pZGRsZScgZm9udC1mYW1pbHk9J1NlZ29lIFVJLEFyaWFsLHNhbnMtc2VyaWYnIGZvbnQtc2l6ZT0nMTIuNScgZm9udC13ZWlnaHQ9JzcwMCcgZmlsbD0nIzFmMmEyZSc+TGV2ZWvDpXI8L3RleHQ+PHRleHQgeD0nMzQ1JyB5PSczNTInIHRleHQtYW5jaG9yPSdtaWRkbGUnIGZvbnQtZmFtaWx5PSdTZWdvZSBVSSxBcmlhbCxzYW5zLXNlcmlmJyBmb250LXNpemU9JzEyLjUnIGZvbnQtd2VpZ2h0PSc3MDAnIGZpbGw9JyMxZjJhMmUnPk5hdHVyIG9nIGdyw7hudG9tcsOlZGVyPC90ZXh0Pjx0ZXh0IHg9JzIwNScgeT0nMzk4JyB0ZXh0LWFuY2hvcj0nbWlkZGxlJyBmb250LWZhbWlseT0nU2Vnb2UgVUksQXJpYWwsc2Fucy1zZXJpZicgZm9udC1zaXplPScxMi41JyBmb250LXdlaWdodD0nNzAwJyBmaWxsPScjMWYyYTJlJz5Nw7h0ZXBsYXNzZXI8L3RleHQ+PHRleHQgeD0nMzc1JyB5PSc0MDYnIHRleHQtYW5jaG9yPSdtaWRkbGUnIGZvbnQtZmFtaWx5PSdTZWdvZSBVSSxBcmlhbCxzYW5zLXNlcmlmJyBmb250LXNpemU9JzEyLjUnIGZvbnQtd2VpZ2h0PSc3MDAnIGZpbGw9JyMxZjJhMmUnPlJlZHVzZXJlIGZvcnNramVsbGVyPC90ZXh0PjxnIHRyYW5zZm9ybT0ndHJhbnNsYXRlKDExOCwyNDYpIHJvdGF0ZSgtMTgpJz48cmVjdCB4PSctMzgnIHk9Jy0yMCcgd2lkdGg9JzYyJyBoZWlnaHQ9JzQwJyByeD0nOCcgZmlsbD0nIzFmN2E3OCcvPjxwYXRoIGQ9J00yNCwtNiBMNTgsLTIyIEw2MCwtMTYgTDI2LDQgWicgZmlsbD0nIzFmN2E3OCcvPjxwYXRoIGQ9J00tMzgsLTEyIFEtNTgsMCAtMzgsMTQnIHN0cm9rZT0nIzFmN2E3OCcgc3Ryb2tlLXdpZHRoPSc2JyBmaWxsPSdub25lJy8+PHRleHQgeD0nLTcnIHk9JzUnIHRleHQtYW5jaG9yPSdtaWRkbGUnIGZvbnQtZmFtaWx5PSdTZWdvZSBVSSxBcmlhbCxzYW5zLXNlcmlmJyBmb250LXNpemU9JzExJyBmb250LXdlaWdodD0nNzAwJyBmaWxsPScjZmZmJz5Lb21tdW5lbjwvdGV4dD48L2c+PHBhdGggZD0nTTE4NCwyMzYgcTMsNiAwLDggcS0zLC0yIDAsLTh6JyBmaWxsPScjNGFhM2RmJy8+PHBhdGggZD0nTTE5MiwyNTIgcTMsNiAwLDggcS0zLC0yIDAsLTh6JyBmaWxsPScjNGFhM2RmJy8+PHBhdGggZD0nTTE3OCwyNTYgcTMsNiAwLDggcS0zLC0yIDAsLTh6JyBmaWxsPScjNGFhM2RmJy8+PHJlY3QgeD0nNDUwJyB5PScyMzAnIHdpZHRoPSc2MCcgaGVpZ2h0PSc2MCcgZmlsbD0nI2M5ZDNkOCcvPjxyZWN0IHg9JzQ1OCcgeT0nMjM4JyB3aWR0aD0nMTAnIGhlaWdodD0nMTAnIGZpbGw9JyNmZmYnLz48cmVjdCB4PSc0NzUnIHk9JzIzOCcgd2lkdGg9JzEwJyBoZWlnaHQ9JzEwJyBmaWxsPScjZmZmJy8+PHJlY3QgeD0nNDkyJyB5PScyMzgnIHdpZHRoPScxMCcgaGVpZ2h0PScxMCcgZmlsbD0nI2ZmZicvPjxyZWN0IHg9JzQ1OCcgeT0nMjU0JyB3aWR0aD0nMTAnIGhlaWdodD0nMTAnIGZpbGw9JyNmZmYnLz48cmVjdCB4PSc0NzUnIHk9JzI1NCcgd2lkdGg9JzEwJyBoZWlnaHQ9JzEwJyBmaWxsPScjZmZmJy8+PHJlY3QgeD0nNDkyJyB5PScyNTQnIHdpZHRoPScxMCcgaGVpZ2h0PScxMCcgZmlsbD0nI2ZmZicvPjxyZWN0IHg9JzQ1OCcgeT0nMjcwJyB3aWR0aD0nMTAnIGhlaWdodD0nMTAnIGZpbGw9JyNmZmYnLz48cmVjdCB4PSc0NzUnIHk9JzI3MCcgd2lkdGg9JzEwJyBoZWlnaHQ9JzEwJyBmaWxsPScjZmZmJy8+PHJlY3QgeD0nNDkyJyB5PScyNzAnIHdpZHRoPScxMCcgaGVpZ2h0PScxMCcgZmlsbD0nI2ZmZicvPjxwYXRoIGQ9J00zOTUsMjkwIEwzOTUsMjU1IEw0MjAsMjM1IEw0NDUsMjU1IEw0NDUsMjkwIFonIGZpbGw9JyNkN2RmZTInLz48L3N2Zz4=" alt="Tre med fem greiner: knytt bånd, vær aktiv, fortsett å lære, gi og vær oppmerksom. Røtter og en vannkanne merket kommunen.">
+   </div>
+   <div>
+    <div class="card info" id="treeInfo">
+     <div class="big">Trykk på treet 🌳</div>
+     <p>Trykk på de blinkende sirklene. Hva betyr hvert råd – og hvordan kan du gjøre det i hverdagen din?</p>
+    </div>
+    <p class="progress-mini" id="treeProg">0 av 7 utforsket</p>
+   </div>
+  </div>
+ </div>
+</section>
+
+<!-- 3 -->
+<section class="slide" data-title="Hva påvirker?">
+ <div class="wrap">
+  <span class="tag">Livet går opp og ned</span>
+  <h2>Hva kan påvirke den psykiske helsen vår?</h2>
+  <p class="lead">Trykk på et bilde. Stem i klassen: <b>løfter</b> det, <b>tynger</b> det – eller <b>begge deler</b>?</p>
+  <div class="split g-a">
+   <div class="collage" id="collage"></div>
+   <div class="card">
+    <h3 id="pickTitle">Velg et bilde</h3>
+    <p id="pickText" style="color:var(--muted);margin:.2rem 0">Hva tenker dere?</p>
+    <div class="vote" id="vote">
+     <button data-v="up" disabled>☀️ Løfter</button>
+     <button data-v="down" disabled>🌧️ Tynger</button>
+     <button data-v="both" disabled>⛅ Begge</button>
+    </div>
+    <div class="legend"><span id="voteCount">0 av 8 vurdert</span></div>
+    <div class="aha" id="aha"><b>Legg merke til:</b> Mye av det samme kan både løfte og tynge. Skole, penger og kjærlighet kan gi glede – og bekymring. Det er helt normalt at humøret svinger med det som skjer i livet.</div>
+   </div>
+  </div>
+ </div>
+</section>
+
+<!-- 4 -->
+<section class="slide" data-title="Helt vanlig">
+ <div class="wrap"><div class="split g-b">
+  <div>
+   <span class="tag">Hverdagen</span>
+   <h2>Helt vanlig å oppleve ulike psykiske utfordringer i hverdagen …</h2>
+   <div class="rule"></div>
+   <button class="btn" id="feelBtn">Vis neste</button>
+   <p class="hint">Når alle er vist: trykk på følelsene dere kjenner igjen.</p>
+  </div>
+  <div>
+   <div class="chips" id="feelings"></div>
+   <p class="count-badge" id="feelCount" style="margin-top:1.2rem"></p>
+   <div class="aha" id="feelAha">Følelser som kommer og går, er en del av livet. De betyr ikke at noe er galt med deg – men det hjelper ofte å snakke om dem.</div>
+  </div>
+ </div></div>
+</section>
+
+<!-- 5 -->
+<section class="slide" data-title="Nick">
+ <div class="wrap">
+  <div class="split g-c">
+   <div>
+    <span class="tag">Se og ta stilling</span>
+    <h2>No arms, no legs, no worries</h2>
+    <div class="photo" style="margin:.4rem 0 .8rem"><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0naHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmcnIHZpZXdCb3g9JzAgMCA1NjAgMzA1JyB3aWR0aD0nNTYwJyBoZWlnaHQ9JzMwNSc+PHJlY3Qgd2lkdGg9JzU2MCcgaGVpZ2h0PSczMDUnIGZpbGw9JyNmZGU3YzgnLz48bGluZSB4MT0nNDIwJyB5MT0nNTgnIHgyPSc0MjAnIHkyPSc0OCcgc3Ryb2tlPScjZjZiMjNjJyBzdHJva2Utd2lkdGg9JzQnIHN0cm9rZS1saW5lY2FwPSdyb3VuZCcgdHJhbnNmb3JtPSdyb3RhdGUoMCA0MjAgMTEwKScvPjxsaW5lIHgxPSc0MjAnIHkxPSc1OCcgeDI9JzQyMCcgeTI9JzQ4JyBzdHJva2U9JyNmNmIyM2MnIHN0cm9rZS13aWR0aD0nNCcgc3Ryb2tlLWxpbmVjYXA9J3JvdW5kJyB0cmFuc2Zvcm09J3JvdGF0ZSgzMCA0MjAgMTEwKScvPjxsaW5lIHgxPSc0MjAnIHkxPSc1OCcgeDI9JzQyMCcgeTI9JzQ4JyBzdHJva2U9JyNmNmIyM2MnIHN0cm9rZS13aWR0aD0nNCcgc3Ryb2tlLWxpbmVjYXA9J3JvdW5kJyB0cmFuc2Zvcm09J3JvdGF0ZSg2MCA0MjAgMTEwKScvPjxsaW5lIHgxPSc0MjAnIHkxPSc1OCcgeDI9JzQyMCcgeTI9JzQ4JyBzdHJva2U9JyNmNmIyM2MnIHN0cm9rZS13aWR0aD0nNCcgc3Ryb2tlLWxpbmVjYXA9J3JvdW5kJyB0cmFuc2Zvcm09J3JvdGF0ZSg5MCA0MjAgMTEwKScvPjxsaW5lIHgxPSc0MjAnIHkxPSc1OCcgeDI9JzQyMCcgeTI9JzQ4JyBzdHJva2U9JyNmNmIyM2MnIHN0cm9rZS13aWR0aD0nNCcgc3Ryb2tlLWxpbmVjYXA9J3JvdW5kJyB0cmFuc2Zvcm09J3JvdGF0ZSgxMjAgNDIwIDExMCknLz48bGluZSB4MT0nNDIwJyB5MT0nNTgnIHgyPSc0MjAnIHkyPSc0OCcgc3Ryb2tlPScjZjZiMjNjJyBzdHJva2Utd2lkdGg9JzQnIHN0cm9rZS1saW5lY2FwPSdyb3VuZCcgdHJhbnNmb3JtPSdyb3RhdGUoMTUwIDQyMCAxMTApJy8+PGxpbmUgeDE9JzQyMCcgeTE9JzU4JyB4Mj0nNDIwJyB5Mj0nNDgnIHN0cm9rZT0nI2Y2YjIzYycgc3Ryb2tlLXdpZHRoPSc0JyBzdHJva2UtbGluZWNhcD0ncm91bmQnIHRyYW5zZm9ybT0ncm90YXRlKDE4MCA0MjAgMTEwKScvPjxsaW5lIHgxPSc0MjAnIHkxPSc1OCcgeDI9JzQyMCcgeTI9JzQ4JyBzdHJva2U9JyNmNmIyM2MnIHN0cm9rZS13aWR0aD0nNCcgc3Ryb2tlLWxpbmVjYXA9J3JvdW5kJyB0cmFuc2Zvcm09J3JvdGF0ZSgyMTAgNDIwIDExMCknLz48bGluZSB4MT0nNDIwJyB5MT0nNTgnIHgyPSc0MjAnIHkyPSc0OCcgc3Ryb2tlPScjZjZiMjNjJyBzdHJva2Utd2lkdGg9JzQnIHN0cm9rZS1saW5lY2FwPSdyb3VuZCcgdHJhbnNmb3JtPSdyb3RhdGUoMjQwIDQyMCAxMTApJy8+PGxpbmUgeDE9JzQyMCcgeTE9JzU4JyB4Mj0nNDIwJyB5Mj0nNDgnIHN0cm9rZT0nI2Y2YjIzYycgc3Ryb2tlLXdpZHRoPSc0JyBzdHJva2UtbGluZWNhcD0ncm91bmQnIHRyYW5zZm9ybT0ncm90YXRlKDI3MCA0MjAgMTEwKScvPjxsaW5lIHgxPSc0MjAnIHkxPSc1OCcgeDI9JzQyMCcgeTI9JzQ4JyBzdHJva2U9JyNmNmIyM2MnIHN0cm9rZS13aWR0aD0nNCcgc3Ryb2tlLWxpbmVjYXA9J3JvdW5kJyB0cmFuc2Zvcm09J3JvdGF0ZSgzMDAgNDIwIDExMCknLz48bGluZSB4MT0nNDIwJyB5MT0nNTgnIHgyPSc0MjAnIHkyPSc0OCcgc3Ryb2tlPScjZjZiMjNjJyBzdHJva2Utd2lkdGg9JzQnIHN0cm9rZS1saW5lY2FwPSdyb3VuZCcgdHJhbnNmb3JtPSdyb3RhdGUoMzMwIDQyMCAxMTApJy8+PGNpcmNsZSBjeD0nNDIwJyBjeT0nMTEwJyByPSc0NicgZmlsbD0nI2Y2YjIzYycvPjxyZWN0IHk9JzE3MCcgd2lkdGg9JzU2MCcgaGVpZ2h0PSc2MCcgZmlsbD0nIzZjYzFjOCcvPjxwYXRoIGQ9J00wLDE4MCBRNzAsMTcyIDE0MCwxODAgVDI4MCwxODAgVDQyMCwxODAgVDU2MCwxODAnIHN0cm9rZT0nI2ZmZicgc3Ryb2tlLXdpZHRoPSczJyBmaWxsPSdub25lJyBvcGFjaXR5PScuNycvPjxwYXRoIGQ9J00wLDIyNSBRMjgwLDE5NSA1NjAsMjIyIEw1NjAsMzA1IEwwLDMwNSBaJyBmaWxsPScjZjNlMmJmJy8+PHBhdGggZD0nTTEyMCw2MCBxMTAsLTggMjAsMCBxMTAsLTggMjAsMCcgc3Ryb2tlPScjMWYyYTJlJyBzdHJva2Utd2lkdGg9JzIuNScgZmlsbD0nbm9uZScvPjxwYXRoIGQ9J00xOTAsNDAgcTcsLTYgMTQsMCBxNywtNiAxNCwwJyBzdHJva2U9JyMxZjJhMmUnIHN0cm9rZS13aWR0aD0nMi41JyBmaWxsPSdub25lJy8+PHBhdGggdHJhbnNmb3JtPSd0cmFuc2xhdGUoMTUwLDI2Mikgc2NhbGUoMC45KScgZD0nTTAsMzAgQy00MCwwIC00MCwtMzAgLTIwLC0zNCBDLTgsLTM2IDAsLTI2IDAsLTIwIEMwLC0yNiA4LC0zNiAyMCwtMzQgQzQwLC0zMCA0MCwwIDAsMzAgWicgZmlsbD0nI2UwNjQ0ZicgLz48cGF0aCBkPSdNMjMwLDI3MCBxMzAsLTIwIDYwLDAnIHN0cm9rZT0nIzFmN2E3OCcgc3Ryb2tlLXdpZHRoPSc0JyBmaWxsPSdub25lJy8+PGcgdHJhbnNmb3JtPSd0cmFuc2xhdGUoNDIwLDI1MCknPjxwYXRoIGQ9J00tNDAsMjAgUTAsLTMwIDQwLDIwIFonIGZpbGw9JyMxZjdhNzgnLz48cGF0aCBkPSdNLTQwLDIwIFEtMjAsLTEwIDAsMjAgUTIwLC0xMCA0MCwyMCcgZmlsbD0nI2UzYTAyNCcvPjxsaW5lIHgxPScwJyB5MT0nLTYnIHgyPScwJyB5Mj0nNTAnIHN0cm9rZT0nIzFmMmEyZScgc3Ryb2tlLXdpZHRoPSczJy8+PC9nPjwvc3ZnPg==" alt="Tegning av en solfylt strand"></div>
+    <a class="btn" href="https://www.youtube.com/watch?v=vAVbMggSU48" target="_blank" rel="noopener">▶ Se videoen</a>
+   </div>
+   <div class="card vl">
+    <div class="vl-top"><b>Værlinja</b><span id="vlNum">Påstand 1 av 5</span></div>
+    <p class="hint" style="margin:.2rem 0 .6rem">Reis dere! Still dere på en tenkt linje i klasserommet – fra «helt enig» til «helt uenig».</p>
+    <p class="vl-claim" id="vlClaim"></p>
+    <div class="vl-line" id="vlLine"></div>
+    <div class="vl-ends"><span>Helt enig</span><span>Vet ikke</span><span>Helt uenig</span></div>
+    <p class="hint" style="margin:.3rem 0 0">Trykk på linja for å vise hvor elevene står.</p>
+    <div class="vl-follow" id="vlFollow"></div>
+    <div style="display:flex;gap:.4rem;flex-wrap:wrap;margin-top:.6rem">
+     <button class="btn ghost" id="vlAsk">💬 Spør ytterpunktene</button>
+     <button class="btn ghost" id="vlMove">↔ Noen vil flytte seg?</button>
+     <button class="btn" id="vlNext">Neste påstand →</button>
+    </div>
+   </div>
+  </div>
+ </div>
+</section>
+
+<!-- 6 -->
+<section class="slide" data-title="Prat sammen">
+ <div class="wrap"><div class="split g-d">
+  <div>
+   <span class="tag">Prat sammen i par</span>
+   <h2>Hvilke psykiske lidelser og diagnoser vet dere om?</h2>
+   <div class="steps">
+    <button class="step on" data-step="1">① Jobb i par</button>
+    <button class="step" data-step="2">② Felles liste</button>
+   </div>
+   <div class="card" id="step1">
+    <p style="margin:0 0 .4rem">Skriv ned så mange dere kommer på – på ark eller i notatboka. <b>Hvilket par finner flest?</b></p>
+    <div class="timer" style="margin:.3rem 0 0">
+     <span class="clock" id="clock">2:00</span>
+     <button class="pill on" data-min="2">2 min</button>
+     <button class="pill" data-min="3">3 min</button>
+     <button class="pill" data-min="5">5 min</button>
+     <button class="btn" id="clockBtn" style="margin:0">Start</button>
+    </div>
+   </div>
+   <div class="card" id="step2" hidden>
+    <div class="turnrow">
+     <span>Antall par: <button class="mini" id="pairsMinus" aria-label="Færre par">−</button> <b id="pairsN">10</b> <button class="mini" id="pairsPlus" aria-label="Flere par">+</button></span>
+     <span class="turn" id="turn">Tur: Par 1</span>
+    </div>
+    <p class="hint" style="margin:.2rem 0 .5rem">Hvert par sier én diagnose som ikke er nevnt ennå. Har dere ingen nye? Si «pass».</p>
+    <div class="addrow"><input id="diagIn" placeholder="Skriv diagnosen og trykk Enter" aria-label="Legg til diagnose"><button class="btn" id="diagAdd" style="margin:0">+</button><button class="btn ghost" id="passBtn" style="margin:0">Pass</button></div>
+    <div class="board" id="board"></div>
+    <p class="hint" id="boardInfo" style="margin:.5rem 0 0">Lista er tom – første par begynner!</p>
+   </div>
+  </div>
+  <div class="photo"><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0naHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmcnIHZpZXdCb3g9JzAgMCA0NjAgNDYwJyB3aWR0aD0nNDYwJyBoZWlnaHQ9JzQ2MCc+PHJlY3Qgd2lkdGg9JzQ2MCcgaGVpZ2h0PSc0NjAnIGZpbGw9JyNiOWM3ZGMnLz48ZWxsaXBzZSBjeD0nODInIGN5PScyMDgnIHJ4PScyNicgcnk9JzE4JyBmaWxsPScjZmZmJyBzdHJva2U9JyMxZjJhMmUnIHN0cm9rZS13aWR0aD0nMicvPjx0ZXh0IHg9JzgyJyB5PScyMTUnIHRleHQtYW5jaG9yPSdtaWRkbGUnIGZvbnQtZmFtaWx5PSdTZWdvZSBVSSxBcmlhbCxzYW5zLXNlcmlmJyBmb250LXNpemU9JzIwJyBmb250LXdlaWdodD0nNzAwJyBmaWxsPScjZTA2NDRmJz4/PC90ZXh0Pjxwb2x5bGluZSBwb2ludHM9Jzg5LDE2MCA5NSwxNjIgMTA2LDE0MiA3OSwxNzAgOTAsMTQ4IDEyMiwxNTcgMTE1LDE1NyAxMDcsMTQ1IDEwNywxNzEnIGZpbGw9J25vbmUnIHN0cm9rZT0nIzFmMmEyZScgc3Ryb2tlLXdpZHRoPScyJyBzdHJva2UtbGluZWpvaW49J3JvdW5kJy8+PGVsbGlwc2UgY3g9JzEzNycgY3k9JzExOCcgcng9JzI0JyByeT0nMTYnIGZpbGw9JyNmZmYnIHN0cm9rZT0nIzFmMmEyZScgc3Ryb2tlLXdpZHRoPScyJy8+PGNpcmNsZSBjeD0nMTI5JyBjeT0nMTE4JyByPScyLjUnLz48Y2lyY2xlIGN4PScxMzcnIGN5PScxMTgnIHI9JzIuNScvPjxjaXJjbGUgY3g9JzE0NScgY3k9JzExOCcgcj0nMi41Jy8+PGVsbGlwc2UgY3g9JzE4NicgY3k9Jzk0JyByeD0nMjYnIHJ5PScxOCcgZmlsbD0nI2ZmZicgc3Ryb2tlPScjMWYyYTJlJyBzdHJva2Utd2lkdGg9JzInLz48dGV4dCB4PScxODYnIHk9JzEwMScgdGV4dC1hbmNob3I9J21pZGRsZScgZm9udC1mYW1pbHk9J1NlZ29lIFVJLEFyaWFsLHNhbnMtc2VyaWYnIGZvbnQtc2l6ZT0nMjAnIGZvbnQtd2VpZ2h0PSc3MDAnIGZpbGw9JyNlMDY0NGYnPj88L3RleHQ+PHBvbHlsaW5lIHBvaW50cz0nMjQzLDk3IDI0OSw3MiAyNTMsOTEgMjMzLDcxIDI1OCw4NyAyNTEsMTAyIDI1MSwxMDMgMjM3LDk5IDIzOSwxMDQnIGZpbGw9J25vbmUnIHN0cm9rZT0nIzFmMmEyZScgc3Ryb2tlLXdpZHRoPScyJyBzdHJva2UtbGluZWpvaW49J3JvdW5kJy8+PGVsbGlwc2UgY3g9JzI5NScgY3k9JzEwMicgcng9JzI0JyByeT0nMTYnIGZpbGw9JyNmZmYnIHN0cm9rZT0nIzFmMmEyZScgc3Ryb2tlLXdpZHRoPScyJy8+PGNpcmNsZSBjeD0nMjg3JyBjeT0nMTAyJyByPScyLjUnLz48Y2lyY2xlIGN4PScyOTUnIGN5PScxMDInIHI9JzIuNScvPjxjaXJjbGUgY3g9JzMwMycgY3k9JzEwMicgcj0nMi41Jy8+PGVsbGlwc2UgY3g9JzM0MCcgY3k9JzEzMycgcng9JzI2JyByeT0nMTgnIGZpbGw9JyNmZmYnIHN0cm9rZT0nIzFmMmEyZScgc3Ryb2tlLXdpZHRoPScyJy8+PHRleHQgeD0nMzQwJyB5PScxNDAnIHRleHQtYW5jaG9yPSdtaWRkbGUnIGZvbnQtZmFtaWx5PSdTZWdvZSBVSSxBcmlhbCxzYW5zLXNlcmlmJyBmb250LXNpemU9JzIwJyBmb250LXdlaWdodD0nNzAwJyBmaWxsPScjZTA2NDRmJz4/PC90ZXh0Pjxwb2x5bGluZSBwb2ludHM9JzM4NiwxNjQgMzU0LDE2OCAzOTAsMTc2IDM3NSwxNzEgMzcwLDE3NCAzNjMsMTgxIDM3MywxOTMgMzc4LDE5NCAzODUsMTk2JyBmaWxsPSdub25lJyBzdHJva2U9JyMxZjJhMmUnIHN0cm9rZS13aWR0aD0nMicgc3Ryb2tlLWxpbmVqb2luPSdyb3VuZCcvPjxlbGxpcHNlIGN4PSczODAnIGN5PScyMzAnIHJ4PScyNCcgcnk9JzE2JyBmaWxsPScjZmZmJyBzdHJva2U9JyMxZjJhMmUnIHN0cm9rZS13aWR0aD0nMicvPjxjaXJjbGUgY3g9JzM3MicgY3k9JzIzMCcgcj0nMi41Jy8+PGNpcmNsZSBjeD0nMzgwJyBjeT0nMjMwJyByPScyLjUnLz48Y2lyY2xlIGN4PSczODgnIGN5PScyMzAnIHI9JzIuNScvPjxwYXRoIGQ9J00xMjAsMTQwIFExNTAsMTAwIDE4MCwxMzAgUTIwMCw5MCAyMzAsMTIwIFEyNjAsODAgMjkwLDEyMCBRMzIwLDEwMCAzNDAsMTQwJyBzdHJva2U9JyMxZjJhMmUnIHN0cm9rZS13aWR0aD0nMicgZmlsbD0nbm9uZScvPjxnIHRyYW5zZm9ybT0ndHJhbnNsYXRlKDIzMCwzMDApIHNjYWxlKDEuNiwxLjYpJz48cGF0aCBkPSdNLTM0LDkwIFEtMzYsMTggMCwxNCBRMzYsMTggMzQsOTAgWicgZmlsbD0nIzViN2ZiNScvPjxwYXRoIGQ9J00tMjgsMzAgUS00NiwwIC0zMCwtMjgnIHN0cm9rZT0nIzViN2ZiNScgc3Ryb2tlLXdpZHRoPScxNCcgZmlsbD0nbm9uZScgc3Ryb2tlLWxpbmVjYXA9J3JvdW5kJy8+PGNpcmNsZSBjeD0nLTI3JyBjeT0nLTMwJyByPSc5JyBmaWxsPScjZjJjOWE4Jy8+PHBhdGggZD0nTTI4LDMwIFE0NiwwIDMwLC0yOCcgc3Ryb2tlPScjNWI3ZmI1JyBzdHJva2Utd2lkdGg9JzE0JyBmaWxsPSdub25lJyBzdHJva2UtbGluZWNhcD0ncm91bmQnLz48Y2lyY2xlIGN4PScyNycgY3k9Jy0zMCcgcj0nOScgZmlsbD0nI2YyYzlhOCcvPjxyZWN0IHg9Jy03JyB5PSc0JyB3aWR0aD0nMTQnIGhlaWdodD0nMTQnIGZpbGw9JyNmMmM5YTgnLz48cGF0aCBkPSdNLTI2LC0yMiBRLTMwLDIwIC0yMCwyOCBMMjAsMjggUTMwLDIwIDI2LC0yMiBaJyBmaWxsPScjN2E0YTJlJy8+PGNpcmNsZSBjeD0nMCcgY3k9Jy0yMicgcj0nMjQnIGZpbGw9JyNmMmM5YTgnLz48cGF0aCBkPSdNLTI1LC0yMiBRLTI2LC01MCAwLC01MCBRMjYsLTUwIDI1LC0yMiBRMTQsLTM2IC00LC0zNCBRLTE2LC0zNCAtMjUsLTIyIFonIGZpbGw9JyM3YTRhMmUnLz48cGF0aCBkPSdNLTExLC0yMiBMLTUsLTIxJyBzdHJva2U9JyMxZjJhMmUnIHN0cm9rZS13aWR0aD0nMi40JyBzdHJva2UtbGluZWNhcD0ncm91bmQnLz48cGF0aCBkPSdNNSwtMjEgTDExLC0yMicgc3Ryb2tlPScjMWYyYTJlJyBzdHJva2Utd2lkdGg9JzIuNCcgc3Ryb2tlLWxpbmVjYXA9J3JvdW5kJy8+PHBhdGggZD0nTS03LC04IFEwLC0xMyA3LC04JyBzdHJva2U9JyMxZjJhMmUnIHN0cm9rZS13aWR0aD0nMi40JyBmaWxsPSdub25lJyBzdHJva2UtbGluZWNhcD0ncm91bmQnLz48L2c+PC9zdmc+" alt="Tegning av en jente som holder seg for hodet med mange tanker rundt seg"></div>
+ </div></div>
+</section>
+
+<!-- 7 -->
+<section class="slide" data-title="Tanker">
+ <div class="wrap">
+  <span class="tag">Tanker mange unge har</span>
+  <div class="bubblestage" id="bubbles"><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0naHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmcnIHZpZXdCb3g9JzAgMCA1NjAgMzE1JyB3aWR0aD0nNTYwJyBoZWlnaHQ9JzMxNSc+PHJlY3Qgd2lkdGg9JzU2MCcgaGVpZ2h0PSczMTUnIGZpbGw9JyNmNGVhZDgnLz48cmVjdCB5PScyNTAnIHdpZHRoPSc1NjAnIGhlaWdodD0nNjUnIGZpbGw9JyNkOGMzYTAnLz48cmVjdCB4PSczMCcgeT0nNDAnIHdpZHRoPScxODAnIGhlaWdodD0nMTEwJyByeD0nNicgZmlsbD0nIzJmNGY0NicvPjxwYXRoIGQ9J001MCw3MCBoNjAgTTUwLDkwIGgxMDAgTTUwLDExMCBoODAnIHN0cm9rZT0nI2ZmZicgc3Ryb2tlLXdpZHRoPSczJyBvcGFjaXR5PScuNicvPjxyZWN0IHg9JzI1MCcgeT0nMzUnIHdpZHRoPSc3MCcgaGVpZ2h0PSc5NScgZmlsbD0nI2NkZThmMicgc3Ryb2tlPScjZmZmJyBzdHJva2Utd2lkdGg9JzYnLz48bGluZSB4MT0nMjg1JyB5MT0nMzUnIHgyPScyODUnIHkyPScxMzAnIHN0cm9rZT0nI2ZmZicgc3Ryb2tlLXdpZHRoPSc0Jy8+PHJlY3QgeD0nMzQwJyB5PSczNScgd2lkdGg9JzcwJyBoZWlnaHQ9Jzk1JyBmaWxsPScjY2RlOGYyJyBzdHJva2U9JyNmZmYnIHN0cm9rZS13aWR0aD0nNicvPjxsaW5lIHgxPSczNzUnIHkxPSczNScgeDI9JzM3NScgeTI9JzEzMCcgc3Ryb2tlPScjZmZmJyBzdHJva2Utd2lkdGg9JzQnLz48ZyB0cmFuc2Zvcm09J3RyYW5zbGF0ZSgzMzAsMjAwKSBzY2FsZSgxLjA1LDEuMDUpJz48cGF0aCBkPSdNLTM0LDkwIFEtMzYsMTggMCwxNCBRMzYsMTggMzQsOTAgWicgZmlsbD0nI2UzYTAyNCcvPjxwYXRoIGQ9J00tMzAsMzAgUS00NCw2MCAtMzgsODgnIHN0cm9rZT0nI2UzYTAyNCcgc3Ryb2tlLXdpZHRoPScxNCcgZmlsbD0nbm9uZScgc3Ryb2tlLWxpbmVjYXA9J3JvdW5kJy8+PHBhdGggZD0nTTMwLDMwIFE0NCw2MCAzOCw4OCcgc3Ryb2tlPScjZTNhMDI0JyBzdHJva2Utd2lkdGg9JzE0JyBmaWxsPSdub25lJyBzdHJva2UtbGluZWNhcD0ncm91bmQnLz48cmVjdCB4PSctNycgeT0nNCcgd2lkdGg9JzE0JyBoZWlnaHQ9JzE0JyBmaWxsPScjZDlhMDdhJy8+PHBhdGggZD0nTS0yNiwtMjIgUS0zMCwyMCAtMjAsMjggTDIwLDI4IFEzMCwyMCAyNiwtMjIgWicgZmlsbD0nI2I1NTQzYScvPjxjaXJjbGUgY3g9JzAnIGN5PSctMjInIHI9JzI0JyBmaWxsPScjZDlhMDdhJy8+PHBhdGggZD0nTS0yNSwtMjIgUS0yNiwtNTAgMCwtNTAgUTI2LC01MCAyNSwtMjIgUTE0LC0zNiAtNCwtMzQgUS0xNiwtMzQgLTI1LC0yMiBaJyBmaWxsPScjYjU1NDNhJy8+PGNpcmNsZSBjeD0nLTgnIGN5PSctMjInIHI9JzIuNicgZmlsbD0nIzFmMmEyZScvPjxjaXJjbGUgY3g9JzgnIGN5PSctMjInIHI9JzIuNicgZmlsbD0nIzFmMmEyZScvPjxwYXRoIGQ9J00tOCwtMTIgUTAsLTUgOCwtMTInIHN0cm9rZT0nIzFmMmEyZScgc3Ryb2tlLXdpZHRoPScyLjQnIGZpbGw9J25vbmUnIHN0cm9rZS1saW5lY2FwPSdyb3VuZCcvPjwvZz48ZyB0cmFuc2Zvcm09J3RyYW5zbGF0ZSg0MjAsMTkwKSBzY2FsZSgxLjE1LDEuMTUpJz48cGF0aCBkPSdNLTM0LDkwIFEtMzYsMTggMCwxNCBRMzYsMTggMzQsOTAgWicgZmlsbD0nIzFmN2E3OCcvPjxwYXRoIGQ9J00tMzAsMzAgUS00NCw2MCAtMzgsODgnIHN0cm9rZT0nIzFmN2E3OCcgc3Ryb2tlLXdpZHRoPScxNCcgZmlsbD0nbm9uZScgc3Ryb2tlLWxpbmVjYXA9J3JvdW5kJy8+PHBhdGggZD0nTTMwLDMwIFE0NCw2MCAzOCw4OCcgc3Ryb2tlPScjMWY3YTc4JyBzdHJva2Utd2lkdGg9JzE0JyBmaWxsPSdub25lJyBzdHJva2UtbGluZWNhcD0ncm91bmQnLz48cmVjdCB4PSctNycgeT0nNCcgd2lkdGg9JzE0JyBoZWlnaHQ9JzE0JyBmaWxsPScjN2E0YTJlJy8+PGNpcmNsZSBjeD0nMCcgY3k9Jy0yMicgcj0nMjQnIGZpbGw9JyM3YTRhMmUnLz48cGF0aCBkPSdNLTI1LC0yMiBRLTI2LC01MCAwLC01MCBRMjYsLTUwIDI1LC0yMiBRMTQsLTM2IC00LC0zNCBRLTE2LC0zNCAtMjUsLTIyIFonIGZpbGw9JyMxZjFhMTcnLz48Y2lyY2xlIGN4PSctOCcgY3k9Jy0yMicgcj0nMi42JyBmaWxsPScjMWYyYTJlJy8+PGNpcmNsZSBjeD0nOCcgY3k9Jy0yMicgcj0nMi42JyBmaWxsPScjMWYyYTJlJy8+PHBhdGggZD0nTS04LC0xMiBRMCwtNSA4LC0xMicgc3Ryb2tlPScjMWYyYTJlJyBzdHJva2Utd2lkdGg9JzIuNCcgZmlsbD0nbm9uZScgc3Ryb2tlLWxpbmVjYXA9J3JvdW5kJy8+PC9nPjxnIHRyYW5zZm9ybT0ndHJhbnNsYXRlKDUwMCwyMDUpIHNjYWxlKDEuMCwxLjApJz48cGF0aCBkPSdNLTM0LDkwIFEtMzYsMTggMCwxNCBRMzYsMTggMzQsOTAgWicgZmlsbD0nI2UwNjQ0ZicvPjxwYXRoIGQ9J00tMzAsMzAgUS00NCw2MCAtMzgsODgnIHN0cm9rZT0nI2UwNjQ0Zicgc3Ryb2tlLXdpZHRoPScxNCcgZmlsbD0nbm9uZScgc3Ryb2tlLWxpbmVjYXA9J3JvdW5kJy8+PHBhdGggZD0nTTMwLDMwIFE0NCw2MCAzOCw4OCcgc3Ryb2tlPScjZTA2NDRmJyBzdHJva2Utd2lkdGg9JzE0JyBmaWxsPSdub25lJyBzdHJva2UtbGluZWNhcD0ncm91bmQnLz48cmVjdCB4PSctNycgeT0nNCcgd2lkdGg9JzE0JyBoZWlnaHQ9JzE0JyBmaWxsPScjZjJjOWE4Jy8+PHBhdGggZD0nTS0yNiwtMjIgUS0zMCwyMCAtMjAsMjggTDIwLDI4IFEzMCwyMCAyNiwtMjIgWicgZmlsbD0nI2UwYjI1YScvPjxjaXJjbGUgY3g9JzAnIGN5PSctMjInIHI9JzI0JyBmaWxsPScjZjJjOWE4Jy8+PHBhdGggZD0nTS0yNSwtMjIgUS0yNiwtNTAgMCwtNTAgUTI2LC01MCAyNSwtMjIgUTE0LC0zNiAtNCwtMzQgUS0xNiwtMzQgLTI1LC0yMiBaJyBmaWxsPScjZTBiMjVhJy8+PGNpcmNsZSBjeD0nLTgnIGN5PSctMjInIHI9JzIuNicgZmlsbD0nIzFmMmEyZScvPjxjaXJjbGUgY3g9JzgnIGN5PSctMjInIHI9JzIuNicgZmlsbD0nIzFmMmEyZScvPjxwYXRoIGQ9J00tOCwtMTIgUTAsLTUgOCwtMTInIHN0cm9rZT0nIzFmMmEyZScgc3Ryb2tlLXdpZHRoPScyLjQnIGZpbGw9J25vbmUnIHN0cm9rZS1saW5lY2FwPSdyb3VuZCcvPjwvZz48cmVjdCB4PScyOTAnIHk9JzI2Micgd2lkdGg9JzI2MCcgaGVpZ2h0PScxNCcgcng9JzQnIGZpbGw9JyM4YTZhNGEnLz48L3N2Zz4=" alt="Tegning av ungdommer i et klasserom"></div>
+  <div style="margin-top:.8rem;display:flex;gap:.6rem;flex-wrap:wrap;align-items:center">
+   <button class="btn" id="bubBtn">Vis en tanke 💭</button>
+   <button class="btn ghost" id="bubAll">Vis alle</button>
+   <span class="hint" style="margin:0">Les tankene i stillhet.</span>
+  </div>
+ </div>
+</section>
+
+<!-- 7b -->
+<section class="slide" data-title="Snakk om tankene">
+ <div class="wrap">
+  <span class="tag">Snakk om tankene</span>
+  <h2>Tanker mange unge har – hva nå?</h2>
+  <div class="talk" id="talk">
+   <div class="tstep">
+    <div class="tnum">1</div>
+    <div><h3>Tenk – ikke fortell</h3>
+     <p>Kjenner du igjen minst én av tankene? <b>Svar bare inni deg.</b></p>
+     <p>Tror du de fleste unge har tenkt minst én av dem?</p></div>
+   </div>
+   <div class="tstep">
+    <div class="tnum">2</div>
+    <div><h3>Finn mønsteret <small>i par</small></h3>
+     <p>Hva handler tankene om?</p>
+     <div class="tcats"><span>🪞 Utseende</span><span>📚 Prestasjon</span><span>🤝 Tilhørighet</span><span>🔭 Fremtid</span></div>
+     <p>Hvor kommer presset fra – sosiale medier, foreldre, venner eller oss selv?</p></div>
+   </div>
+   <div class="tstep">
+    <div class="tnum">3</div>
+    <div><h3>Normalt eller problem?</h3>
+     <p>Når blir slike tanker et problem?</p>
+     <button class="btn ghost" id="talkReveal" style="margin:.2rem 0">Vis svar</button>
+     <p class="treveal" id="talkAns">Det er helt vanlig å tenke slik innimellom. Det blir vanskelig når tankene tar over, varer lenge og gjør det tungt å fungere i hverdagen.</p></div>
+   </div>
+   <div class="tstep">
+    <div class="tnum">4</div>
+    <div><h3>Hva kan en venn si?</h3>
+     <p>Hva kunne du sagt til en venn som tenker <i>«Er jeg bra nok?»</i></p>
+     <p class="hint" style="margin:.3rem 0 0">🌳 Husk treet: knytt bånd!</p></div>
+   </div>
+  </div>
+  <div style="display:flex;gap:.6rem;flex-wrap:wrap;align-items:center;margin-top:.9rem">
+   <button class="btn" id="talkNext">Første spørsmål →</button>
+   <span class="hint" style="margin:0">Trenger du noen å snakke med? Helsesykepleier eller kontaktlærer er der for deg.</span>
+  </div>
+ </div>
+</section>
+
+<!-- 8 -->
+<section class="slide" data-title="Definisjoner">
+ <div class="wrap">
+  <span class="tag">Begreper</span>
+  <h2>Hva tror dere dette er definisjonene på?</h2>
+  <p class="lead">Velg riktig begrep for hver tekst.</p>
+  <div class="defs">
+   <div class="card def" data-answer="plager">
+    <p><span class="blank">………</span> er noe de fleste kjenner på innimellom, for eksempel bekymring, tristhet, søvnproblemer eller indre uro. Det henger ofte sammen med noe som skjer i livet, som stress før en prøve eller en krangel med en venn. Det kan være tungt mens det står på, men det går gjerne over igjen.</p>
+    <div class="vote"><button data-c="plager">Psykiske plager</button><button data-c="lidelser">Psykiske lidelser</button></div>
+    <div class="fb"></div>
+   </div>
+   <div class="card def" data-answer="lidelser">
+    <p><span class="blank">………</span> er et samlenavn for tilstander som påvirker tanker, følelser og hvordan vi har det med oss selv og andre. De varer over tid, er sterkere enn vanlige svingninger og gjør det vanskelig å få hverdagen til å fungere, på skolen, hjemme eller med venner. En lege eller psykolog kan stille en diagnose, og det finnes god hjelp å få.</p>
+    <div class="vote"><button data-c="plager">Psykiske plager</button><button data-c="lidelser">Psykiske lidelser</button></div>
+    <div class="fb"></div>
+   </div>
+  </div>
+  <div class="aha" id="defAha"><b>Forskjellen:</b> Plager er vanlige og går ofte over av seg selv. En lidelse er mer omfattende, varer lenger og gjør det vanskelig å fungere i hverdagen – den kan få en diagnose.</div>
+ </div>
+</section>
+
+<!-- 9 -->
+<section class="slide" data-title="Diagnoser">
+ <div class="wrap"><div class="split g-e">
+  <div>
+   <span class="tag">Snu kortene</span>
+   <h2>De vanligste psykiske diagnosene</h2>
+   <div class="flipgrid" id="flips"></div>
+   <p class="hint" id="flipHint">Trykk på et kort for å snu det.</p>
+  </div>
+  <div class="photo"><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0naHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmcnIHZpZXdCb3g9JzAgMCA1NjAgMzA5JyB3aWR0aD0nNTYwJyBoZWlnaHQ9JzMwOSc+PHJlY3Qgd2lkdGg9JzU2MCcgaGVpZ2h0PSczMDknIGZpbGw9JyNlNmU5ZWUnLz48cmVjdCB5PScyMzAnIHdpZHRoPSc1NjAnIGhlaWdodD0nNzknIGZpbGw9JyNjOWI3OWEnLz48ZyB0cmFuc2Zvcm09J3RyYW5zbGF0ZSgyNTAsNTApIHNjYWxlKDEuNiknIGZpbGw9JyM5YWE3YWQnPjxjaXJjbGUgY3g9JzAnIGN5PScwJyByPScxOCcvPjxjaXJjbGUgY3g9JzIyJyBjeT0nLTEwJyByPScyMicvPjxjaXJjbGUgY3g9JzQ2JyBjeT0nMCcgcj0nMTgnLz48cmVjdCB4PScwJyB5PScwJyB3aWR0aD0nNDYnIGhlaWdodD0nMTgnLz48L2c+PGxpbmUgeDE9JzI1NScgeTE9Jzg1JyB4Mj0nMjUwJyB5Mj0nMTAwJyBzdHJva2U9JyM2Zjk3YjgnIHN0cm9rZS13aWR0aD0nMycgc3Ryb2tlLWxpbmVjYXA9J3JvdW5kJy8+PGxpbmUgeDE9JzI2NCcgeTE9JzkxJyB4Mj0nMjU5JyB5Mj0nMTA2JyBzdHJva2U9JyM2Zjk3YjgnIHN0cm9rZS13aWR0aD0nMycgc3Ryb2tlLWxpbmVjYXA9J3JvdW5kJy8+PGxpbmUgeDE9JzI3MycgeTE9Jzk3JyB4Mj0nMjY4JyB5Mj0nMTEyJyBzdHJva2U9JyM2Zjk3YjgnIHN0cm9rZS13aWR0aD0nMycgc3Ryb2tlLWxpbmVjYXA9J3JvdW5kJy8+PGxpbmUgeDE9JzI4MicgeTE9Jzg1JyB4Mj0nMjc3JyB5Mj0nMTAwJyBzdHJva2U9JyM2Zjk3YjgnIHN0cm9rZS13aWR0aD0nMycgc3Ryb2tlLWxpbmVjYXA9J3JvdW5kJy8+PGxpbmUgeDE9JzI5MScgeTE9JzkxJyB4Mj0nMjg2JyB5Mj0nMTA2JyBzdHJva2U9JyM2Zjk3YjgnIHN0cm9rZS13aWR0aD0nMycgc3Ryb2tlLWxpbmVjYXA9J3JvdW5kJy8+PGxpbmUgeDE9JzMwMCcgeTE9Jzk3JyB4Mj0nMjk1JyB5Mj0nMTEyJyBzdHJva2U9JyM2Zjk3YjgnIHN0cm9rZS13aWR0aD0nMycgc3Ryb2tlLWxpbmVjYXA9J3JvdW5kJy8+PGxpbmUgeDE9JzMwOScgeTE9Jzg1JyB4Mj0nMzA0JyB5Mj0nMTAwJyBzdHJva2U9JyM2Zjk3YjgnIHN0cm9rZS13aWR0aD0nMycgc3Ryb2tlLWxpbmVjYXA9J3JvdW5kJy8+PGxpbmUgeDE9JzMxOCcgeTE9JzkxJyB4Mj0nMzEzJyB5Mj0nMTA2JyBzdHJva2U9JyM2Zjk3YjgnIHN0cm9rZS13aWR0aD0nMycgc3Ryb2tlLWxpbmVjYXA9J3JvdW5kJy8+PGxpbmUgeDE9JzMyNycgeTE9Jzk3JyB4Mj0nMzIyJyB5Mj0nMTEyJyBzdHJva2U9JyM2Zjk3YjgnIHN0cm9rZS13aWR0aD0nMycgc3Ryb2tlLWxpbmVjYXA9J3JvdW5kJy8+PGcgdHJhbnNmb3JtPSd0cmFuc2xhdGUoMjkwLDE3MCkgc2NhbGUoMS4xNSwxLjE1KSc+PHBhdGggZD0nTS0zNCw5MCBRLTM2LDE4IDAsMTQgUTM2LDE4IDM0LDkwIFonIGZpbGw9JyM3YTg3OTQnLz48cGF0aCBkPSdNLTI4LDMwIFEtNDYsMCAtMzAsLTI4JyBzdHJva2U9JyM3YTg3OTQnIHN0cm9rZS13aWR0aD0nMTQnIGZpbGw9J25vbmUnIHN0cm9rZS1saW5lY2FwPSdyb3VuZCcvPjxjaXJjbGUgY3g9Jy0yNycgY3k9Jy0zMCcgcj0nOScgZmlsbD0nI2YyYzlhOCcvPjxwYXRoIGQ9J00yOCwzMCBRNDYsMCAzMCwtMjgnIHN0cm9rZT0nIzdhODc5NCcgc3Ryb2tlLXdpZHRoPScxNCcgZmlsbD0nbm9uZScgc3Ryb2tlLWxpbmVjYXA9J3JvdW5kJy8+PGNpcmNsZSBjeD0nMjcnIGN5PSctMzAnIHI9JzknIGZpbGw9JyNmMmM5YTgnLz48cmVjdCB4PSctNycgeT0nNCcgd2lkdGg9JzE0JyBoZWlnaHQ9JzE0JyBmaWxsPScjZjJjOWE4Jy8+PGNpcmNsZSBjeD0nMCcgY3k9Jy0yMicgcj0nMjQnIGZpbGw9JyNmMmM5YTgnLz48cGF0aCBkPSdNLTI1LC0yMiBRLTI2LC01MCAwLC01MCBRMjYsLTUwIDI1LC0yMiBRMTQsLTM2IC00LC0zNCBRLTE2LC0zNCAtMjUsLTIyIFonIGZpbGw9JyNlMGIyNWEnLz48cGF0aCBkPSdNLTExLC0yMiBMLTUsLTIxJyBzdHJva2U9JyMxZjJhMmUnIHN0cm9rZS13aWR0aD0nMi40JyBzdHJva2UtbGluZWNhcD0ncm91bmQnLz48cGF0aCBkPSdNNSwtMjEgTDExLC0yMicgc3Ryb2tlPScjMWYyYTJlJyBzdHJva2Utd2lkdGg9JzIuNCcgc3Ryb2tlLWxpbmVjYXA9J3JvdW5kJy8+PHBhdGggZD0nTS03LC04IFEwLC0xMyA3LC04JyBzdHJva2U9JyMxZjJhMmUnIHN0cm9rZS13aWR0aD0nMi40JyBmaWxsPSdub25lJyBzdHJva2UtbGluZWNhcD0ncm91bmQnLz48L2c+PHJlY3QgeD0nMTUwJyB5PScyNDYnIHdpZHRoPScyODAnIGhlaWdodD0nMTYnIHJ4PSc0JyBmaWxsPScjOGE2YTRhJy8+PHJlY3QgeD0nMTcwJyB5PScyMzInIHdpZHRoPSc3MCcgaGVpZ2h0PScxNCcgZmlsbD0nIzFmN2E3OCcvPjxyZWN0IHg9JzE3NicgeT0nMjIyJyB3aWR0aD0nNjAnIGhlaWdodD0nMTAnIGZpbGw9JyNlM2EwMjQnLz48L3N2Zz4=" alt="Tegning av en gutt som holder seg for hodet under en regnsky"></div>
+ </div></div>
+</section>
+
+<!-- 10 -->
+<section class="slide" data-title="Diktet">
+ <div class="wrap"><div class="split g-f">
+  <div class="poem" id="poem"></div>
+  <div>
+   <span class="tag">Les høyt</span>
+   <h2>Les diktet. Les det så nedenfra og opp.</h2>
+   <div class="rule"></div>
+   <button class="btn" id="poemBtn">⇅ Snu diktet</button>
+   <p class="hint" id="poemHint">Hva skjer med budskapet når du leser baklengs?</p>
+   <div class="help"><b>Trenger du noen å snakke med?</b><br>Snakk med helsesykepleier, kontaktlærer eller en voksen du stoler på.<br>Anonymt: Kors på halsen (Røde Kors) 800 33 321 · Mental Helse hjelpetelefon 116 123</div>
+  </div>
+ </div></div>
+</section>
+
+</main>
+
+<div class="nav">
+ <button class="arrow" id="prev">← Forrige</button>
+ <span class="counter" id="counter"></span>
+ <button class="arrow" id="next">Neste →</button>
+</div>
+<footer>Utviklet av Stine Mari Sægrov · <a href="/">edtechstine.no</a></footer>
+
+<div class="modal" id="srcModal" role="dialog" aria-modal="true" aria-labelledby="srcH">
+ <div class="card">
+  <h3 id="srcH">Kilder og videoer</h3>
+  <ul>
+   <li>NDLA. <i>Vi spør barn: Hva er lykke?</i> Helsefremmende arbeid. <a href="https://ndla.no/subject:1:2cbe8089-7d7b-407f-8f04-fbfdc116abc1/topic:2:183730/topic:2:184442/resource:1:54443" target="_blank" rel="noopener">ndla.no</a></li>
+   <li>NRK. <i>Kort fortalt – Hva er psykisk helse?</i> <a href="https://www.nrk.no/video/kort-fortalt---hva-er-psykisk-helse_a39f9d93-0edd-47d1-840f-c173c92aabc0" target="_blank" rel="noopener">nrk.no</a></li>
+   <li><i>No arms, no legs, no worries</i> (video). <a href="https://www.youtube.com/watch?v=vAVbMggSU48" target="_blank" rel="noopener">youtube.com</a></li>
+   <li>Store norske leksikon: <a href="https://snl.no/livskvalitet" target="_blank" rel="noopener">livskvalitet</a> · <a href="https://snl.no/f%C3%B8lelse" target="_blank" rel="noopener">følelse</a></li>
+  </ul>
+  <p class="hint">Illustrasjonene, diktet og tekstene er laget for dette opplegget.</p>
+  <button class="btn" id="srcClose">Lukk</button>
+ </div>
+</div>
+
+<script>
+(function(){
+const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
+const IMG={"center": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0naHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmcnIHZpZXdCb3g9JzAgMCA0MjAgMjYyJyB3aWR0aD0nNDIwJyBoZWlnaHQ9JzI2Mic+PHJlY3Qgd2lkdGg9JzIxMCcgaGVpZ2h0PScyNjInIGZpbGw9JyNkNWQ4ZGInLz48cmVjdCB4PScyMTAnIHdpZHRoPScyMTAnIGhlaWdodD0nMjYyJyBmaWxsPScjZmJlZmQ0Jy8+PGcgdHJhbnNmb3JtPSd0cmFuc2xhdGUoNzAsNTApIHNjYWxlKDEuMiknIGZpbGw9JyM4ZjlhYTAnPjxjaXJjbGUgY3g9JzAnIGN5PScwJyByPScxOCcvPjxjaXJjbGUgY3g9JzIyJyBjeT0nLTEwJyByPScyMicvPjxjaXJjbGUgY3g9JzQ2JyBjeT0nMCcgcj0nMTgnLz48cmVjdCB4PScwJyB5PScwJyB3aWR0aD0nNDYnIGhlaWdodD0nMTgnLz48L2c+PGxpbmUgeDE9Jzc4JyB5MT0nODAnIHgyPSc3NCcgeTI9Jzk0JyBzdHJva2U9JyM2Zjk3YjgnIHN0cm9rZS13aWR0aD0nMi41JyBzdHJva2UtbGluZWNhcD0ncm91bmQnLz48bGluZSB4MT0nODgnIHkxPSc4OCcgeDI9Jzg0JyB5Mj0nMTAyJyBzdHJva2U9JyM2Zjk3YjgnIHN0cm9rZS13aWR0aD0nMi41JyBzdHJva2UtbGluZWNhcD0ncm91bmQnLz48bGluZSB4MT0nOTgnIHkxPSc4MCcgeDI9Jzk0JyB5Mj0nOTQnIHN0cm9rZT0nIzZmOTdiOCcgc3Ryb2tlLXdpZHRoPScyLjUnIHN0cm9rZS1saW5lY2FwPSdyb3VuZCcvPjxsaW5lIHgxPScxMDgnIHkxPSc4OCcgeDI9JzEwNCcgeTI9JzEwMicgc3Ryb2tlPScjNmY5N2I4JyBzdHJva2Utd2lkdGg9JzIuNScgc3Ryb2tlLWxpbmVjYXA9J3JvdW5kJy8+PGxpbmUgeDE9JzExOCcgeTE9JzgwJyB4Mj0nMTE0JyB5Mj0nOTQnIHN0cm9rZT0nIzZmOTdiOCcgc3Ryb2tlLXdpZHRoPScyLjUnIHN0cm9rZS1saW5lY2FwPSdyb3VuZCcvPjxsaW5lIHgxPScxMjgnIHkxPSc4OCcgeDI9JzEyNCcgeTI9JzEwMicgc3Ryb2tlPScjNmY5N2I4JyBzdHJva2Utd2lkdGg9JzIuNScgc3Ryb2tlLWxpbmVjYXA9J3JvdW5kJy8+PGxpbmUgeDE9JzMxNScgeTE9JzI4JyB4Mj0nMzE1JyB5Mj0nMTgnIHN0cm9rZT0nI2UzYTAyNCcgc3Ryb2tlLXdpZHRoPSc0JyBzdHJva2UtbGluZWNhcD0ncm91bmQnIHRyYW5zZm9ybT0ncm90YXRlKDAgMzE1IDYwKScvPjxsaW5lIHgxPSczMTUnIHkxPScyOCcgeDI9JzMxNScgeTI9JzE4JyBzdHJva2U9JyNlM2EwMjQnIHN0cm9rZS13aWR0aD0nNCcgc3Ryb2tlLWxpbmVjYXA9J3JvdW5kJyB0cmFuc2Zvcm09J3JvdGF0ZSgzMCAzMTUgNjApJy8+PGxpbmUgeDE9JzMxNScgeTE9JzI4JyB4Mj0nMzE1JyB5Mj0nMTgnIHN0cm9rZT0nI2UzYTAyNCcgc3Ryb2tlLXdpZHRoPSc0JyBzdHJva2UtbGluZWNhcD0ncm91bmQnIHRyYW5zZm9ybT0ncm90YXRlKDYwIDMxNSA2MCknLz48bGluZSB4MT0nMzE1JyB5MT0nMjgnIHgyPSczMTUnIHkyPScxOCcgc3Ryb2tlPScjZTNhMDI0JyBzdHJva2Utd2lkdGg9JzQnIHN0cm9rZS1saW5lY2FwPSdyb3VuZCcgdHJhbnNmb3JtPSdyb3RhdGUoOTAgMzE1IDYwKScvPjxsaW5lIHgxPSczMTUnIHkxPScyOCcgeDI9JzMxNScgeTI9JzE4JyBzdHJva2U9JyNlM2EwMjQnIHN0cm9rZS13aWR0aD0nNCcgc3Ryb2tlLWxpbmVjYXA9J3JvdW5kJyB0cmFuc2Zvcm09J3JvdGF0ZSgxMjAgMzE1IDYwKScvPjxsaW5lIHgxPSczMTUnIHkxPScyOCcgeDI9JzMxNScgeTI9JzE4JyBzdHJva2U9JyNlM2EwMjQnIHN0cm9rZS13aWR0aD0nNCcgc3Ryb2tlLWxpbmVjYXA9J3JvdW5kJyB0cmFuc2Zvcm09J3JvdGF0ZSgxNTAgMzE1IDYwKScvPjxsaW5lIHgxPSczMTUnIHkxPScyOCcgeDI9JzMxNScgeTI9JzE4JyBzdHJva2U9JyNlM2EwMjQnIHN0cm9rZS13aWR0aD0nNCcgc3Ryb2tlLWxpbmVjYXA9J3JvdW5kJyB0cmFuc2Zvcm09J3JvdGF0ZSgxODAgMzE1IDYwKScvPjxsaW5lIHgxPSczMTUnIHkxPScyOCcgeDI9JzMxNScgeTI9JzE4JyBzdHJva2U9JyNlM2EwMjQnIHN0cm9rZS13aWR0aD0nNCcgc3Ryb2tlLWxpbmVjYXA9J3JvdW5kJyB0cmFuc2Zvcm09J3JvdGF0ZSgyMTAgMzE1IDYwKScvPjxsaW5lIHgxPSczMTUnIHkxPScyOCcgeDI9JzMxNScgeTI9JzE4JyBzdHJva2U9JyNlM2EwMjQnIHN0cm9rZS13aWR0aD0nNCcgc3Ryb2tlLWxpbmVjYXA9J3JvdW5kJyB0cmFuc2Zvcm09J3JvdGF0ZSgyNDAgMzE1IDYwKScvPjxsaW5lIHgxPSczMTUnIHkxPScyOCcgeDI9JzMxNScgeTI9JzE4JyBzdHJva2U9JyNlM2EwMjQnIHN0cm9rZS13aWR0aD0nNCcgc3Ryb2tlLWxpbmVjYXA9J3JvdW5kJyB0cmFuc2Zvcm09J3JvdGF0ZSgyNzAgMzE1IDYwKScvPjxsaW5lIHgxPSczMTUnIHkxPScyOCcgeDI9JzMxNScgeTI9JzE4JyBzdHJva2U9JyNlM2EwMjQnIHN0cm9rZS13aWR0aD0nNCcgc3Ryb2tlLWxpbmVjYXA9J3JvdW5kJyB0cmFuc2Zvcm09J3JvdGF0ZSgzMDAgMzE1IDYwKScvPjxsaW5lIHgxPSczMTUnIHkxPScyOCcgeDI9JzMxNScgeTI9JzE4JyBzdHJva2U9JyNlM2EwMjQnIHN0cm9rZS13aWR0aD0nNCcgc3Ryb2tlLWxpbmVjYXA9J3JvdW5kJyB0cmFuc2Zvcm09J3JvdGF0ZSgzMzAgMzE1IDYwKScvPjxjaXJjbGUgY3g9JzMxNScgY3k9JzYwJyByPScyNicgZmlsbD0nI2UzYTAyNCcvPjxnIHRyYW5zZm9ybT0ndHJhbnNsYXRlKDEwNSwxOTApIHNjYWxlKDAuOSwwLjkpJz48cGF0aCBkPSdNLTM0LDkwIFEtMzYsMTggMCwxNCBRMzYsMTggMzQsOTAgWicgZmlsbD0nIzhiOTE5NicvPjxwYXRoIGQ9J00tMzAsMzAgUS00NCw2MCAtMzgsODgnIHN0cm9rZT0nIzhiOTE5Nicgc3Ryb2tlLXdpZHRoPScxNCcgZmlsbD0nbm9uZScgc3Ryb2tlLWxpbmVjYXA9J3JvdW5kJy8+PHBhdGggZD0nTTMwLDMwIFE0NCw2MCAzOCw4OCcgc3Ryb2tlPScjOGI5MTk2JyBzdHJva2Utd2lkdGg9JzE0JyBmaWxsPSdub25lJyBzdHJva2UtbGluZWNhcD0ncm91bmQnLz48cmVjdCB4PSctNycgeT0nNCcgd2lkdGg9JzE0JyBoZWlnaHQ9JzE0JyBmaWxsPScjYTg2YjQ1Jy8+PGNpcmNsZSBjeD0nMCcgY3k9Jy0yMicgcj0nMjQnIGZpbGw9JyNhODZiNDUnLz48cGF0aCBkPSdNLTI1LC0yMiBRLTI2LC01MCAwLC01MCBRMjYsLTUwIDI1LC0yMiBRMTQsLTM2IC00LC0zNCBRLTE2LC0zNCAtMjUsLTIyIFonIGZpbGw9JyMxZjFhMTcnLz48cGF0aCBkPSdNLTExLC0yMiBMLTUsLTIxJyBzdHJva2U9JyMxZjJhMmUnIHN0cm9rZS13aWR0aD0nMi40JyBzdHJva2UtbGluZWNhcD0ncm91bmQnLz48cGF0aCBkPSdNNSwtMjEgTDExLC0yMicgc3Ryb2tlPScjMWYyYTJlJyBzdHJva2Utd2lkdGg9JzIuNCcgc3Ryb2tlLWxpbmVjYXA9J3JvdW5kJy8+PHBhdGggZD0nTS03LC04IFEwLC0xMyA3LC04JyBzdHJva2U9JyMxZjJhMmUnIHN0cm9rZS13aWR0aD0nMi40JyBmaWxsPSdub25lJyBzdHJva2UtbGluZWNhcD0ncm91bmQnLz48L2c+PGcgdHJhbnNmb3JtPSd0cmFuc2xhdGUoMzE1LDE5MCkgc2NhbGUoMC45LDAuOSknPjxwYXRoIGQ9J00tMzQsOTAgUS0zNiwxOCAwLDE0IFEzNiwxOCAzNCw5MCBaJyBmaWxsPScjZTNhMDI0Jy8+PHBhdGggZD0nTS0yOCwyOCBRLTUyLDAgLTYyLC00MCcgc3Ryb2tlPScjZTNhMDI0JyBzdHJva2Utd2lkdGg9JzE0JyBmaWxsPSdub25lJyBzdHJva2UtbGluZWNhcD0ncm91bmQnLz48Y2lyY2xlIGN4PSctNjMnIGN5PSctNDQnIHI9JzgnIGZpbGw9JyNhODZiNDUnLz48cGF0aCBkPSdNMjgsMjggUTUyLDAgNjIsLTQwJyBzdHJva2U9JyNlM2EwMjQnIHN0cm9rZS13aWR0aD0nMTQnIGZpbGw9J25vbmUnIHN0cm9rZS1saW5lY2FwPSdyb3VuZCcvPjxjaXJjbGUgY3g9JzYzJyBjeT0nLTQ0JyByPSc4JyBmaWxsPScjYTg2YjQ1Jy8+PHJlY3QgeD0nLTcnIHk9JzQnIHdpZHRoPScxNCcgaGVpZ2h0PScxNCcgZmlsbD0nI2E4NmI0NScvPjxjaXJjbGUgY3g9JzAnIGN5PSctMjInIHI9JzI0JyBmaWxsPScjYTg2YjQ1Jy8+PHBhdGggZD0nTS0yNSwtMjIgUS0yNiwtNTAgMCwtNTAgUTI2LC01MCAyNSwtMjIgUTE0LC0zNiAtNCwtMzQgUS0xNiwtMzQgLTI1LC0yMiBaJyBmaWxsPScjMWYxYTE3Jy8+PGNpcmNsZSBjeD0nLTgnIGN5PSctMjInIHI9JzIuNicgZmlsbD0nIzFmMmEyZScvPjxjaXJjbGUgY3g9JzgnIGN5PSctMjInIHI9JzIuNicgZmlsbD0nIzFmMmEyZScvPjxwYXRoIGQ9J00tOCwtMTIgUTAsLTUgOCwtMTInIHN0cm9rZT0nIzFmMmEyZScgc3Ryb2tlLXdpZHRoPScyLjQnIGZpbGw9J25vbmUnIHN0cm9rZS1saW5lY2FwPSdyb3VuZCcvPjwvZz48L3N2Zz4=", "sykdom": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0naHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmcnIHZpZXdCb3g9JzAgMCA0MjAgMjYyJyB3aWR0aD0nNDIwJyBoZWlnaHQ9JzI2Mic+PHJlY3Qgd2lkdGg9JzQyMCcgaGVpZ2h0PScyNjInIGZpbGw9JyNmMmY3ZjgnLz48cmVjdCB5PScxOTAnIHdpZHRoPSc0MjAnIGhlaWdodD0nNzInIGZpbGw9JyNlOWUzZDgnLz48cmVjdCB4PSc2MCcgeT0nMTQwJyB3aWR0aD0nMzAwJyBoZWlnaHQ9JzYwJyByeD0nMTAnIGZpbGw9JyNmZmYnIHN0cm9rZT0nI2M3ZDNkNicgc3Ryb2tlLXdpZHRoPSczJy8+PHJlY3QgeD0nNzAnIHk9JzEyMCcgd2lkdGg9JzkwJyBoZWlnaHQ9JzQwJyByeD0nMTYnIGZpbGw9JyNlZWY0ZjUnLz48cGF0aCBkPSdNMTUwLDE1MCBRMjQwLDEyMCAzNTAsMTUwIEwzNTAsMTkwIEwxNTAsMTkwIFonIGZpbGw9JyNkOGVlZWMnLz48Y2lyY2xlIGN4PScxMjAnIGN5PScxMzAnIHI9JzI2JyBmaWxsPScjZjJjOWE4Jy8+PHBhdGggZD0nTTk1LDEyNiBRMTAwLDEwMCAxMjQsMTA0IFExNDYsMTA2IDE0NiwxMjggUTEzMCwxMTQgOTUsMTI2WicgZmlsbD0nI2UwYjI1YScvPjxwYXRoIGQ9J00xMDgsMTMyIFExMTIsMTM1IDExNiwxMzIgTTEyNiwxMzIgUTEzMCwxMzUgMTM0LDEzMicgc3Ryb2tlPScjMWYyYTJlJyBzdHJva2Utd2lkdGg9JzInIGZpbGw9J25vbmUnLz48cmVjdCB4PSc2MCcgeT0nMjAwJyB3aWR0aD0nMTInIGhlaWdodD0nNTAnIGZpbGw9JyNiOGM0YzcnLz48cmVjdCB4PSczNDgnIHk9JzIwMCcgd2lkdGg9JzEyJyBoZWlnaHQ9JzUwJyBmaWxsPScjYjhjNGM3Jy8+PHBhdGggZD0nTTMwMCw0MCBMMzgwLDQwIEwzODAsNjAgTDMwMCw2MFonIGZpbGw9JyNmZmYnIHN0cm9rZT0nI2UwNjQ0Zicgc3Ryb2tlLXdpZHRoPSczJy8+PHJlY3QgeD0nMzM0JyB5PSczMCcgd2lkdGg9JzEyJyBoZWlnaHQ9JzQwJyBmaWxsPScjZTA2NDRmJy8+PHJlY3QgeD0nMzIwJyB5PSc0NCcgd2lkdGg9JzQwJyBoZWlnaHQ9JzEyJyBmaWxsPScjZTA2NDRmJy8+PHBhdGggZD0nTTQyMCwxMjAgUTMzMCwxMTggMjYyLDE0MCcgc3Ryb2tlPScjMWY3YTc4JyBzdHJva2Utd2lkdGg9JzIyJyBmaWxsPSdub25lJyBzdHJva2UtbGluZWNhcD0ncm91bmQnLz48ZWxsaXBzZSBjeD0nMjUyJyBjeT0nMTQyJyByeD0nMTYnIHJ5PScxMCcgZmlsbD0nI2E4NmI0NScvPjwvc3ZnPg==", "skole": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0naHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmcnIHZpZXdCb3g9JzAgMCA0MjAgMjYyJyB3aWR0aD0nNDIwJyBoZWlnaHQ9JzI2Mic+PHJlY3Qgd2lkdGg9JzQyMCcgaGVpZ2h0PScyNjInIGZpbGw9JyNmNGVhZDgnLz48cmVjdCB5PScyMDAnIHdpZHRoPSc0MjAnIGhlaWdodD0nNjInIGZpbGw9JyNkOGMzYTAnLz48cmVjdCB4PScxMTAnIHk9JzMwJyB3aWR0aD0nMjAwJyBoZWlnaHQ9JzkwJyByeD0nNicgZmlsbD0nIzJmNGY0Nicgc3Ryb2tlPScjOGE2YTRhJyBzdHJva2Utd2lkdGg9JzYnLz48dGV4dCB4PScyMTAnIHk9Jzg2JyB0ZXh0LWFuY2hvcj0nbWlkZGxlJyBmb250LWZhbWlseT0nU2Vnb2UgVUksQXJpYWwsc2Fucy1zZXJpZicgZm9udC1zaXplPSczMCcgZm9udC13ZWlnaHQ9JzcwMCcgZmlsbD0nI2ZmZicgb3BhY2l0eT0nLjg1Jz5hwrIgKyBiwrIgPSBjwrI8L3RleHQ+PGcgdHJhbnNmb3JtPSd0cmFuc2xhdGUoODAsMTY1KSBzY2FsZSgwLjc1LDAuNzUpJz48cGF0aCBkPSdNLTM0LDkwIFEtMzYsMTggMCwxNCBRMzYsMTggMzQsOTAgWicgZmlsbD0nIzFmN2E3OCcvPjxwYXRoIGQ9J00tMzAsMzAgUS00NCw2MCAtMzgsODgnIHN0cm9rZT0nIzFmN2E3OCcgc3Ryb2tlLXdpZHRoPScxNCcgZmlsbD0nbm9uZScgc3Ryb2tlLWxpbmVjYXA9J3JvdW5kJy8+PHBhdGggZD0nTTMwLDMwIFE0NCw2MCAzOCw4OCcgc3Ryb2tlPScjMWY3YTc4JyBzdHJva2Utd2lkdGg9JzE0JyBmaWxsPSdub25lJyBzdHJva2UtbGluZWNhcD0ncm91bmQnLz48cmVjdCB4PSctNycgeT0nNCcgd2lkdGg9JzE0JyBoZWlnaHQ9JzE0JyBmaWxsPScjZDlhMDdhJy8+PGNpcmNsZSBjeD0nMCcgY3k9Jy0yMicgcj0nMjQnIGZpbGw9JyNkOWEwN2EnLz48cGF0aCBkPSdNLTI1LC0yMiBRLTI2LC01MCAwLC01MCBRMjYsLTUwIDI1LC0yMiBRMTQsLTM2IC00LC0zNCBRLTE2LC0zNCAtMjUsLTIyIFonIGZpbGw9JyMzYjJhMjAnLz48Y2lyY2xlIGN4PScwJyBjeT0nLTIyJyByPScyNCcgZmlsbD0nIzNiMmEyMCcvPjwvZz48cmVjdCB4PScyNScgeT0nMjEyJyB3aWR0aD0nMTEwJyBoZWlnaHQ9JzEyJyByeD0nMycgZmlsbD0nIzhhNmE0YScvPjxnIHRyYW5zZm9ybT0ndHJhbnNsYXRlKDIxMCwxNjUpIHNjYWxlKDAuNzUsMC43NSknPjxwYXRoIGQ9J00tMzQsOTAgUS0zNiwxOCAwLDE0IFEzNiwxOCAzNCw5MCBaJyBmaWxsPScjZTA2NDRmJy8+PHBhdGggZD0nTS0zMCwzMCBRLTQ0LDYwIC0zOCw4OCcgc3Ryb2tlPScjZTA2NDRmJyBzdHJva2Utd2lkdGg9JzE0JyBmaWxsPSdub25lJyBzdHJva2UtbGluZWNhcD0ncm91bmQnLz48cGF0aCBkPSdNMzAsMzAgUTQ0LDYwIDM4LDg4JyBzdHJva2U9JyNlMDY0NGYnIHN0cm9rZS13aWR0aD0nMTQnIGZpbGw9J25vbmUnIHN0cm9rZS1saW5lY2FwPSdyb3VuZCcvPjxyZWN0IHg9Jy03JyB5PSc0JyB3aWR0aD0nMTQnIGhlaWdodD0nMTQnIGZpbGw9JyM3YTRhMmUnLz48Y2lyY2xlIGN4PScwJyBjeT0nLTIyJyByPScyNCcgZmlsbD0nIzdhNGEyZScvPjxwYXRoIGQ9J00tMjUsLTIyIFEtMjYsLTUwIDAsLTUwIFEyNiwtNTAgMjUsLTIyIFExNCwtMzYgLTQsLTM0IFEtMTYsLTM0IC0yNSwtMjIgWicgZmlsbD0nIzFmMWExNycvPjxjaXJjbGUgY3g9JzAnIGN5PSctMjInIHI9JzI0JyBmaWxsPScjMWYxYTE3Jy8+PC9nPjxyZWN0IHg9JzE1NScgeT0nMjEyJyB3aWR0aD0nMTEwJyBoZWlnaHQ9JzEyJyByeD0nMycgZmlsbD0nIzhhNmE0YScvPjxnIHRyYW5zZm9ybT0ndHJhbnNsYXRlKDM0MCwxNjUpIHNjYWxlKDAuNzUsMC43NSknPjxwYXRoIGQ9J00tMzQsOTAgUS0zNiwxOCAwLDE0IFEzNiwxOCAzNCw5MCBaJyBmaWxsPScjZTNhMDI0Jy8+PHBhdGggZD0nTS0zMCwzMCBRLTQ0LDYwIC0zOCw4OCcgc3Ryb2tlPScjZTNhMDI0JyBzdHJva2Utd2lkdGg9JzE0JyBmaWxsPSdub25lJyBzdHJva2UtbGluZWNhcD0ncm91bmQnLz48cGF0aCBkPSdNMzAsMzAgUTQ0LDYwIDM4LDg4JyBzdHJva2U9JyNlM2EwMjQnIHN0cm9rZS13aWR0aD0nMTQnIGZpbGw9J25vbmUnIHN0cm9rZS1saW5lY2FwPSdyb3VuZCcvPjxyZWN0IHg9Jy03JyB5PSc0JyB3aWR0aD0nMTQnIGhlaWdodD0nMTQnIGZpbGw9JyNmMmM5YTgnLz48Y2lyY2xlIGN4PScwJyBjeT0nLTIyJyByPScyNCcgZmlsbD0nI2YyYzlhOCcvPjxwYXRoIGQ9J00tMjUsLTIyIFEtMjYsLTUwIDAsLTUwIFEyNiwtNTAgMjUsLTIyIFExNCwtMzYgLTQsLTM0IFEtMTYsLTM0IC0yNSwtMjIgWicgZmlsbD0nI2UwYjI1YScvPjxjaXJjbGUgY3g9JzAnIGN5PSctMjInIHI9JzI0JyBmaWxsPScjZTBiMjVhJy8+PC9nPjxyZWN0IHg9JzI4NScgeT0nMjEyJyB3aWR0aD0nMTEwJyBoZWlnaHQ9JzEyJyByeD0nMycgZmlsbD0nIzhhNmE0YScvPjwvc3ZnPg==", "vennskap": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0naHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmcnIHZpZXdCb3g9JzAgMCA0MjAgMjYyJyB3aWR0aD0nNDIwJyBoZWlnaHQ9JzI2Mic+PHJlY3Qgd2lkdGg9JzQyMCcgaGVpZ2h0PScyNjInIGZpbGw9JyNlYWY0ZmInLz48cmVjdCB5PScyMDAnIHdpZHRoPSc0MjAnIGhlaWdodD0nNjInIGZpbGw9JyNjZmUzYzgnLz48cGF0aCBkPSdNMCwyMDAgUTIxMCwxNzAgNDIwLDIwMCcgZmlsbD0nI2I2ZDZhYicvPjxsaW5lIHgxPSczNTAnIHkxPScyMicgeDI9JzM1MCcgeTI9JzEyJyBzdHJva2U9JyNlM2EwMjQnIHN0cm9rZS13aWR0aD0nNCcgc3Ryb2tlLWxpbmVjYXA9J3JvdW5kJyB0cmFuc2Zvcm09J3JvdGF0ZSgwIDM1MCA1MCknLz48bGluZSB4MT0nMzUwJyB5MT0nMjInIHgyPSczNTAnIHkyPScxMicgc3Ryb2tlPScjZTNhMDI0JyBzdHJva2Utd2lkdGg9JzQnIHN0cm9rZS1saW5lY2FwPSdyb3VuZCcgdHJhbnNmb3JtPSdyb3RhdGUoMzAgMzUwIDUwKScvPjxsaW5lIHgxPSczNTAnIHkxPScyMicgeDI9JzM1MCcgeTI9JzEyJyBzdHJva2U9JyNlM2EwMjQnIHN0cm9rZS13aWR0aD0nNCcgc3Ryb2tlLWxpbmVjYXA9J3JvdW5kJyB0cmFuc2Zvcm09J3JvdGF0ZSg2MCAzNTAgNTApJy8+PGxpbmUgeDE9JzM1MCcgeTE9JzIyJyB4Mj0nMzUwJyB5Mj0nMTInIHN0cm9rZT0nI2UzYTAyNCcgc3Ryb2tlLXdpZHRoPSc0JyBzdHJva2UtbGluZWNhcD0ncm91bmQnIHRyYW5zZm9ybT0ncm90YXRlKDkwIDM1MCA1MCknLz48bGluZSB4MT0nMzUwJyB5MT0nMjInIHgyPSczNTAnIHkyPScxMicgc3Ryb2tlPScjZTNhMDI0JyBzdHJva2Utd2lkdGg9JzQnIHN0cm9rZS1saW5lY2FwPSdyb3VuZCcgdHJhbnNmb3JtPSdyb3RhdGUoMTIwIDM1MCA1MCknLz48bGluZSB4MT0nMzUwJyB5MT0nMjInIHgyPSczNTAnIHkyPScxMicgc3Ryb2tlPScjZTNhMDI0JyBzdHJva2Utd2lkdGg9JzQnIHN0cm9rZS1saW5lY2FwPSdyb3VuZCcgdHJhbnNmb3JtPSdyb3RhdGUoMTUwIDM1MCA1MCknLz48bGluZSB4MT0nMzUwJyB5MT0nMjInIHgyPSczNTAnIHkyPScxMicgc3Ryb2tlPScjZTNhMDI0JyBzdHJva2Utd2lkdGg9JzQnIHN0cm9rZS1saW5lY2FwPSdyb3VuZCcgdHJhbnNmb3JtPSdyb3RhdGUoMTgwIDM1MCA1MCknLz48bGluZSB4MT0nMzUwJyB5MT0nMjInIHgyPSczNTAnIHkyPScxMicgc3Ryb2tlPScjZTNhMDI0JyBzdHJva2Utd2lkdGg9JzQnIHN0cm9rZS1saW5lY2FwPSdyb3VuZCcgdHJhbnNmb3JtPSdyb3RhdGUoMjEwIDM1MCA1MCknLz48bGluZSB4MT0nMzUwJyB5MT0nMjInIHgyPSczNTAnIHkyPScxMicgc3Ryb2tlPScjZTNhMDI0JyBzdHJva2Utd2lkdGg9JzQnIHN0cm9rZS1saW5lY2FwPSdyb3VuZCcgdHJhbnNmb3JtPSdyb3RhdGUoMjQwIDM1MCA1MCknLz48bGluZSB4MT0nMzUwJyB5MT0nMjInIHgyPSczNTAnIHkyPScxMicgc3Ryb2tlPScjZTNhMDI0JyBzdHJva2Utd2lkdGg9JzQnIHN0cm9rZS1saW5lY2FwPSdyb3VuZCcgdHJhbnNmb3JtPSdyb3RhdGUoMjcwIDM1MCA1MCknLz48bGluZSB4MT0nMzUwJyB5MT0nMjInIHgyPSczNTAnIHkyPScxMicgc3Ryb2tlPScjZTNhMDI0JyBzdHJva2Utd2lkdGg9JzQnIHN0cm9rZS1saW5lY2FwPSdyb3VuZCcgdHJhbnNmb3JtPSdyb3RhdGUoMzAwIDM1MCA1MCknLz48bGluZSB4MT0nMzUwJyB5MT0nMjInIHgyPSczNTAnIHkyPScxMicgc3Ryb2tlPScjZTNhMDI0JyBzdHJva2Utd2lkdGg9JzQnIHN0cm9rZS1saW5lY2FwPSdyb3VuZCcgdHJhbnNmb3JtPSdyb3RhdGUoMzMwIDM1MCA1MCknLz48Y2lyY2xlIGN4PSczNTAnIGN5PSc1MCcgcj0nMjInIGZpbGw9JyNlM2EwMjQnLz48ZyB0cmFuc2Zvcm09J3RyYW5zbGF0ZSgxNzUsMTIwKSBzY2FsZSgxLjA1LDEuMDUpJz48cGF0aCBkPSdNLTM0LDkwIFEtMzYsMTggMCwxNCBRMzYsMTggMzQsOTAgWicgZmlsbD0nI2Q5ZDJjNCcvPjxwYXRoIGQ9J00tMzAsMzAgUS00NCw2MCAtMzgsODgnIHN0cm9rZT0nI2Q5ZDJjNCcgc3Ryb2tlLXdpZHRoPScxNCcgZmlsbD0nbm9uZScgc3Ryb2tlLWxpbmVjYXA9J3JvdW5kJy8+PHBhdGggZD0nTTMwLDMwIFE0NCw2MCAzOCw4OCcgc3Ryb2tlPScjZDlkMmM0JyBzdHJva2Utd2lkdGg9JzE0JyBmaWxsPSdub25lJyBzdHJva2UtbGluZWNhcD0ncm91bmQnLz48cmVjdCB4PSctNycgeT0nNCcgd2lkdGg9JzE0JyBoZWlnaHQ9JzE0JyBmaWxsPScjZjJjOWE4Jy8+PHBhdGggZD0nTS0yNiwtMjIgUS0zMCwyMCAtMjAsMjggTDIwLDI4IFEzMCwyMCAyNiwtMjIgWicgZmlsbD0nIzdhNGEyZScvPjxjaXJjbGUgY3g9JzAnIGN5PSctMjInIHI9JzI0JyBmaWxsPScjZjJjOWE4Jy8+PHBhdGggZD0nTS0yNSwtMjIgUS0yNiwtNTAgMCwtNTAgUTI2LC01MCAyNSwtMjIgUTE0LC0zNiAtNCwtMzQgUS0xNiwtMzQgLTI1LC0yMiBaJyBmaWxsPScjN2E0YTJlJy8+PGNpcmNsZSBjeD0nMCcgY3k9Jy0yMicgcj0nMjQnIGZpbGw9JyM3YTRhMmUnLz48L2c+PGcgdHJhbnNmb3JtPSd0cmFuc2xhdGUoMjQ1LDEyMCkgc2NhbGUoMS4wNSwxLjA1KSc+PHBhdGggZD0nTS0zNCw5MCBRLTM2LDE4IDAsMTQgUTM2LDE4IDM0LDkwIFonIGZpbGw9JyM2YzdhODknLz48cGF0aCBkPSdNLTMwLDMwIFEtNDQsNjAgLTM4LDg4JyBzdHJva2U9JyM2YzdhODknIHN0cm9rZS13aWR0aD0nMTQnIGZpbGw9J25vbmUnIHN0cm9rZS1saW5lY2FwPSdyb3VuZCcvPjxwYXRoIGQ9J00zMCwzMCBRNDQsNjAgMzgsODgnIHN0cm9rZT0nIzZjN2E4OScgc3Ryb2tlLXdpZHRoPScxNCcgZmlsbD0nbm9uZScgc3Ryb2tlLWxpbmVjYXA9J3JvdW5kJy8+PHJlY3QgeD0nLTcnIHk9JzQnIHdpZHRoPScxNCcgaGVpZ2h0PScxNCcgZmlsbD0nI2Q5YTA3YScvPjxwYXRoIGQ9J00tMjYsLTIyIFEtMzAsMjAgLTIwLDI4IEwyMCwyOCBRMzAsMjAgMjYsLTIyIFonIGZpbGw9JyNiNTU0M2EnLz48Y2lyY2xlIGN4PScwJyBjeT0nLTIyJyByPScyNCcgZmlsbD0nI2Q5YTA3YScvPjxwYXRoIGQ9J00tMjUsLTIyIFEtMjYsLTUwIDAsLTUwIFEyNiwtNTAgMjUsLTIyIFExNCwtMzYgLTQsLTM0IFEtMTYsLTM0IC0yNSwtMjIgWicgZmlsbD0nI2I1NTQzYScvPjxjaXJjbGUgY3g9JzAnIGN5PSctMjInIHI9JzI0JyBmaWxsPScjYjU1NDNhJy8+PC9nPjxwYXRoIGQ9J00xNjAsMTUwIFEyMTAsMTI4IDI2MiwxNTInIHN0cm9rZT0nI2Q5ZDJjNCcgc3Ryb2tlLXdpZHRoPScxMycgZmlsbD0nbm9uZScgc3Ryb2tlLWxpbmVjYXA9J3JvdW5kJy8+PHBhdGggdHJhbnNmb3JtPSd0cmFuc2xhdGUoMjEwLDcwKSBzY2FsZSgwLjYpJyBkPSdNMCwzMCBDLTQwLDAgLTQwLC0zMCAtMjAsLTM0IEMtOCwtMzYgMCwtMjYgMCwtMjAgQzAsLTI2IDgsLTM2IDIwLC0zNCBDNDAsLTMwIDQwLDAgMCwzMCBaJyBmaWxsPScjZTA2NDRmJyAvPjwvc3ZnPg==", "ferie": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0naHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmcnIHZpZXdCb3g9JzAgMCA0MjAgMjYyJyB3aWR0aD0nNDIwJyBoZWlnaHQ9JzI2Mic+PHJlY3Qgd2lkdGg9JzQyMCcgaGVpZ2h0PScxNTAnIGZpbGw9JyNiZmU2ZjInLz48bGluZSB4MT0nMzQwJyB5MT0nMjMnIHgyPSczNDAnIHkyPScxMycgc3Ryb2tlPScjZTNhMDI0JyBzdHJva2Utd2lkdGg9JzQnIHN0cm9rZS1saW5lY2FwPSdyb3VuZCcgdHJhbnNmb3JtPSdyb3RhdGUoMCAzNDAgNTUpJy8+PGxpbmUgeDE9JzM0MCcgeTE9JzIzJyB4Mj0nMzQwJyB5Mj0nMTMnIHN0cm9rZT0nI2UzYTAyNCcgc3Ryb2tlLXdpZHRoPSc0JyBzdHJva2UtbGluZWNhcD0ncm91bmQnIHRyYW5zZm9ybT0ncm90YXRlKDMwIDM0MCA1NSknLz48bGluZSB4MT0nMzQwJyB5MT0nMjMnIHgyPSczNDAnIHkyPScxMycgc3Ryb2tlPScjZTNhMDI0JyBzdHJva2Utd2lkdGg9JzQnIHN0cm9rZS1saW5lY2FwPSdyb3VuZCcgdHJhbnNmb3JtPSdyb3RhdGUoNjAgMzQwIDU1KScvPjxsaW5lIHgxPSczNDAnIHkxPScyMycgeDI9JzM0MCcgeTI9JzEzJyBzdHJva2U9JyNlM2EwMjQnIHN0cm9rZS13aWR0aD0nNCcgc3Ryb2tlLWxpbmVjYXA9J3JvdW5kJyB0cmFuc2Zvcm09J3JvdGF0ZSg5MCAzNDAgNTUpJy8+PGxpbmUgeDE9JzM0MCcgeTE9JzIzJyB4Mj0nMzQwJyB5Mj0nMTMnIHN0cm9rZT0nI2UzYTAyNCcgc3Ryb2tlLXdpZHRoPSc0JyBzdHJva2UtbGluZWNhcD0ncm91bmQnIHRyYW5zZm9ybT0ncm90YXRlKDEyMCAzNDAgNTUpJy8+PGxpbmUgeDE9JzM0MCcgeTE9JzIzJyB4Mj0nMzQwJyB5Mj0nMTMnIHN0cm9rZT0nI2UzYTAyNCcgc3Ryb2tlLXdpZHRoPSc0JyBzdHJva2UtbGluZWNhcD0ncm91bmQnIHRyYW5zZm9ybT0ncm90YXRlKDE1MCAzNDAgNTUpJy8+PGxpbmUgeDE9JzM0MCcgeTE9JzIzJyB4Mj0nMzQwJyB5Mj0nMTMnIHN0cm9rZT0nI2UzYTAyNCcgc3Ryb2tlLXdpZHRoPSc0JyBzdHJva2UtbGluZWNhcD0ncm91bmQnIHRyYW5zZm9ybT0ncm90YXRlKDE4MCAzNDAgNTUpJy8+PGxpbmUgeDE9JzM0MCcgeTE9JzIzJyB4Mj0nMzQwJyB5Mj0nMTMnIHN0cm9rZT0nI2UzYTAyNCcgc3Ryb2tlLXdpZHRoPSc0JyBzdHJva2UtbGluZWNhcD0ncm91bmQnIHRyYW5zZm9ybT0ncm90YXRlKDIxMCAzNDAgNTUpJy8+PGxpbmUgeDE9JzM0MCcgeTE9JzIzJyB4Mj0nMzQwJyB5Mj0nMTMnIHN0cm9rZT0nI2UzYTAyNCcgc3Ryb2tlLXdpZHRoPSc0JyBzdHJva2UtbGluZWNhcD0ncm91bmQnIHRyYW5zZm9ybT0ncm90YXRlKDI0MCAzNDAgNTUpJy8+PGxpbmUgeDE9JzM0MCcgeTE9JzIzJyB4Mj0nMzQwJyB5Mj0nMTMnIHN0cm9rZT0nI2UzYTAyNCcgc3Ryb2tlLXdpZHRoPSc0JyBzdHJva2UtbGluZWNhcD0ncm91bmQnIHRyYW5zZm9ybT0ncm90YXRlKDI3MCAzNDAgNTUpJy8+PGxpbmUgeDE9JzM0MCcgeTE9JzIzJyB4Mj0nMzQwJyB5Mj0nMTMnIHN0cm9rZT0nI2UzYTAyNCcgc3Ryb2tlLXdpZHRoPSc0JyBzdHJva2UtbGluZWNhcD0ncm91bmQnIHRyYW5zZm9ybT0ncm90YXRlKDMwMCAzNDAgNTUpJy8+PGxpbmUgeDE9JzM0MCcgeTE9JzIzJyB4Mj0nMzQwJyB5Mj0nMTMnIHN0cm9rZT0nI2UzYTAyNCcgc3Ryb2tlLXdpZHRoPSc0JyBzdHJva2UtbGluZWNhcD0ncm91bmQnIHRyYW5zZm9ybT0ncm90YXRlKDMzMCAzNDAgNTUpJy8+PGNpcmNsZSBjeD0nMzQwJyBjeT0nNTUnIHI9JzI2JyBmaWxsPScjZTNhMDI0Jy8+PGcgdHJhbnNmb3JtPSd0cmFuc2xhdGUoNjAsNTApIHNjYWxlKDAuOCknIGZpbGw9JyNmZmYnPjxjaXJjbGUgY3g9JzAnIGN5PScwJyByPScxOCcvPjxjaXJjbGUgY3g9JzIyJyBjeT0nLTEwJyByPScyMicvPjxjaXJjbGUgY3g9JzQ2JyBjeT0nMCcgcj0nMTgnLz48cmVjdCB4PScwJyB5PScwJyB3aWR0aD0nNDYnIGhlaWdodD0nMTgnLz48L2c+PHJlY3QgeT0nMTQwJyB3aWR0aD0nNDIwJyBoZWlnaHQ9JzUwJyBmaWxsPScjNGZiM2FlJy8+PHBhdGggZD0nTTAsMTkwIFEyMTAsMTcwIDQyMCwxOTAgTDQyMCwyNjIgTDAsMjYyIFonIGZpbGw9JyNmM2UyYmYnLz48cGF0aCBkPSdNOTAsMjAwIEw5NiwxMDAnIHN0cm9rZT0nIzhhNmE0YScgc3Ryb2tlLXdpZHRoPSc4Jy8+PHBhdGggZD0nTTk2LDEwMCBRNjAsOTAgNDAsMTEyIE05NiwxMDAgUTEzMCw4NCAxNTIsMTA2IE05NiwxMDAgUTcwLDcwIDUwLDcyIE05NiwxMDAgUTEyMCw2NiAxNDYsNzAnIHN0cm9rZT0nIzNmOGY1YScgc3Ryb2tlLXdpZHRoPScxMicgZmlsbD0nbm9uZScgc3Ryb2tlLWxpbmVjYXA9J3JvdW5kJy8+PGcgdHJhbnNmb3JtPSd0cmFuc2xhdGUoMzAwLDIxMCknPjxwYXRoIGQ9J00tNTAsMCBRMCwtNjAgNTAsMCBaJyBmaWxsPScjZTA2NDRmJy8+PHBhdGggZD0nTS01MCwwIFEtMjUsLTMwIDAsMCBRMjUsLTMwIDUwLDAnIGZpbGw9JyNmZmYnIG9wYWNpdHk9Jy41Jy8+PGxpbmUgeDE9JzAnIHkxPSctMjgnIHgyPScwJyB5Mj0nNDYnIHN0cm9rZT0nIzFmMmEyZScgc3Ryb2tlLXdpZHRoPSczJy8+PC9nPjxyZWN0IHg9JzE3MCcgeT0nMjIyJyB3aWR0aD0nNzAnIGhlaWdodD0nMTQnIHJ4PSc2JyBmaWxsPScjZTNhMDI0Jy8+PC9zdmc+", "kjaerlighet": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0naHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmcnIHZpZXdCb3g9JzAgMCA0MjAgMjYyJyB3aWR0aD0nNDIwJyBoZWlnaHQ9JzI2Mic+PHJlY3Qgd2lkdGg9JzQyMCcgaGVpZ2h0PScyNjInIGZpbGw9JyNmOWM5YTgnLz48Y2lyY2xlIGN4PScyMTAnIGN5PScxOTAnIHI9JzkwJyBmaWxsPScjZmJlMWM0Jy8+PHJlY3QgeT0nMjE1JyB3aWR0aD0nNDIwJyBoZWlnaHQ9JzQ3JyBmaWxsPScjM2EyYjNmJy8+PGcgdHJhbnNmb3JtPSd0cmFuc2xhdGUoMTQwLDE1MCkgc2NhbGUoMC45NSwwLjk1KSc+PHBhdGggZD0nTS0zNCw5MCBRLTM2LDE4IDAsMTQgUTM2LDE4IDM0LDkwIFonIGZpbGw9JyMzYTJiM2YnLz48cGF0aCBkPSdNLTMwLDMwIFEtNDQsNjAgLTM4LDg4JyBzdHJva2U9JyMzYTJiM2YnIHN0cm9rZS13aWR0aD0nMTQnIGZpbGw9J25vbmUnIHN0cm9rZS1saW5lY2FwPSdyb3VuZCcvPjxwYXRoIGQ9J00zMCwzMCBRNDQsNjAgMzgsODgnIHN0cm9rZT0nIzNhMmIzZicgc3Ryb2tlLXdpZHRoPScxNCcgZmlsbD0nbm9uZScgc3Ryb2tlLWxpbmVjYXA9J3JvdW5kJy8+PHJlY3QgeD0nLTcnIHk9JzQnIHdpZHRoPScxNCcgaGVpZ2h0PScxNCcgZmlsbD0nI2Q5YTA3YScvPjxwYXRoIGQ9J00tMjYsLTIyIFEtMzAsMjAgLTIwLDI4IEwyMCwyOCBRMzAsMjAgMjYsLTIyIFonIGZpbGw9JyMzYjJhMjAnLz48Y2lyY2xlIGN4PScwJyBjeT0nLTIyJyByPScyNCcgZmlsbD0nI2Q5YTA3YScvPjxwYXRoIGQ9J00tMjUsLTIyIFEtMjYsLTUwIDAsLTUwIFEyNiwtNTAgMjUsLTIyIFExNCwtMzYgLTQsLTM0IFEtMTYsLTM0IC0yNSwtMjIgWicgZmlsbD0nIzNiMmEyMCcvPjxjaXJjbGUgY3g9Jy04JyBjeT0nLTIyJyByPScyLjYnIGZpbGw9JyMxZjJhMmUnLz48Y2lyY2xlIGN4PSc4JyBjeT0nLTIyJyByPScyLjYnIGZpbGw9JyMxZjJhMmUnLz48cGF0aCBkPSdNLTgsLTEyIFEwLC01IDgsLTEyJyBzdHJva2U9JyMxZjJhMmUnIHN0cm9rZS13aWR0aD0nMi40JyBmaWxsPSdub25lJyBzdHJva2UtbGluZWNhcD0ncm91bmQnLz48L2c+PGcgdHJhbnNmb3JtPSd0cmFuc2xhdGUoMjgwLDE1MCkgc2NhbGUoLTAuOTUsMC45NSknPjxwYXRoIGQ9J00tMzQsOTAgUS0zNiwxOCAwLDE0IFEzNiwxOCAzNCw5MCBaJyBmaWxsPScjM2EyYjNmJy8+PHBhdGggZD0nTS0zMCwzMCBRLTQ0LDYwIC0zOCw4OCcgc3Ryb2tlPScjM2EyYjNmJyBzdHJva2Utd2lkdGg9JzE0JyBmaWxsPSdub25lJyBzdHJva2UtbGluZWNhcD0ncm91bmQnLz48cGF0aCBkPSdNMzAsMzAgUTQ0LDYwIDM4LDg4JyBzdHJva2U9JyMzYTJiM2YnIHN0cm9rZS13aWR0aD0nMTQnIGZpbGw9J25vbmUnIHN0cm9rZS1saW5lY2FwPSdyb3VuZCcvPjxyZWN0IHg9Jy03JyB5PSc0JyB3aWR0aD0nMTQnIGhlaWdodD0nMTQnIGZpbGw9JyNhODZiNDUnLz48Y2lyY2xlIGN4PScwJyBjeT0nLTIyJyByPScyNCcgZmlsbD0nI2E4NmI0NScvPjxwYXRoIGQ9J00tMjUsLTIyIFEtMjYsLTUwIDAsLTUwIFEyNiwtNTAgMjUsLTIyIFExNCwtMzYgLTQsLTM0IFEtMTYsLTM0IC0yNSwtMjIgWicgZmlsbD0nIzFmMWExNycvPjxjaXJjbGUgY3g9Jy04JyBjeT0nLTIyJyByPScyLjYnIGZpbGw9JyMxZjJhMmUnLz48Y2lyY2xlIGN4PSc4JyBjeT0nLTIyJyByPScyLjYnIGZpbGw9JyMxZjJhMmUnLz48cGF0aCBkPSdNLTgsLTEyIFEwLC01IDgsLTEyJyBzdHJva2U9JyMxZjJhMmUnIHN0cm9rZS13aWR0aD0nMi40JyBmaWxsPSdub25lJyBzdHJva2UtbGluZWNhcD0ncm91bmQnLz48L2c+PGcgdHJhbnNmb3JtPSd0cmFuc2xhdGUoMjEwLDEwMCknPjxwYXRoIHRyYW5zZm9ybT0ndHJhbnNsYXRlKC02LDApIHNjYWxlKDEuMSknIGQ9J00wLDMwIEMtNDAsMCAtNDAsLTMwIC0yMCwtMzQgQy04LC0zNiAwLC0yNiAwLC0yMCBDMCwtMjYgOCwtMzYgMjAsLTM0IEM0MCwtMzAgNDAsMCAwLDMwIFonIGZpbGw9JyNlMDY0NGYnIC8+PHBhdGggZD0nTS02LC0yOCBMLTEyLC04IEwwLDYgTC04LDMwJyBzdHJva2U9JyNmOWM5YTgnIHN0cm9rZS13aWR0aD0nNCcgZmlsbD0nbm9uZScvPjwvZz48L3N2Zz4=", "festival": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0naHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmcnIHZpZXdCb3g9JzAgMCA0MjAgMjYyJyB3aWR0aD0nNDIwJyBoZWlnaHQ9JzI2Mic+PHJlY3Qgd2lkdGg9JzQyMCcgaGVpZ2h0PScyNjInIGZpbGw9JyMyYjJkNWEnLz48Y2lyY2xlIGN4PSc2MCcgY3k9JzQwJyByPScyJyBmaWxsPScjZmZmJy8+PGNpcmNsZSBjeD0nMTIwJyBjeT0nMjInIHI9JzInIGZpbGw9JyNmZmYnLz48Y2lyY2xlIGN4PSczNzAnIGN5PSczMCcgcj0nMicgZmlsbD0nI2ZmZicvPjxwYXRoIGQ9J00xMjAsMTQwIEwxMzAsNjAgTDI5MCw2MCBMMzAwLDE0MCBaJyBmaWxsPScjM2Y0MjgwJy8+PHJlY3QgeD0nMTEwJyB5PScxMzAnIHdpZHRoPScyMDAnIGhlaWdodD0nMjAnIGZpbGw9JyM1NTVhOWUnLz48cGF0aCBkPSdNMTUwLDYyIEwxMTAsMTQwIEwxOTAsMTQwIFonIGZpbGw9JyNlM2EwMjQnIG9wYWNpdHk9Jy4zNScvPjxjaXJjbGUgY3g9JzE1MCcgY3k9JzY0JyByPSc2JyBmaWxsPScjZTNhMDI0Jy8+PHBhdGggZD0nTTIxMCw2MiBMMTcwLDE0MCBMMjUwLDE0MCBaJyBmaWxsPScjZjI5YmI4JyBvcGFjaXR5PScuMzUnLz48Y2lyY2xlIGN4PScyMTAnIGN5PSc2NCcgcj0nNicgZmlsbD0nI2YyOWJiOCcvPjxwYXRoIGQ9J00yNzAsNjIgTDIzMCwxNDAgTDMxMCwxNDAgWicgZmlsbD0nIzZjYzFjOCcgb3BhY2l0eT0nLjM1Jy8+PGNpcmNsZSBjeD0nMjcwJyBjeT0nNjQnIHI9JzYnIGZpbGw9JyM2Y2MxYzgnLz48Y2lyY2xlIGN4PScxMScgY3k9JzE5MCcgcj0nMTInIGZpbGw9JyMyMzI0NGEnLz48cmVjdCB4PSctMycgeT0nMTk4JyB3aWR0aD0nMjgnIGhlaWdodD0nNzAnIHJ4PScxMCcgZmlsbD0nIzIzMjQ0YScvPjxjaXJjbGUgY3g9JzIyJyBjeT0nMTg4JyByPScxMicgZmlsbD0nIzJhMmM1NScvPjxyZWN0IHg9JzgnIHk9JzE5Nicgd2lkdGg9JzI4JyBoZWlnaHQ9JzcwJyByeD0nMTAnIGZpbGw9JyMyYTJjNTUnLz48Y2lyY2xlIGN4PSczOScgY3k9JzE5Nycgcj0nMTInIGZpbGw9JyMyYTJjNTUnLz48cmVjdCB4PScyNScgeT0nMjA1JyB3aWR0aD0nMjgnIGhlaWdodD0nNzAnIHJ4PScxMCcgZmlsbD0nIzJhMmM1NScvPjxwYXRoIGQ9J000NywyMDEgTDU3LDE2OScgc3Ryb2tlPScjMmEyYzU1JyBzdHJva2Utd2lkdGg9JzcnIHN0cm9rZS1saW5lY2FwPSdyb3VuZCcvPjxjaXJjbGUgY3g9JzU0JyBjeT0nMjAyJyByPScxMicgZmlsbD0nIzFhMWIzYScvPjxyZWN0IHg9JzQwJyB5PScyMTAnIHdpZHRoPScyOCcgaGVpZ2h0PSc3MCcgcng9JzEwJyBmaWxsPScjMWExYjNhJy8+PGNpcmNsZSBjeD0nNzAnIGN5PScxODgnIHI9JzEyJyBmaWxsPScjMjMyNDRhJy8+PHJlY3QgeD0nNTYnIHk9JzE5Nicgd2lkdGg9JzI4JyBoZWlnaHQ9JzcwJyByeD0nMTAnIGZpbGw9JyMyMzI0NGEnLz48Y2lyY2xlIGN4PSc5MicgY3k9JzE4OCcgcj0nMTInIGZpbGw9JyMxYTFiM2EnLz48cmVjdCB4PSc3OCcgeT0nMTk2JyB3aWR0aD0nMjgnIGhlaWdodD0nNzAnIHJ4PScxMCcgZmlsbD0nIzFhMWIzYScvPjxjaXJjbGUgY3g9JzEwMycgY3k9JzIwMycgcj0nMTInIGZpbGw9JyMyMzI0NGEnLz48cmVjdCB4PSc4OScgeT0nMjExJyB3aWR0aD0nMjgnIGhlaWdodD0nNzAnIHJ4PScxMCcgZmlsbD0nIzIzMjQ0YScvPjxjaXJjbGUgY3g9JzExOCcgY3k9JzIwNCcgcj0nMTInIGZpbGw9JyMxYTFiM2EnLz48cmVjdCB4PScxMDQnIHk9JzIxMicgd2lkdGg9JzI4JyBoZWlnaHQ9JzcwJyByeD0nMTAnIGZpbGw9JyMxYTFiM2EnLz48cGF0aCBkPSdNMTI2LDIwOCBMMTM2LDE3Nicgc3Ryb2tlPScjMWExYjNhJyBzdHJva2Utd2lkdGg9JzcnIHN0cm9rZS1saW5lY2FwPSdyb3VuZCcvPjxjaXJjbGUgY3g9JzEzNycgY3k9JzIwNicgcj0nMTInIGZpbGw9JyMyYTJjNTUnLz48cmVjdCB4PScxMjMnIHk9JzIxNCcgd2lkdGg9JzI4JyBoZWlnaHQ9JzcwJyByeD0nMTAnIGZpbGw9JyMyYTJjNTUnLz48Y2lyY2xlIGN4PScxNTAnIGN5PScyMDQnIHI9JzEyJyBmaWxsPScjMmEyYzU1Jy8+PHJlY3QgeD0nMTM2JyB5PScyMTInIHdpZHRoPScyOCcgaGVpZ2h0PSc3MCcgcng9JzEwJyBmaWxsPScjMmEyYzU1Jy8+PGNpcmNsZSBjeD0nMTcyJyBjeT0nMTg3JyByPScxMicgZmlsbD0nIzFhMWIzYScvPjxyZWN0IHg9JzE1OCcgeT0nMTk1JyB3aWR0aD0nMjgnIGhlaWdodD0nNzAnIHJ4PScxMCcgZmlsbD0nIzFhMWIzYScvPjxjaXJjbGUgY3g9JzE4MicgY3k9JzIwMycgcj0nMTInIGZpbGw9JyMxYTFiM2EnLz48cmVjdCB4PScxNjgnIHk9JzIxMScgd2lkdGg9JzI4JyBoZWlnaHQ9JzcwJyByeD0nMTAnIGZpbGw9JyMxYTFiM2EnLz48Y2lyY2xlIGN4PScyMDInIGN5PScxOTknIHI9JzEyJyBmaWxsPScjMWExYjNhJy8+PHJlY3QgeD0nMTg4JyB5PScyMDcnIHdpZHRoPScyOCcgaGVpZ2h0PSc3MCcgcng9JzEwJyBmaWxsPScjMWExYjNhJy8+PHBhdGggZD0nTTIxMCwyMDMgTDIyMCwxNzEnIHN0cm9rZT0nIzFhMWIzYScgc3Ryb2tlLXdpZHRoPSc3JyBzdHJva2UtbGluZWNhcD0ncm91bmQnLz48Y2lyY2xlIGN4PScyMjInIGN5PScxODknIHI9JzEyJyBmaWxsPScjMmEyYzU1Jy8+PHJlY3QgeD0nMjA4JyB5PScxOTcnIHdpZHRoPScyOCcgaGVpZ2h0PSc3MCcgcng9JzEwJyBmaWxsPScjMmEyYzU1Jy8+PGNpcmNsZSBjeD0nMjM0JyBjeT0nMjAzJyByPScxMicgZmlsbD0nIzJhMmM1NScvPjxyZWN0IHg9JzIyMCcgeT0nMjExJyB3aWR0aD0nMjgnIGhlaWdodD0nNzAnIHJ4PScxMCcgZmlsbD0nIzJhMmM1NScvPjxjaXJjbGUgY3g9JzI0OCcgY3k9JzE4OScgcj0nMTInIGZpbGw9JyMyYTJjNTUnLz48cmVjdCB4PScyMzQnIHk9JzE5Nycgd2lkdGg9JzI4JyBoZWlnaHQ9JzcwJyByeD0nMTAnIGZpbGw9JyMyYTJjNTUnLz48Y2lyY2xlIGN4PScyNjUnIGN5PScxOTcnIHI9JzEyJyBmaWxsPScjMWExYjNhJy8+PHJlY3QgeD0nMjUxJyB5PScyMDUnIHdpZHRoPScyOCcgaGVpZ2h0PSc3MCcgcng9JzEwJyBmaWxsPScjMWExYjNhJy8+PGNpcmNsZSBjeD0nMjg2JyBjeT0nMjA4JyByPScxMicgZmlsbD0nIzFhMWIzYScvPjxyZWN0IHg9JzI3MicgeT0nMjE2JyB3aWR0aD0nMjgnIGhlaWdodD0nNzAnIHJ4PScxMCcgZmlsbD0nIzFhMWIzYScvPjxwYXRoIGQ9J00yOTQsMjEyIEwzMDQsMTgwJyBzdHJva2U9JyMxYTFiM2EnIHN0cm9rZS13aWR0aD0nNycgc3Ryb2tlLWxpbmVjYXA9J3JvdW5kJy8+PGNpcmNsZSBjeD0nMjk0JyBjeT0nMjA1JyByPScxMicgZmlsbD0nIzFhMWIzYScvPjxyZWN0IHg9JzI4MCcgeT0nMjEzJyB3aWR0aD0nMjgnIGhlaWdodD0nNzAnIHJ4PScxMCcgZmlsbD0nIzFhMWIzYScvPjxjaXJjbGUgY3g9JzMxNycgY3k9JzIwNycgcj0nMTInIGZpbGw9JyMyYTJjNTUnLz48cmVjdCB4PSczMDMnIHk9JzIxNScgd2lkdGg9JzI4JyBoZWlnaHQ9JzcwJyByeD0nMTAnIGZpbGw9JyMyYTJjNTUnLz48Y2lyY2xlIGN4PSczMzInIGN5PScyMTAnIHI9JzEyJyBmaWxsPScjMjMyNDRhJy8+PHJlY3QgeD0nMzE4JyB5PScyMTgnIHdpZHRoPScyOCcgaGVpZ2h0PSc3MCcgcng9JzEwJyBmaWxsPScjMjMyNDRhJy8+PGNpcmNsZSBjeD0nMzQ5JyBjeT0nMjA0JyByPScxMicgZmlsbD0nIzIzMjQ0YScvPjxyZWN0IHg9JzMzNScgeT0nMjEyJyB3aWR0aD0nMjgnIGhlaWdodD0nNzAnIHJ4PScxMCcgZmlsbD0nIzIzMjQ0YScvPjxjaXJjbGUgY3g9JzM2MycgY3k9JzE5NScgcj0nMTInIGZpbGw9JyMxYTFiM2EnLz48cmVjdCB4PSczNDknIHk9JzIwMycgd2lkdGg9JzI4JyBoZWlnaHQ9JzcwJyByeD0nMTAnIGZpbGw9JyMxYTFiM2EnLz48cGF0aCBkPSdNMzcxLDE5OSBMMzgxLDE2Nycgc3Ryb2tlPScjMWExYjNhJyBzdHJva2Utd2lkdGg9JzcnIHN0cm9rZS1saW5lY2FwPSdyb3VuZCcvPjxjaXJjbGUgY3g9JzM3NicgY3k9JzIwOCcgcj0nMTInIGZpbGw9JyMxYTFiM2EnLz48cmVjdCB4PSczNjInIHk9JzIxNicgd2lkdGg9JzI4JyBoZWlnaHQ9JzcwJyByeD0nMTAnIGZpbGw9JyMxYTFiM2EnLz48Y2lyY2xlIGN4PSczOTEnIGN5PScyMDQnIHI9JzEyJyBmaWxsPScjMjMyNDRhJy8+PHJlY3QgeD0nMzc3JyB5PScyMTInIHdpZHRoPScyOCcgaGVpZ2h0PSc3MCcgcng9JzEwJyBmaWxsPScjMjMyNDRhJy8+PGNpcmNsZSBjeD0nNDE0JyBjeT0nMjAxJyByPScxMicgZmlsbD0nIzIzMjQ0YScvPjxyZWN0IHg9JzQwMCcgeT0nMjA5JyB3aWR0aD0nMjgnIGhlaWdodD0nNzAnIHJ4PScxMCcgZmlsbD0nIzIzMjQ0YScvPjwvc3ZnPg==", "penger": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0naHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmcnIHZpZXdCb3g9JzAgMCA0MjAgMjYyJyB3aWR0aD0nNDIwJyBoZWlnaHQ9JzI2Mic+PHJlY3Qgd2lkdGg9JzQyMCcgaGVpZ2h0PScyNjInIGZpbGw9JyNmNmYzZWEnLz48ZyB0cmFuc2Zvcm09J3RyYW5zbGF0ZSg2MCw0MCkgcm90YXRlKDApJz48cmVjdCB3aWR0aD0nMjMwJyBoZWlnaHQ9JzExMCcgcng9JzgnIGZpbGw9JyNjZmU2ZDQnIHN0cm9rZT0nIzlmYjBhNicgc3Ryb2tlLXdpZHRoPScyJy8+PGNpcmNsZSBjeD0nMTcwJyBjeT0nNTUnIHI9JzMwJyBmaWxsPScjZmZmJyBvcGFjaXR5PScuNTUnLz48dGV4dCB4PScyNCcgeT0nNDQnIGZvbnQtZmFtaWx5PSdTZWdvZSBVSSxBcmlhbCxzYW5zLXNlcmlmJyBmb250LXNpemU9JzI2JyBmb250LXdlaWdodD0nODAwJyBmaWxsPScjMWYyYTJlJyBvcGFjaXR5PScuNyc+a3I8L3RleHQ+PC9nPjxnIHRyYW5zZm9ybT0ndHJhbnNsYXRlKDgwLDYwKSByb3RhdGUoLTgpJz48cmVjdCB3aWR0aD0nMjMwJyBoZWlnaHQ9JzExMCcgcng9JzgnIGZpbGw9JyNmM2Q5YTYnIHN0cm9rZT0nIzlmYjBhNicgc3Ryb2tlLXdpZHRoPScyJy8+PGNpcmNsZSBjeD0nMTcwJyBjeT0nNTUnIHI9JzMwJyBmaWxsPScjZmZmJyBvcGFjaXR5PScuNTUnLz48dGV4dCB4PScyNCcgeT0nNDQnIGZvbnQtZmFtaWx5PSdTZWdvZSBVSSxBcmlhbCxzYW5zLXNlcmlmJyBmb250LXNpemU9JzI2JyBmb250LXdlaWdodD0nODAwJyBmaWxsPScjMWYyYTJlJyBvcGFjaXR5PScuNyc+a3I8L3RleHQ+PC9nPjxnIHRyYW5zZm9ybT0ndHJhbnNsYXRlKDEwMCw4MCkgcm90YXRlKDYpJz48cmVjdCB3aWR0aD0nMjMwJyBoZWlnaHQ9JzExMCcgcng9JzgnIGZpbGw9JyNkNmUyZjMnIHN0cm9rZT0nIzlmYjBhNicgc3Ryb2tlLXdpZHRoPScyJy8+PGNpcmNsZSBjeD0nMTcwJyBjeT0nNTUnIHI9JzMwJyBmaWxsPScjZmZmJyBvcGFjaXR5PScuNTUnLz48dGV4dCB4PScyNCcgeT0nNDQnIGZvbnQtZmFtaWx5PSdTZWdvZSBVSSxBcmlhbCxzYW5zLXNlcmlmJyBmb250LXNpemU9JzI2JyBmb250LXdlaWdodD0nODAwJyBmaWxsPScjMWYyYTJlJyBvcGFjaXR5PScuNyc+a3I8L3RleHQ+PC9nPjxlbGxpcHNlIGN4PSczMjAnIGN5PScxOTAnIHJ4PScyOCcgcnk9JzEyJyBmaWxsPScjZDlhNDNhJy8+PGVsbGlwc2UgY3g9JzMyMCcgY3k9JzE4Nicgcng9JzI4JyByeT0nMTInIGZpbGw9JyNlM2EwMjQnLz48dGV4dCB4PSczMjAnIHk9JzE5MCcgdGV4dC1hbmNob3I9J21pZGRsZScgZm9udC1mYW1pbHk9J1NlZ29lIFVJLEFyaWFsLHNhbnMtc2VyaWYnIGZvbnQtc2l6ZT0nMTEnIGZvbnQtd2VpZ2h0PSc4MDAnIGZpbGw9JyM4YTVhMTAnPmtyPC90ZXh0PjxlbGxpcHNlIGN4PSczNTAnIGN5PScyMDUnIHJ4PScyOCcgcnk9JzEyJyBmaWxsPScjZDlhNDNhJy8+PGVsbGlwc2UgY3g9JzM1MCcgY3k9JzIwMScgcng9JzI4JyByeT0nMTInIGZpbGw9JyNlM2EwMjQnLz48dGV4dCB4PSczNTAnIHk9JzIwNScgdGV4dC1hbmNob3I9J21pZGRsZScgZm9udC1mYW1pbHk9J1NlZ29lIFVJLEFyaWFsLHNhbnMtc2VyaWYnIGZvbnQtc2l6ZT0nMTEnIGZvbnQtd2VpZ2h0PSc4MDAnIGZpbGw9JyM4YTVhMTAnPmtyPC90ZXh0PjxlbGxpcHNlIGN4PSczMDAnIGN5PScyMTUnIHJ4PScyOCcgcnk9JzEyJyBmaWxsPScjZDlhNDNhJy8+PGVsbGlwc2UgY3g9JzMwMCcgY3k9JzIxMScgcng9JzI4JyByeT0nMTInIGZpbGw9JyNlM2EwMjQnLz48dGV4dCB4PSczMDAnIHk9JzIxNScgdGV4dC1hbmNob3I9J21pZGRsZScgZm9udC1mYW1pbHk9J1NlZ29lIFVJLEFyaWFsLHNhbnMtc2VyaWYnIGZvbnQtc2l6ZT0nMTEnIGZvbnQtd2VpZ2h0PSc4MDAnIGZpbGw9JyM4YTVhMTAnPmtyPC90ZXh0PjxlbGxpcHNlIGN4PSczMzUnIGN5PScyMjgnIHJ4PScyOCcgcnk9JzEyJyBmaWxsPScjZDlhNDNhJy8+PGVsbGlwc2UgY3g9JzMzNScgY3k9JzIyNCcgcng9JzI4JyByeT0nMTInIGZpbGw9JyNlM2EwMjQnLz48dGV4dCB4PSczMzUnIHk9JzIyOCcgdGV4dC1hbmNob3I9J21pZGRsZScgZm9udC1mYW1pbHk9J1NlZ29lIFVJLEFyaWFsLHNhbnMtc2VyaWYnIGZvbnQtc2l6ZT0nMTEnIGZvbnQtd2VpZ2h0PSc4MDAnIGZpbGw9JyM4YTVhMTAnPmtyPC90ZXh0Pjwvc3ZnPg==", "sorg": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0naHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmcnIHZpZXdCb3g9JzAgMCA0MjAgMjYyJyB3aWR0aD0nNDIwJyBoZWlnaHQ9JzI2Mic+PHJlY3Qgd2lkdGg9JzQyMCcgaGVpZ2h0PScyNjInIGZpbGw9JyNlOWVjZWYnLz48cmVjdCB5PScyMDAnIHdpZHRoPSc0MjAnIGhlaWdodD0nNjInIGZpbGw9JyNjZGQzY2YnLz48cmVjdCB4PScxNzAnIHk9JzExMCcgd2lkdGg9JzUwJyBoZWlnaHQ9JzEwMCcgcng9JzYnIGZpbGw9JyNmNmVmZTInLz48ZWxsaXBzZSBjeD0nMTk1JyBjeT0nMTEwJyByeD0nMjUnIHJ5PSc2JyBmaWxsPScjZWNlMmNmJy8+PGxpbmUgeDE9JzE5NScgeTE9JzExMCcgeDI9JzE5NScgeTI9Jzk4JyBzdHJva2U9JyMxZjJhMmUnIHN0cm9rZS13aWR0aD0nMicvPjxlbGxpcHNlIGN4PScxOTUnIGN5PSc4MCcgcng9JzYwJyByeT0nNjAnIGZpbGw9JyNlM2EwMjQnIG9wYWNpdHk9Jy4xOCcvPjxwYXRoIGQ9J00xOTUsOTggUTE4Miw4MiAxOTUsNTggUTIwOCw4MiAxOTUsOThaJyBmaWxsPScjZTNhMDI0Jy8+PHBhdGggZD0nTTE5NSw5NiBRMTg5LDg2IDE5NSw3NCBRMjAxLDg2IDE5NSw5NlonIGZpbGw9JyNmZmY2ZDYnLz48cGF0aCBkPSdNMjgwLDIxNSBRMjg1LDE2MCAzMDAsMTIwJyBzdHJva2U9JyMzZjhmNWEnIHN0cm9rZS13aWR0aD0nNCcgZmlsbD0nbm9uZScvPjxwYXRoIGQ9J00yODcsMTcwIFEyNjIsMTYwIDI1OCwxNzYgUTI3NiwxODQgMjg3LDE3MFonIGZpbGw9JyMzZjhmNWEnLz48Y2lyY2xlIGN4PSczMDAnIGN5PScxMTInIHI9JzE2JyBmaWxsPScjZmZmJy8+PGVsbGlwc2UgY3g9JzMxNC4wJyBjeT0nMTEyLjAnIHJ4PSc5JyByeT0nNicgZmlsbD0nI2ZmZicgc3Ryb2tlPScjZTZlNmU2JyB0cmFuc2Zvcm09J3JvdGF0ZSgwLjAgMzE0LjAgMTEyLjApJy8+PGVsbGlwc2UgY3g9JzMwNy4wJyBjeT0nMTI0LjEyNDM1NTY1Mjk4MjE1JyByeD0nOScgcnk9JzYnIGZpbGw9JyNmZmYnIHN0cm9rZT0nI2U2ZTZlNicgdHJhbnNmb3JtPSdyb3RhdGUoNTkuOTk5OTk5OTk5OTk5OTkgMzA3LjAgMTI0LjEyNDM1NTY1Mjk4MjE1KScvPjxlbGxpcHNlIGN4PScyOTMuMCcgY3k9JzEyNC4xMjQzNTU2NTI5ODIxNScgcng9JzknIHJ5PSc2JyBmaWxsPScjZmZmJyBzdHJva2U9JyNlNmU2ZTYnIHRyYW5zZm9ybT0ncm90YXRlKDExOS45OTk5OTk5OTk5OTk5OSAyOTMuMCAxMjQuMTI0MzU1NjUyOTgyMTUpJy8+PGVsbGlwc2UgY3g9JzI4Ni4wJyBjeT0nMTEyLjAnIHJ4PSc5JyByeT0nNicgZmlsbD0nI2ZmZicgc3Ryb2tlPScjZTZlNmU2JyB0cmFuc2Zvcm09J3JvdGF0ZSgxODAuMCAyODYuMCAxMTIuMCknLz48ZWxsaXBzZSBjeD0nMjkzLjAnIGN5PSc5OS44NzU2NDQzNDcwMTc4Nycgcng9JzknIHJ5PSc2JyBmaWxsPScjZmZmJyBzdHJva2U9JyNlNmU2ZTYnIHRyYW5zZm9ybT0ncm90YXRlKDIzOS45OTk5OTk5OTk5OTk5NyAyOTMuMCA5OS44NzU2NDQzNDcwMTc4NyknLz48ZWxsaXBzZSBjeD0nMzA3LjAnIGN5PSc5OS44NzU2NDQzNDcwMTc4NScgcng9JzknIHJ5PSc2JyBmaWxsPScjZmZmJyBzdHJva2U9JyNlNmU2ZTYnIHRyYW5zZm9ybT0ncm90YXRlKDMwMC4wIDMwNy4wIDk5Ljg3NTY0NDM0NzAxNzg1KScvPjxjaXJjbGUgY3g9JzMwMCcgY3k9JzExMicgcj0nNycgZmlsbD0nI2UzYTAyNCcvPjwvc3ZnPg=="};
+const POEM=["Jeg får ingenting til", "Det er feil å tro at", "Jeg er bra nok som jeg er", "Alle ler av meg bak ryggen min", "Ingen kan overbevise meg om at", "Vennene mine bryr seg om meg", "Jeg ødelegger stemningen der jeg kommer", "Jeg nekter å tro at", "Jeg har noe å gi", "Det jeg sier, betyr ingenting", "Det er bare tull at", "Morgendagen kan bli bedre"];
+const slides=$$('.slide'); let cur=0; const seen=new Set();
+const dots=$('#dots');
+slides.forEach((s,i)=>{const d=document.createElement('button');d.className='dot';d.title=(i+1)+'. '+s.dataset.title;d.setAttribute('aria-label',d.title);d.onclick=()=>go(i);dots.appendChild(d)});
+function go(i){
+  if(i<0||i>=slides.length)return;
+  slides[cur].classList.remove('on'); seen.add(cur); cur=i; slides[cur].classList.add('on');
+  $$('.dot').forEach((d,k)=>{d.classList.toggle('on',k===cur);d.classList.toggle('seen',seen.has(k)&&k!==cur)});
+  $('#prev').disabled=cur===0;$('#next').disabled=cur===slides.length-1;
+  $('#counter').textContent=(cur+1)+' / '+slides.length;
+  if(slides[cur].dataset.title==='Diagnoser') markOurs();
+}
+$('#prev').onclick=()=>go(cur-1);$('#next').onclick=()=>go(cur+1);
+document.addEventListener('keydown',e=>{if(e.target.tagName==='INPUT')return;if(e.key==='ArrowRight'||e.key==='PageDown')go(cur+1);if(e.key==='ArrowLeft'||e.key==='PageUp')go(cur-1);if(e.key==='Escape')$('#srcModal').classList.remove('show')});
+let tx=null;$('#stage').addEventListener('touchstart',e=>{tx=e.touches[0].clientX},{passive:true});
+$('#stage').addEventListener('touchend',e=>{if(tx===null)return;const dx=e.changedTouches[0].clientX-tx;if(Math.abs(dx)>70)go(cur+(dx<0?1:-1));tx=null});
+if(!document.fullscreenEnabled)$('#fsBtn').hidden=true;
+$('#fsBtn').onclick=()=>{try{document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen()}catch(e){}};
+$('#srcBtn').onclick=()=>$('#srcModal').classList.add('show');
+$('#srcClose').onclick=()=>$('#srcModal').classList.remove('show');
+$('#srcModal').onclick=e=>{if(e.target.id==='srcModal')e.target.classList.remove('show')};
+$('#resetBtn').onclick=()=>location.reload();
+
+/* 2 tree */
+const TREE=[
+ {x:50,y:17.5,t:'Knytt bånd',d:'Gode relasjoner til familie, venner og andre rundt deg gir støtte og en følelse av å høre til.',q:'Hvem kan du ta kontakt med denne uka?'},
+ {x:38.5,y:23,t:'Vær aktiv',d:'Bevegelse gir overskudd og bedre humør. Det trenger ikke være trening – en gåtur eller en dans på rommet teller også.',q:'Hva liker du å gjøre som får kroppen i gang?'},
+ {x:62,y:24,t:'Fortsett å lære',d:'Å prøve noe nytt og lære seg noe gir mestringsfølelse og troen på at du får til ting.',q:'Hva har du lyst til å bli bedre på?'},
+ {x:65.5,y:38.5,t:'Gi',d:'Å hjelpe andre, gi et smil eller gjøre noe hyggelig gir mening – både for den andre og for deg selv.',q:'Når gjorde du sist noe fint for noen?'},
+ {x:35.5,y:38.5,t:'Vær oppmerksom',d:'Legg merke til her og nå: hvordan har du det, og hva skjer rundt deg? Å stoppe opp kan gi ro.',q:'Hva la du merke til på vei til skolen i dag?'},
+ {x:50,y:85,t:'Røttene',d:'Samfunnet rundt oss gir grobunn: levekår, møteplasser, aktiviteter, natur og tjenester. Ikke alt handler om hva den enkelte gjør.',q:'Hvilke møteplasser finnes for unge der du bor?',wide:1},
+ {x:21,y:57,t:'Kommunen',d:'Kommunen «vanner» treet gjennom folkehelsearbeid – for eksempel fritidstilbud, helsesykepleier og trygge nærmiljø.',q:'Hva gjør kommunen din for unge?',wide:1}
+];
+const tree=$('#tree'),tdone=new Set();
+TREE.forEach((h,i)=>{const b=document.createElement('button');b.className='hot'+(h.wide?' wide':'');b.style.left=h.x+'%';b.style.top=h.y+'%';b.setAttribute('aria-label',h.t);
+ b.onclick=()=>{tdone.add(i);b.classList.add('done');$('#treeInfo').innerHTML='<div class="big">'+h.t+'</div><p>'+h.d+'</p><p style="margin:0;font-weight:700;color:var(--coral)">💬 '+h.q+'</p>';$('#treeProg').textContent=tdone.size+' av '+TREE.length+' utforsket'+(tdone.size===TREE.length?' 🎉':'')};
+ tree.appendChild(b)});
+
+/* 3 collage */
+const TILES=[['sykdom','Sykdom','Å bli syk selv – eller at noen nær deg blir det.'],['skole','Skole','Mestring, venner, karakterer og press.'],['vennskap','Vennskap','Å ha noen – eller å stå utenfor.'],
+ null,['ferie','Ferie','Hvile og opplevelser – eller ensomhet når alle andre er borte?'],
+ ['kjaerlighet','Kjærlighet','Forelskelse – og kjærlighetssorg.'],['festival','Fest og festival','Fellesskap og moro – eller press og utenforskap.'],['penger','Penger','Trygghet – eller bekymring for økonomien.'],['sorg','Død og sorg','Å miste noen man er glad i.']];
+const col=$('#collage'),votes={};let pick=null;
+TILES.forEach((t,i)=>{
+ if(!t){const c=document.createElement('div');c.className='center-tile';c.innerHTML='<img src="'+IMG.center+'" alt=""><b>☀️ Sol og regn 🌧️</b>';col.appendChild(c);return}
+ const b=document.createElement('button');b.className='tile';b.dataset.k=t[0];
+ b.innerHTML='<img src="'+IMG[t[0]]+'" alt="'+t[1]+'"><span class="q">?</span><span class="mark"></span><span class="lbl">'+t[1]+'</span>';
+ b.onclick=()=>{b.classList.add('open');pick=b;$$('.tile').forEach(x=>x.style.outline='');b.style.outline='3px solid var(--teal)';$('#pickTitle').textContent=t[1];$('#pickText').textContent=t[2];$$('#vote button').forEach(x=>x.disabled=false)};
+ col.appendChild(b)});
+$$('#vote button').forEach(v=>v.onclick=()=>{if(!pick)return;const k=v.dataset.v;pick.classList.remove('up','down','both');pick.classList.add(k);pick.querySelector('.mark').textContent={up:'☀️',down:'🌧️',both:'⛅'}[k];votes[pick.dataset.k]=k;const n=Object.keys(votes).length;$('#voteCount').textContent=n+' av 8 vurdert';if(n>=8)$('#aha').classList.add('show')});
+
+/* 4 feelings */
+const FEEL=['Bekymret','Urolig','Nedstemt','Trist','Stressa','Ensom','Sover dårlig'];const fe=$('#feelings');let fi=0;
+FEEL.forEach(f=>{const c=document.createElement('button');c.className='chip';c.textContent=f;c.onclick=()=>{if(!c.classList.contains('vis'))return;c.classList.toggle('hit');const n=$$('.chip.hit').length;$('#feelCount').textContent=n?n+' av '+FEEL.length+' kjent igjen':''};fe.appendChild(c)});
+$('#feelBtn').onclick=()=>{const cs=$$('.chip');if(fi<cs.length){cs[fi].classList.add('vis');fi++}if(fi>=cs.length){$('#feelBtn').textContent='Alle vist ✓';$('#feelBtn').disabled=true;$('#feelAha').classList.add('show')}};
+
+/* 5 værlinje */
+const VL=[
+ ['Det er umulig å ha god psykisk helse hvis livet er vanskelig.','Hva gjør Nick som hjelper ham å ha det bra – selv med store utfordringer?'],
+ ['Noen er bare født positive.','Kan man øve seg på å tåle motgang? Hvordan?'],
+ ['Menneskene rundt deg betyr mer enn hvordan kroppen din fungerer.','Hvem tror du har vært viktige for Nick?'],
+ ['Også Nick har nok hatt dårlige dager.','Er det et tegn på dårlig psykisk helse å ha det vondt i perioder?'],
+ ['Det Nick sier, gjelder også for meg.','Hva tar du med deg fra videoen?']];
+let vi=0;const zones=[];
+for(let z=0;z<5;z++){const b=document.createElement('button');b.className='vl-zone';b.setAttribute('aria-label','Legg til elev, sone '+(z+1));
+ b.onclick=()=>{const d=document.createElement('span');d.className='vl-dot';b.appendChild(d)};
+ b.oncontextmenu=e=>{e.preventDefault();const d=b.querySelector('.vl-dot:not(.old):last-of-type');if(d)d.remove()};
+ $('#vlLine').appendChild(b);zones.push(b)}
+function vlShow(){const c=$('#vlClaim');c.textContent='«'+VL[vi][0]+'»';c.style.animation='none';c.offsetHeight;c.style.animation='';
+ $('#vlNum').textContent='Påstand '+(vi+1)+' av '+VL.length;zones.forEach(z=>z.innerHTML='');
+ const f=$('#vlFollow');f.classList.remove('show');f.innerHTML='<b>Spør dem som står ytterst:</b> Hvorfor står du der?<br><b>Så til alle:</b> '+VL[vi][1];
+ $('#vlNext').textContent=vi===VL.length-1?'Begynn på nytt ↻':'Neste påstand →'}
+$('#vlAsk').onclick=()=>$('#vlFollow').classList.toggle('show');
+$('#vlMove').onclick=()=>{zones.forEach(z=>z.querySelectorAll('.vl-dot').forEach(d=>d.classList.add('old')));const f=$('#vlFollow');f.innerHTML='<b>Ny runde:</b> Har noen ombestemt seg etter å ha hørt de andre? Flytt dere – og fortell hva som fikk dere til å flytte.';f.classList.add('show')};
+$('#vlNext').onclick=()=>{vi=(vi+1)%VL.length;vlShow()};
+vlShow();
+
+/* 6 timer + board */
+let mins=2,left=120,tick=null;const clock=$('#clock');
+const fmt=s=>Math.floor(s/60)+':'+String(s%60).padStart(2,'0');
+$$('.pill').forEach(p=>p.onclick=()=>{$$('.pill').forEach(x=>x.classList.remove('on'));p.classList.add('on');mins=+p.dataset.min;stop();left=mins*60;clock.textContent=fmt(left);clock.classList.remove('end')});
+function stop(){clearInterval(tick);tick=null;$('#clockBtn').textContent='Start'}
+$('#clockBtn').onclick=()=>{if(tick){stop();return}if(left<=0){left=mins*60;clock.classList.remove('end')}$('#clockBtn').textContent='Pause';tick=setInterval(()=>{left--;clock.textContent=fmt(left);if(left<=0){stop();clock.classList.add('end');clock.textContent='Tiden er ute!'}},1000)};
+$$('.step').forEach(b=>b.onclick=()=>{$$('.step').forEach(x=>x.classList.toggle('on',x===b));const two=b.dataset.step==='2';$('#step1').hidden=two;$('#step2').hidden=!two;if(two){stop();$('#diagIn').focus()}});
+let pairs=10,turn=1;const listed=[],entries={};
+function showTurn(){const el=$('#turn');el.textContent='Tur: Par '+turn;el.classList.remove('pop');void el.offsetWidth;el.classList.add('pop');$('#pairsN').textContent=pairs}
+function nextTurn(){turn=turn%pairs+1;showTurn()}
+$('#pairsMinus').onclick=()=>{if(pairs>1){pairs--;if(turn>pairs)turn=1;showTurn()}};
+$('#pairsPlus').onclick=()=>{if(pairs<20){pairs++;showTurn()}};
+function info(){const n=listed.length;$('#boardInfo').textContent=n?n+' ulike diagnoser på lista':'Lista er tom – første par begynner!'}
+function addDiag(){const v=$('#diagIn').value.trim();if(!v)return;const key=v.toLowerCase().replace(/\s+/g,' ');
+ if(entries[key]){const e=entries[key];e.n++;e.el.classList.add('dup');e.el.querySelector('sup').textContent='Par '+e.p+' · ×'+e.n;e.el.classList.remove('flash');void e.el.offsetWidth;e.el.classList.add('flash');$('#boardInfo').textContent='«'+v+'» er allerede nevnt – prøv en ny!';$('#diagIn').value='';return}
+ listed.push(v);const s=document.createElement('span');const l=document.createElement('b');l.style.fontWeight='600';l.textContent=v;const sup=document.createElement('sup');sup.textContent='Par '+turn;sup.style.fontWeight='600';sup.style.color='var(--muted)';sup.style.fontSize='.7rem';
+ const x=document.createElement('button');x.textContent='×';x.setAttribute('aria-label','Fjern '+v);x.onclick=()=>{listed.splice(listed.indexOf(v),1);delete entries[key];s.remove();info()};
+ s.append(l,sup,x);$('#board').appendChild(s);entries[key]={n:1,el:s,p:turn};$('#diagIn').value='';$('#diagIn').focus();info();nextTurn()}
+$('#diagAdd').onclick=addDiag;$('#diagIn').addEventListener('keydown',e=>{if(e.key==='Enter')addDiag()});
+$('#passBtn').onclick=()=>nextTurn();
+showTurn();
+
+/* 7 bubbles */
+const BUB=['Er jeg bra nok?','Er jeg smart nok?','Har jeg kule nok klær?','Er jeg kjekk nok?','Hvordan blir russetiden?','Alle andre drikker – bør jeg?','Får jeg kjæreste?','Hvordan blir karakterene mine?','Hva kommer jeg til å oppnå i livet?','Er foreldrene mine stolte av meg?'];
+const POS=[[4,8],[30,5],[10,24],[38,22],[3,42],[30,40],[6,62],[34,58],[4,80],[34,76]];
+const bs=$('#bubbles');BUB.forEach((t,i)=>{const b=document.createElement('div');b.className='bub';b.textContent=t;b.style.left=POS[i][0]+'%';b.style.top=POS[i][1]+'%';bs.appendChild(b)});
+let bi=0;$('#bubBtn').onclick=()=>{const b=$$('.bub');if(bi<b.length)b[bi++].classList.add('vis');if(bi>=b.length)$('#bubBtn').disabled=true};
+$('#bubAll').onclick=()=>{$$('.bub').forEach((b,i)=>setTimeout(()=>b.classList.add('vis'),i*120));bi=BUB.length;$('#bubBtn').disabled=true};
+
+/* 7b snakk om tankene */
+let ts=-1;const tsteps=$$('.tstep');
+function talkShow(){tsteps.forEach((s,i)=>{s.classList.toggle('on',i===ts);s.classList.toggle('past',i<ts)});
+ $('#talkNext').textContent=ts<0?'Første spørsmål →':ts>=tsteps.length-1?'Begynn på nytt ↻':'Neste spørsmål →'}
+$('#talkNext').onclick=()=>{ts=ts>=tsteps.length-1?-1:ts+1;if(ts<0)$('#talkAns').classList.remove('show');talkShow()};
+tsteps.forEach((s,i)=>s.addEventListener('click',e=>{if(e.target.id==='talkReveal')return;ts=i;talkShow()}));
+$('#talkReveal').onclick=()=>$('#talkAns').classList.add('show');
+talkShow();
+
+/* 8 definitions */
+let defOk=0;
+$$('.def').forEach(d=>{d.querySelectorAll('button').forEach(b=>b.onclick=()=>{if(d.classList.contains('ok'))return;const fb=d.querySelector('.fb');
+ if(b.dataset.c===d.dataset.answer){d.classList.add('ok');d.querySelector('.blank').textContent=b.textContent;fb.style.color='var(--safe)';fb.textContent='✓ Riktig!';d.querySelectorAll('button').forEach(x=>x.disabled=true);if(++defOk===2)$('#defAha').classList.add('show')}
+ else{d.classList.remove('shake');void d.offsetWidth;d.classList.add('shake');fb.style.color='var(--coral)';fb.textContent='Ikke helt – les teksten en gang til.'}})});
+
+/* 9 flips */
+const DX=[['Angst',['angst','panikk','fobi','ocd','tvang','sosial'],'Sterk frykt eller uro som er større enn situasjonen tilsier, og som begrenser hverdagen.'],
+ ['Depresjon',['depresjon','depr','nedstemt'],'Langvarig nedstemthet, lite glede og energi – mer enn en dårlig dag eller uke.'],
+ ['ROP-lidelser',['rop','rus','avhengig'],'Rus og psykisk lidelse på samme tid. Det ene kan gjøre det andre verre.'],
+ ['ADHD',['adhd','add'],'Vansker med konsentrasjon og oppmerksomhet, ofte med uro og impulsivitet. Starter i barndommen.'],
+ ['Schizofreni',['schizo','psykose','stemmer'],'Alvorlig lidelse der opplevelsen av virkeligheten endres, for eksempel ved å høre stemmer.'],
+ ['Bipolar lidelse',['bipolar','mani','manisk'],'Store svingninger mellom perioder med depresjon og perioder med oppstemthet (mani).'],
+ ['Spiseforstyrrelser',['spise','anoreksi','bulimi','overspising'],'Tanker om mat, kropp og vekt tar så mye plass at det går ut over helsen og livet.']];
+const fl=$('#flips');let flipped=new Set();
+DX.forEach((d,i)=>{const b=document.createElement('button');b.className='flip';b.innerHTML='<div class="in"><div class="face front"><b>'+d[0]+'</b><small>Trykk for å snu</small><span class="ours" hidden>✓ Var på klassens liste</span></div><div class="face back">'+d[2]+'</div></div>';
+ b.onclick=()=>{b.classList.toggle('on');flipped.add(i);if(flipped.size===DX.length)$('#flipHint').textContent='Alle kort er snudd! Hvilke av disse hadde dere på listen?'};fl.appendChild(b)});
+function markOurs(){const low=listed.map(s=>s.toLowerCase());$$('.flip').forEach((b,i)=>{const hit=low.some(s=>DX[i][1].some(k=>s.includes(k)));b.querySelector('.ours').hidden=!hit})}
+
+/* 10 poem */
+const poem=$('#poem');const lines=POEM.map(t=>{const l=document.createElement('span');l.className='line';l.textContent=t;poem.appendChild(l);return l});
+let rev=false;
+$('#poemBtn').onclick=()=>{
+ const first=lines.map(l=>l.getBoundingClientRect().top);
+ rev=!rev;poem.classList.toggle('rev',rev);(rev?[...lines].reverse():lines).forEach(l=>poem.appendChild(l));
+ lines.forEach((l,i)=>{const dy=first[i]-l.getBoundingClientRect().top;l.style.transition='none';l.style.transform='translateY('+dy+'px)';l.offsetHeight;l.style.transition='';l.style.transform=''});
+ $('#poemBtn').textContent=rev?'⇅ Snu tilbake':'⇅ Snu diktet';
+ $('#poemHint').textContent=rev?'Samme ord – motsatt budskap. Hva sier dette om hvordan vi tenker om oss selv?':'Hva skjer med budskapet når du leser baklengs?';
+};
+
+go(0);
+})();
+</script>
+</body>
+</html>
