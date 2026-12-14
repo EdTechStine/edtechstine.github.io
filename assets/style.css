@@ -306,3 +306,32 @@
   .contact-links a{display:flex;align-items:center;gap:12px;}
   .contact-links a svg{flex:0 0 auto;opacity:.95;}
   .contact-links a .ext{margin-left:auto;opacity:.8;}
+
+  /* ---- bestilling og oppdrag (kurs) ---- */
+  .booking{background:var(--white);border:1px solid var(--line);border-radius:28px;padding:44px;margin:0 0 56px;}
+  .booking-head{max-width:640px;margin-bottom:28px;}
+  .booking-head h2{margin-bottom:10px;}
+  .booking-head p{color:var(--ink-soft);}
+  .booking-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;margin-bottom:28px;}
+  .bk{background:var(--blush);border-radius:18px;padding:22px;}
+  .bk-ico{font-size:1.5rem;display:block;margin-bottom:10px;}
+  .bk h4{font-size:1rem;margin-bottom:6px;}
+  .bk p{font-size:0.9rem;color:var(--ink-soft);}
+  .bk-steps{list-style:none;counter-reset:bk;display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-bottom:28px;}
+  .bk-steps li{counter-increment:bk;position:relative;padding-left:46px;font-size:0.93rem;color:var(--ink-soft);}
+  .bk-steps li strong{color:var(--ink);display:block;}
+  .bk-steps li::before{content:counter(bk);position:absolute;left:0;top:0;width:32px;height:32px;border-radius:50%;background:var(--hotpink);color:#fff;font-weight:700;display:grid;place-items:center;font-size:0.9rem;}
+  .clients h2{margin-bottom:24px;}
+  .gigs{list-style:none;max-width:720px;margin:0 auto 36px;text-align:left;display:flex;flex-direction:column;gap:12px;}
+  .gigs li{display:flex;gap:18px;align-items:center;background:var(--white);border:1px solid var(--line);border-radius:18px;padding:16px 20px;}
+  .gig-when{flex:0 0 96px;font-size:0.78rem;font-weight:700;letter-spacing:0.05em;text-transform:uppercase;color:var(--magenta);background:var(--blush);border-radius:100px;padding:6px 10px;text-align:center;}
+  .gigs strong{display:block;}
+  .gigs li span:not(.gig-when){font-size:0.9rem;color:var(--ink-soft);}
+  .gigs a{color:var(--magenta);}
+  @media (max-width:980px){.booking-grid{grid-template-columns:repeat(2,1fr);}}
+  @media (max-width:700px){
+    .booking{padding:26px 20px;border-radius:22px;}
+    .booking-grid,.bk-steps{grid-template-columns:1fr;}
+    .gigs li{flex-direction:column;align-items:flex-start;gap:8px;}
+    .gig-when{flex:none;}
+  }
