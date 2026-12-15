@@ -17,8 +17,7 @@
 <meta property="og:image:alt" content="EdTechStine – Der mennesket møter KI i klasserommet">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="/assets/logo-ikon.png">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;1,9..144,500&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/fonts/fonter.css">
 <link rel="stylesheet" href="/assets/style.css?v=5">
 </head>
 <body>
@@ -85,7 +84,23 @@
         <span class="demo-tag">Podcast</span>
         <h3>«Generativ KI i yrkesfag og HO»</h3>
         <p>I denne episoden snakker vi om hvordan KI kan brukes i yrkesfagene og på Helse og oppvekst, med prateroboter og VuKI-rammeverket som eksempler.</p>
-        <iframe src="https://open.spotify.com/embed/episode/6iId2uNDBYIRIMnZPlWPUO?utm_source=generator" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" loading="lazy" title="Skolelys: Generativ KI i yrkesfag og HO"></iframe>
+        <!-- Spotify lastes først når den besøkende klikker (personvern: ingen data til Spotify før det) -->
+        <div class="spotify-klikk" id="spotify-klikk">
+          <p style="margin:0 0 12px;font-size:.92rem;color:var(--ink-soft)">Episoden spilles av med Spotify. Når du trykker på knappen, kobler nettleseren din seg til Spotify, som da får IP-adressen din og kan sette informasjonskapsler.</p>
+          <div class="btn-row">
+            <button type="button" class="btn btn-primary" id="spotify-last" style="border:0;cursor:pointer;font:inherit;font-weight:600">🎧 Last inn og spill av</button>
+            <a class="btn btn-ghost" href="https://open.spotify.com/episode/6iId2uNDBYIRIMnZPlWPUO" target="_blank" rel="noopener">Åpne i Spotify</a>
+          </div>
+        </div>
+        <script>
+          document.getElementById('spotify-last').addEventListener('click', function () {
+            var f = document.createElement('iframe');
+            f.src = 'https://open.spotify.com/embed/episode/6iId2uNDBYIRIMnZPlWPUO?autoplay=1';
+            f.title = 'Skolelys: Generativ KI i yrkesfag og HO';
+            f.allow = 'autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture';
+            document.getElementById('spotify-klikk').replaceWith(f);
+          });
+        </script>
       </div>
     </div>
   </div>
