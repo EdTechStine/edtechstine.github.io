@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="nb">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Om meg – EdTechStine</title>
+<meta name="description" content="Stine Mari Sægrov – lærer, mastergradsstudent og digital pedagog.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="EdTechStine">
+<meta property="og:locale" content="nb_NO">
+<meta property="og:url" content="https://edtechstine.no/om/">
+<meta property="og:title" content="Om meg – EdTechStine">
+<meta property="og:description" content="Stine Mari Sægrov – lærer, mastergradsstudent og digital pedagog.">
+<meta property="og:image" content="https://edtechstine.no/assets/deling.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="EdTechStine – Der mennesket møter KI i klasserommet">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/assets/logo-ikon.png">
+<link rel="stylesheet" href="/assets/fonts/fonter.css">
+<link rel="stylesheet" href="/assets/style.css?v=5">
+</head>
+<body>
+
+<header>
+  <nav class="wrap">
+    <a class="brand" href="/"><img src="/assets/logo-ikon.png" alt="EdTechStine logo"> EdTechStine</a>
+    <ul>
+      <li><a href="/kurs/">Kurs og foredrag</a></li>
+      <li><a href="/spill/">Spill og prateroboter</a></li>
+      <li><a href="/ressurser/">Ressurser</a></li>
+      <li><a href="/om/" class="active">Om meg</a></li>
+      <li><a href="#kontakt">Kontakt</a></li>
+    </ul>
+  </nav>
+</header>
+
+<section class="page-hero with-photo">
+  <div class="wrap">
+   <div class="hero-text">
+    <div class="crumb"><a href="/">Forside</a> / Om meg</div>
+    <h1>Hei, jeg er <em>Stine</em></h1>
+    <p>Lærer i videregående skole, mastergradsstudent i digitalt læringsdesign og digital pedagog med KI i klasserommet som hjertesak.</p>
+   </div>
+   <img class="portrett" src="/assets/stine.jpg" alt="Portrett av Stine Mari Sægrov">
+  </div>
+</section>
+
+<section id="om-meg" style="padding-top:56px">
+  <div class="wrap">
+    <div class="about-grid">
+      <div>
+        <p>Jeg er nysgjerrig av natur og liker å variere undervisningen med digitale løsninger – men jeg er samtidig kritisk til hvordan og hvorfor vi tar dem i bruk. For meg handler god KI-bruk i skolen om to ting samtidig: å utnytte mulighetene for tilpasning og differensiering, og å bygge elevenes digitale dømmekraft underveis.</p>
+        <p>Gjennom masteren i digitalt læringsdesign har jeg fått fordype meg i hvordan læringsteknologi faktisk kan gjøre en forskjell i klasserommet – ikke som et mål i seg selv, men som et verktøy for bedre og mer tilpasset læring.</p>
+        <p>Jeg utvikler selv prateroboter og digitale læringsspill, og deler gjerne av det jeg lærer – på foredrag, i workshops, eller i direkte samarbeid med andre lærere og skoler.</p>
+      </div>
+      <div class="pillars">
+        <div class="pillar">
+          <h3>Tilpasning &amp; differensiering</h3>
+          <p>KI som verktøy for å møte elever der de er – på riktig nivå, i riktig tempo.</p>
+        </div>
+        <div class="pillar">
+          <h3>Digital dømmekraft</h3>
+          <p>Kritisk og bevisst bruk er en forutsetning, ikke et tillegg, når KI tas i bruk i skolen.</p>
+        </div>
+        <div class="pillar">
+          <h3>Praksisnært</h3>
+          <p>Alt jeg viser fram er testet i egen undervisning i videregående skole.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="podcast" class="alt" style="padding-top:64px">
+  <div class="wrap">
+    <span class="kicker">Hør meg snakke</span>
+    <h2>Gjest i podcasten Skolelys</h2>
+    <div class="podcast">
+      <figure>
+        <img src="/skolelys.jpg" alt="Stine i podcaststudioet til Skolelys sammen med to andre ved et bord med mikrofoner" loading="lazy">
+      </figure>
+      <div>
+        <span class="demo-tag">Podcast</span>
+        <h3>«Generativ KI i yrkesfag og HO»</h3>
+        <p>I denne episoden snakker vi om hvordan KI kan brukes i yrkesfagene og på Helse og oppvekst, med prateroboter og VuKI-rammeverket som eksempler.</p>
+        <!-- Spotify lastes først når den besøkende klikker (personvern: ingen data til Spotify før det) -->
+        <div class="spotify-klikk" id="spotify-klikk">
+          <p style="margin:0 0 12px;font-size:.92rem;color:var(--ink-soft)">Episoden spilles av med Spotify. Når du trykker på knappen, kobler nettleseren din seg til Spotify, som da får IP-adressen din og kan sette informasjonskapsler.</p>
+          <div class="btn-row">
+            <button type="button" class="btn btn-primary" id="spotify-last" style="border:0;cursor:pointer;font:inherit;font-weight:600">🎧 Last inn og spill av</button>
+            <a class="btn btn-ghost" href="https://open.spotify.com/episode/6iId2uNDBYIRIMnZPlWPUO" target="_blank" rel="noopener">Åpne i Spotify</a>
+          </div>
+        </div>
+        <script>
+          document.getElementById('spotify-last').addEventListener('click', function () {
+            var f = document.createElement('iframe');
+            f.src = 'https://open.spotify.com/embed/episode/6iId2uNDBYIRIMnZPlWPUO?autoplay=1';
+            f.title = 'Skolelys: Generativ KI i yrkesfag og HO';
+            f.allow = 'autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture';
+            document.getElementById('spotify-klikk').replaceWith(f);
+          });
+        </script>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<section id="kontakt">
+  <div class="wrap">
+    <div class="contact-box">
+      <div>
+        <h2>La oss samarbeide</h2>
+        <p>Ta kontakt om du ønsker et foredrag eller en workshop om KI i klasserommet, eller trenger hjelp til å utvikle egne interaktive læringsspill eller prateroboter.</p>
+      </div>
+      <div class="contact-links">
+        <a href="mailto:stine@edtechstine.no"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg><span>stine@edtechstine.no</span></a>
+        <a href="https://www.linkedin.com/in/stine-mari-s%C3%A6grov-1a8908323/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="9" cy="11" r="2.5"/><path d="M5.5 17c.8-2 2-3 3.5-3s2.7 1 3.5 3M14.5 10h4M14.5 14h3"/></svg><span>Følg meg på LinkedIn</span><span class="ext">↗</span></a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">© 2026 EdTechStine — Digital pedagog: KI i klasserommet</div>
+</footer>
+
+</body>
+</html>

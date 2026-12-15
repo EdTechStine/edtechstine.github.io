@@ -1,0 +1,36 @@
+ENDRINGER TIL EDTECHSTINE.NO – lokale fonter + Spotify ved klikk
+================================================================
+Mappestrukturen her er den samme som i repoet EdTechStine/edtechstine.github.io.
+Filene erstatter dagens filer med samme navn, og mappen assets/fonts/ er ny.
+
+ENKLEST (GitHub på nett):
+1. Gå til github.com/EdTechStine/edtechstine.github.io
+2. Trykk «Add file» → «Upload files».
+3. Pakk ut denne zip-filen og dra INNHOLDET (mappene assets, kurs, om, ressurser,
+   spill og alle .html-filene – IKKE selve mappen «edtechstine-nettsted-endringer»
+   og ikke denne LES-MEG-filen) inn i opplastingsfeltet.
+   GitHub beholder mappestrukturen når du drar inn mapper.
+4. Skriv en commit-melding, f.eks. «Lokale fonter i stedet for Google Fonts + Spotify ved klikk»,
+   og trykk «Commit changes».
+5. Vent 1–2 minutter til GitHub Pages har publisert.
+
+SJEKK ETTERPÅ:
+- Åpne edtechstine.no i Chrome, F12 → Network, last på nytt med Ctrl+Shift+R
+  (Cmd+Shift+R på Mac), og skriv «google» i filteret: ingen treff.
+- Gjør det samme på et par av spillene, f.eks. /sorter-spillet.html og /faktasjekk.html.
+- På /om/: trykk «Last inn og spill av» og sjekk at Spotify-episoden spilles.
+
+HVA ER ENDRET (12 sider + ny fontmappe):
+- assets/fonts/ (NY): alle fontene som brukes på nettstedet og i spillene, med
+  lisensfiler (SIL Open Font License 1.1) og fonter.css.
+- Google Fonts-lenkene er byttet ut med <link rel="stylesheet" href="/assets/fonts/fonter.css">
+  i: index.html, kurs/, om/, ressurser/, spill/, spillmakeren.html, graasonegalleriet.html,
+  faktasjekk.html, forstehjelp.html, samtalesimulator.html, scenario-trener.html,
+  sorter-spillet.html.
+- om/index.html: Spotify-avspilleren lastes først når den besøkende klikker.
+
+MERK
+- Spillene henter fontene fra /assets/fonts/ på nettstedet. Lastes et spill ned og åpnes
+  lokalt, brukes systemfonter i stedet. Spillet virker likevel.
+- Repoet inneholder både «psykisk-helse.html» og «psykisk-helse (1).html», som ser ut
+  til å være en duplikat. Den med (1) kan trolig slettes.

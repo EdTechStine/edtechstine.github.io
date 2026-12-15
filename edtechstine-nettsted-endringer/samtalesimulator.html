@@ -1,0 +1,420 @@
+<!DOCTYPE html>
+<html lang="nb">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Samtalesimulatoren – relasjonskompetanse og kommunikasjon</title>
+<meta name="description" content="Læringsspill for Vg1 Helse og oppvekst: velg hva du sier i fire samtaler fra praksis, og se hvordan relasjonen utvikler seg.">
+<link rel="icon" href="/assets/logo-ikon.png">
+<link rel="stylesheet" href="/assets/fonts/fonter.css">
+<style>
+  :root{
+    --bg:#FDF3F7; --surface:#FFFFFF; --ink:#2B1826; --soft:#6A5263;
+    --pink:#FF1D8E; --magenta:#B8116E; --blush:#FDEDF3; --line:#F1D3E3;
+    --good:#2F9E62; --good-bg:#E3F5EA; --mid:#C9861A; --mid-bg:#FCF0DA; --bad:#C2304A; --bad-bg:#FCE3E7;
+    --shadow:0 14px 34px -18px rgba(120,20,80,.35);
+  }
+  *{box-sizing:border-box;}
+  body{margin:0;font-family:'Inter',sans-serif;color:var(--ink);min-height:100vh;
+    background:radial-gradient(circle at 0% 0%,#FFE1EF 0%,transparent 40%),radial-gradient(circle at 100% 100%,#F6E6FF 0%,transparent 45%),var(--bg);
+    display:flex;justify-content:center;padding:24px 16px 50px;}
+  .app{width:100%;max-width:760px;}
+  h1,h2,h3{font-family:'Fraunces',serif;font-weight:600;line-height:1.15;margin:0 0 10px;}
+  .eyebrow{display:block;font-size:12px;font-weight:700;letter-spacing:.09em;text-transform:uppercase;color:var(--magenta);margin-bottom:8px;}
+  .card{background:var(--surface);border:1px solid var(--line);border-radius:24px;padding:30px;box-shadow:var(--shadow);}
+  .btn{font:inherit;font-weight:700;font-size:16px;border:none;border-radius:100px;padding:13px 26px;cursor:pointer;background:var(--pink);color:#fff;transition:transform .15s;touch-action:manipulation;}
+  .btn:hover{transform:translateY(-2px);}
+  .btn.ghost{background:transparent;color:var(--magenta);border:2px solid var(--line);}
+  .row-end{display:flex;justify-content:flex-end;gap:10px;flex-wrap:wrap;margin-top:22px;}
+  .muted{color:var(--soft);}
+
+  /* start */
+  .hero{text-align:center;padding:42px 24px;}
+  .hero-faces{font-size:48px;display:flex;justify-content:center;align-items:center;gap:10px;margin-bottom:16px;}
+  .hero-faces .bubble{font-size:15px;font-weight:600;background:var(--blush);color:var(--magenta);padding:8px 14px;border-radius:18px 18px 18px 4px;}
+  .hero h1{font-size:clamp(30px,6vw,46px);}
+  .hero p{max-width:520px;margin:0 auto 24px;color:var(--soft);line-height:1.55;}
+  .pick-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:22px;}
+  .pick{display:flex;gap:14px;align-items:center;text-align:left;padding:16px;border:2px solid var(--line);border-radius:18px;background:#fff;cursor:pointer;font:inherit;color:var(--ink);transition:all .15s;touch-action:manipulation;}
+  .pick:hover{border-color:var(--pink);}
+  .pick .av{font-size:36px;flex:none;}
+  .pick strong{display:block;font-size:15.5px;}
+  .pick span{font-size:13px;color:var(--soft);}
+  .pick.done{border-color:var(--good);background:var(--good-bg);}
+  .pick .stars{color:var(--magenta);font-size:13px;font-weight:700;margin-top:3px;display:block;}
+
+  /* samtale */
+  .topbar{display:flex;justify-content:space-between;align-items:center;margin-bottom:14px;gap:12px;}
+  .meter-wrap{flex:1;max-width:260px;}
+  .meter-lbl{font-size:12px;font-weight:700;color:var(--soft);display:flex;justify-content:space-between;margin-bottom:5px;}
+  .meter{height:10px;background:var(--line);border-radius:10px;overflow:hidden;}
+  .meter-fill{height:100%;background:linear-gradient(90deg,#FF7AB8,var(--pink));border-radius:10px;transition:width .6s cubic-bezier(.3,1.4,.5,1);}
+  .person{display:flex;gap:14px;align-items:center;margin-bottom:16px;}
+  .person .face{width:68px;height:68px;border-radius:50%;background:var(--blush);display:grid;place-items:center;font-size:38px;flex:none;position:relative;}
+  .person .mood{position:absolute;right:-4px;bottom:-4px;font-size:22px;background:#fff;border-radius:50%;width:30px;height:30px;display:grid;place-items:center;box-shadow:0 2px 6px rgba(0,0,0,.12);}
+  .person h2{font-size:22px;margin:0;}
+  .person .sub{font-size:13.5px;color:var(--soft);}
+  .situation{background:var(--blush);border-radius:16px;padding:14px 18px;font-size:15px;line-height:1.55;margin-bottom:16px;}
+  .chat{display:flex;flex-direction:column;gap:10px;margin-bottom:18px;}
+  .msg{max-width:85%;padding:12px 16px;border-radius:18px;font-size:15px;line-height:1.5;}
+  .msg.new{animation:pop .35s ease both;}
+  .msg.new.them{animation-delay:.25s;}
+  .msg.them{align-self:flex-start;background:#F4EEF2;border-bottom-left-radius:4px;}
+  .msg.me{align-self:flex-end;background:var(--pink);color:#fff;border-bottom-right-radius:4px;}
+  .msg.action{align-self:center;background:transparent;color:var(--soft);font-style:italic;font-size:13.5px;padding:2px 8px;}
+  @keyframes pop{from{opacity:0;transform:translateY(6px);}to{opacity:1;transform:none;}}
+  .q{font-weight:700;font-size:14px;color:var(--magenta);margin:4px 0 10px;}
+  .choices{display:flex;flex-direction:column;gap:10px;}
+  .choice{font:inherit;text-align:left;padding:14px 16px;border:2px solid var(--line);border-radius:16px;background:#fff;cursor:pointer;font-size:15px;line-height:1.45;color:var(--ink);transition:border-color .15s;touch-action:manipulation;}
+  .choice:hover{border-color:var(--pink);}
+  .choice .kind{display:block;font-size:11.5px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--soft);margin-bottom:3px;}
+  .fb{border-radius:16px;padding:14px 18px;font-size:14.5px;line-height:1.55;animation:pop .3s ease;}
+  .fb.good{background:var(--good-bg);} .fb.mid{background:var(--mid-bg);} .fb.bad{background:var(--bad-bg);}
+  .fb .verdict{font-weight:800;display:block;margin-bottom:4px;}
+  .fb.good .verdict{color:var(--good);} .fb.mid .verdict{color:var(--mid);} .fb.bad .verdict{color:var(--bad);}
+  .fb .knagg{display:inline-block;margin-top:8px;font-size:12px;font-weight:700;background:#fff;border-radius:100px;padding:4px 11px;color:var(--magenta);}
+
+  /* oppsummering */
+  .sum-stars{font-size:34px;text-align:center;margin:6px 0 4px;letter-spacing:4px;}
+  .reflect{background:#F6EEFB;border-radius:16px;padding:16px 18px;margin-top:16px;font-size:15px;line-height:1.5;}
+  .reflect strong{display:block;color:#6B2C91;margin-bottom:4px;font-size:13px;letter-spacing:.06em;text-transform:uppercase;}
+  .recap{list-style:none;padding:0;margin:14px 0 0;display:flex;flex-direction:column;gap:8px;}
+  .recap li{display:flex;gap:10px;align-items:flex-start;font-size:14px;line-height:1.45;padding:10px 14px;border-radius:12px;background:var(--bg);}
+  .dot{width:12px;height:12px;border-radius:50%;flex:none;margin-top:4px;}
+  .dot.good{background:var(--good);} .dot.mid{background:var(--mid);} .dot.bad{background:var(--bad);}
+  .terms{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:16px;}
+  .term{background:var(--bg);border-left:4px solid var(--pink);border-radius:12px;padding:12px 14px;font-size:13.5px;line-height:1.45;}
+  .term b{display:block;font-size:14.5px;margin-bottom:2px;}
+  .credit{text-align:center;font-size:13px;color:var(--soft);margin-top:22px;}
+  .credit a{color:var(--magenta);}
+  @media (max-width:560px){
+    .card{padding:20px;border-radius:20px;}
+    .pick-grid,.terms{grid-template-columns:1fr;}
+    .topbar{flex-direction:column;align-items:stretch;}
+    .meter-wrap{max-width:none;}
+    .msg{max-width:92%;}
+  }
+</style>
+</head>
+<body>
+<div class="app"><div id="app"></div><p class="credit">Utviklet av Stine Mari Sægrov · <a href="/">edtechstine.no</a></p></div>
+<script>
+/* kind: god | middels | dårlig  →  tillit: +22 | +6 | -16 */
+const SCENARIOS = [
+ {
+  id:"emil", av:"🧒", name:"Emil, 4 år", place:"Barnehagen",
+  intro:"Du er i praksis i barnehagen. Mamma har akkurat levert Emil og gått. Han står ved vinduet i garderoben og gråter.",
+  opening:"Jeg vil ha mamma!",
+  steps:[
+   {q:"Hva gjør og sier du?", choices:[
+     {kind:"god", say:"«Du savner mamma nå. Det er lov å være lei seg.»", act:"Setter deg på huk ved siden av ham.",
+      reply:"(snufser og ser på deg) Hun kommer ikke før etter middag…",
+      fb:"Du kom ned i øyehøyde og satte ord på følelsen. Da kjenner Emil seg sett, og det blir lettere å roe seg.", term:"Anerkjennelse"},
+     {kind:"dårlig", say:"«Slutt å gråte nå, du er jo en stor gutt!»",
+      reply:"(gråter høyere og snur seg bort)",
+      fb:"Når følelsen blir avvist, lærer barnet at det ikke er trygt å vise den. Det skaper avstand mellom dere.", term:"Anerkjennelse"},
+     {kind:"middels", say:"«Se, der er Tobias! Skal du ikke gå og leke med ham?»",
+      reply:"(rister på hodet og blir stående ved vinduet)",
+      fb:"Avledning kan hjelpe, men først trenger Emil å bli sett. Møt følelsen før du foreslår noe annet.", term:"Anerkjennelse"}
+   ]},
+   {q:"Emil spør: «Hvorfor måtte mamma gå?» Hva svarer du?", choices:[
+     {kind:"god", say:"«Mamma er på jobb, og hun henter deg etter fruktmåltidet. Skal vi vinke til henne fra vinduet?»",
+      reply:"(nikker og tørker tårene) Kan vi vinke selv om hun har gått?",
+      fb:"Konkrete holdepunkter i dagen gjør det tryggere å vente. Emil vet nå når mamma kommer.", term:"Forutsigbarhet"},
+     {kind:"dårlig", say:"«Det må du spørre mamma om når hun kommer.»",
+      reply:"(ser ned i gulvet) …",
+      fb:"Emil får ikke svar og blir alene med uroen. Han trenger at en voksen tar spørsmålet på alvor.", term:"Forutsigbarhet"},
+     {kind:"middels", say:"«Alle voksne må på jobb, vet du.»",
+      reply:"Men kommer hun tilbake?",
+      fb:"Svaret er sant, men det treffer ikke det Emil egentlig lurer på: Kommer mamma tilbake, og når?", term:"Forutsigbarhet"}
+   ]},
+   {q:"Emil har sluttet å gråte, men holder deg i hånda. Hva gjør du nå?", choices:[
+     {kind:"god", say:"«Vil du hjelpe meg å finne fram perler? Du kan sitte ved siden av meg.»",
+      reply:"(smiler forsiktig) Jeg vil lage en rød!",
+      fb:"Du tilbyr både nærhet og en aktivitet, og Emil får velge selv. Du er en trygg base han kan utforske fra.", term:"Trygg base"},
+     {kind:"dårlig", say:"«Bra! Nå må jeg hjelpe de andre.»", act:"Slipper hånda og går.",
+      reply:"(blir stående alene, leppa begynner å skjelve)",
+      fb:"Emil hadde akkurat funnet trygghet hos deg. Når du går brått, kan uroen komme tilbake.", term:"Trygg base"},
+     {kind:"middels", say:"«Nå er du ferdig med å være lei deg, så nå kan du gå og leke.»",
+      reply:"(går sakte bort, men ser seg tilbake flere ganger)",
+      fb:"Det er du som bestemmer at følelsen er over. Det er bedre å følge Emil litt på vei inn i leken.", term:"Trygg base"}
+   ]}
+  ],
+  reflect:"Hvordan kan kroppsspråket ditt hjelpe et barn som er lei seg? Nevn to ting du kan gjøre uten å si noe."
+ },
+ {
+  id:"ingrid", av:"👵", name:"Ingrid, 86 år", place:"Sykehjemmet",
+  intro:"Du er i praksis på sykehjemmet. Det er middag, og Ingrid skyver tallerkenen fra seg.",
+  opening:"Jeg er ikke sulten. Dere bestemmer jo alt her uansett.",
+  steps:[
+   {q:"Hva gjør og sier du?", choices:[
+     {kind:"god", say:"«Det høres ut som du er lei av at andre bestemmer. Vil du fortelle meg mer?»", act:"Setter deg ned ved siden av henne.",
+      reply:"(ser overrasket på deg) Ja… det er jo sånn det er.",
+      fb:"Du gjentok det hun sa med egne ord, og inviterte henne til å fortelle mer. Det viser at du lytter og tar henne på alvor.", term:"Aktiv lytting"},
+     {kind:"dårlig", say:"«Du må spise, ellers blir du svak.»",
+      reply:"(snur seg bort) Der ser du. Igjen.",
+      fb:"Når vi presser, bekrefter vi følelsen av å miste kontroll over eget liv.", term:"Aktiv lytting"},
+     {kind:"middels", say:"«Skal jeg hente noe annet til deg?»",
+      reply:"(trekker på skuldrene) Det spiller vel ingen rolle.",
+      fb:"Fint at du gir henne et valg, men du hoppet over det hun egentlig sa: at hun føler at andre bestemmer alt.", term:"Aktiv lytting"}
+   ]},
+   {q:"Ingrid sier: «Hjemme lagde jeg maten selv. Her får jeg ikke engang velge når jeg skal spise.» Hva sier du?", choices:[
+     {kind:"god", say:"«Hva likte du best å lage hjemme?»",
+      reply:"(smiler litt) Fiskekaker. Med hjemmelaget løksaus.",
+      fb:"Et åpent spørsmål lar Ingrid fortelle om seg selv. Du blir kjent med personen, ikke bare beboeren.", term:"Åpne spørsmål"},
+     {kind:"dårlig", say:"«Ja, men sånn er det når man bor på institusjon.»",
+      reply:"(blir stille og legger fra seg gaffelen)",
+      fb:"Svaret lukker samtalen og sier at følelsene hennes ikke betyr noe.", term:"Åpne spørsmål"},
+     {kind:"middels", say:"«Jeg skjønner. Det er nok vanskelig.»",
+      reply:"Ja.",
+      fb:"Du viser forståelse, men et lukket svar gir lite å bygge videre på. Prøv et spørsmål som åpner opp.", term:"Åpne spørsmål"}
+   ]},
+   {q:"Ingrid forteller om fiskekakene sine. Hva gjør du?", choices:[
+     {kind:"god", say:"«Det høres godt ut! Skal vi spørre kjøkkenet om fiskekaker en dag? Og vil du heller spise litt senere i dag?»",
+      reply:"Ja, det kunne jeg tenke meg. Kanskje om en halvtime.",
+      fb:"Ingrid får være med og bestemme over sin egen hverdag. Husk å gi beskjed til personalet om ønskene hennes.", term:"Brukermedvirkning"},
+     {kind:"dårlig", say:"«Det får vi ikke her, dessverre. Spis litt nå da.»",
+      reply:"(skyver tallerkenen enda lenger unna)",
+      fb:"Du avviser ønsket før du har sjekket det, og presset kommer tilbake.", term:"Brukermedvirkning"},
+     {kind:"middels", say:"«Så hyggelig. Prøv å spise litt nå, så snakker vi mer etterpå.»",
+      reply:"(tar en liten bit) Hm.",
+      fb:"Vennlig sagt, men det er fortsatt middagen som er viktigst, ikke ønsket hennes.", term:"Brukermedvirkning"}
+   ]}
+  ],
+  reflect:"Hvorfor er det viktig at Ingrid får bestemme over sin egen hverdag? Hva kan det ha å si for helsa hennes?"
+ },
+ {
+  id:"sara", av:"👧", name:"Sara, 15 år", place:"Fritidsklubben",
+  intro:"Du er i praksis på en fritidsklubb. Sara sitter alene i sofaen med mobilen. Du spør hvordan det går.",
+  opening:"Det går fint. (ser ikke opp)",
+  steps:[
+   {q:"Hva gjør og sier du?", choices:[
+     {kind:"god", say:"«Ok. Jeg sitter her litt. Si fra hvis du vil prate.»", act:"Setter deg rolig et lite stykke unna.",
+      reply:"(nikker, men legger fra seg mobilen etter en stund)",
+      fb:"Du er tilgjengelig uten å presse. Ungdom trenger ofte litt tid, og avstanden gjør det lettere å åpne seg.", term:"Tilgjengelighet"},
+     {kind:"middels", say:"«Det ser ikke sånn ut. Hva er galt?»",
+      reply:"Ingenting, sa jeg jo.",
+      fb:"Du har sett signalene, men et direkte spørsmål kan få ungdom til å trekke seg unna.", term:"Tilgjengelighet"},
+     {kind:"dårlig", say:"«Så bra! Skal du ikke bli med og spille bordtennis?»", act:"Går videre.",
+      reply:"(fortsetter å se ned i mobilen)",
+      fb:"Du tok svaret bokstavelig og overså kroppsspråket hennes. Det som blir sagt og det som blir vist, stemte ikke overens.", term:"Tilgjengelighet"}
+   ]},
+   {q:"Etter en stund sier Sara lavt: «De andre i gjengen har laget en ny gruppechat. Uten meg.» Hva sier du?", choices:[
+     {kind:"god", say:"«Uff, det høres sårt ut å bli holdt utenfor.»",
+      reply:"Ja… jeg skjønner ikke hva jeg har gjort.",
+      fb:"Du bekrefter at følelsen hennes er forståelig. Det gjør det trygt å fortsette å fortelle.", term:"Validering"},
+     {kind:"dårlig", say:"«Det er sikkert ikke med vilje. Bare spør om å bli med.»",
+      reply:"(himler med øynene) Glem det.",
+      fb:"Du gjorde det mindre enn det er og ga råd for fort. Sara trenger å bli forstått før hun er klar for løsninger.", term:"Validering"},
+     {kind:"middels", say:"«Hvem er det som har laget den?»",
+      reply:"Spiller vel ingen rolle hvem.",
+      fb:"Du er nysgjerrig, men spørsmålet handler om de andre, ikke om hvordan Sara har det.", term:"Validering"}
+   ]},
+   {q:"Sara sier: «Ikke si det til noen, da.» Hva svarer du?", choices:[
+     {kind:"god", say:"«Jeg skal ikke spre det. Men jeg kan ikke love å holde det helt hemmelig, for jeg snakker med veilederen min. Skal vi finne ut sammen hvem som kan hjelpe deg videre?»",
+      reply:"(tenker seg om) Ok… kanskje kontaktlæreren min.",
+      fb:"Du er ærlig om hva du kan love, og du tar Sara med på hva som skal skje videre. Da beholder du tilliten hennes.", term:"Ærlighet og tillit"},
+     {kind:"middels", say:"«Jeg lover å ikke si det til noen!»",
+      reply:"Takk.",
+      fb:"Det føles trygt akkurat nå, men et løfte om full hemmelighet kan du ikke holde. Da kan tilliten bli brutt senere.", term:"Ærlighet og tillit"},
+     {kind:"dårlig", say:"«Dette må jeg fortelle lederen med en gang.»", act:"Reiser deg og går.",
+      reply:"(ser sint på deg) Jeg visste det. Jeg skulle ikke sagt noe.",
+      fb:"Det er riktig å si fra til en voksen, men når du ikke tar Sara med, føler hun seg sviktet.", term:"Ærlighet og tillit"}
+   ]}
+  ],
+  reflect:"Hva er forskjellen på taushetsplikt og å love å holde på en hemmelighet? Hvorfor bør du ikke love alt?"
+ },
+ {
+  id:"amir", av:"👦", name:"Amir, 7 år", place:"SFO",
+  intro:"Amir begynte på SFO denne uka. Han kom til Norge for to måneder siden og snakker lite norsk. Han står ved siden av noen barn som bygger med lego, og ser på.",
+  opening:"(sier ingenting, men følger nøye med på legoen)",
+  steps:[
+   {q:"Hva gjør og sier du?", choices:[
+     {kind:"god", say:"«Lego? Vil du bygge?»", act:"Går bort, smiler og holder fram en kloss.",
+      reply:"(tar klossen og setter seg ned)",
+      fb:"Enkle ord sammen med kroppsspråk og noe å peke på gjør det lett å forstå. Amir får en vei inn uten å måtte si så mye.", term:"Kroppsspråk og enkelt språk"},
+     {kind:"dårlig", say:"«Amir, du må si ifra hvis du vil være med!»",
+      reply:"(ser forvirret på deg og går et skritt bakover)",
+      fb:"Du krever at Amir bruker språk han ikke har ennå. Han trenger støtte, ikke enda en ting han ikke får til.", term:"Kroppsspråk og enkelt språk"},
+     {kind:"middels", say:"«Dere, nå må dere la Amir være med!»", act:"Sier det til de andre barna.",
+      reply:"(de andre flytter seg litt, men Amir blir stående)",
+      fb:"Det er godt ment, men du spurte ikke Amir selv. Han får ikke noe eget valg.", term:"Kroppsspråk og enkelt språk"}
+   ]},
+   {q:"Amir peker på det han bygger og sier noe på arabisk som du ikke forstår. Hva gjør du?", choices:[
+     {kind:"god", say:"«Ja! En bil?»", act:"Smiler, nikker og peker på bilen.",
+      reply:"(smiler stort) Bil! Bil.",
+      fb:"Du tar imot det han sier, også på hans eget språk, og gir ham det norske ordet. Morsmålet er en del av hvem han er.", term:"Språkstøtte"},
+     {kind:"dårlig", say:"«Her snakker vi norsk, Amir.»",
+      reply:"(slutter å bygge og ser ned)",
+      fb:"Når morsmålet blir avvist, kan barnet føle at en viktig del av seg selv ikke er velkommen.", term:"Språkstøtte"},
+     {kind:"middels", act:"Later som du ikke hørte det, og fortsetter å bygge.", say:"",
+      reply:"(prøver ikke å si noe mer)",
+      fb:"Amir prøvde å si noe til deg. Når det ikke blir tatt imot, blir det mindre sannsynlig at han prøver igjen.", term:"Språkstøtte"}
+   ]},
+   {q:"Tobias spør deg høyt: «Hvorfor snakker han så rart?» Hva svarer du?", choices:[
+     {kind:"god", say:"«Amir snakker arabisk, og nå lærer han norsk. Kanskje han kan lære deg et ord på arabisk?»",
+      reply:"Tobias: Hva heter bil på arabisk? (Amir ler og svarer)",
+      fb:"Du gjør språket til noe spennende i stedet for noe rart. Barna får noe å møtes om.", term:"Mangfold som ressurs"},
+     {kind:"middels", say:"«Det er ikke snilt å si.»",
+      reply:"Tobias: (trekker på skuldrene og bygger videre)",
+      fb:"Du setter en grense, men Tobias får ingen forklaring, og barna får ingen bro til hverandre.", term:"Mangfold som ressurs"},
+     {kind:"dårlig", act:"Ler litt og sier ingenting.", say:"",
+      reply:"(Amir ser fra deg til Tobias og blir stille)",
+      fb:"Når den voksne ler med, får kommentaren lov til å stå, og Amir føler seg utenfor.", term:"Mangfold som ressurs"}
+   ]}
+  ],
+  reflect:"Hvordan kan du gjøre det lettere for barn med et annet morsmål å bli med i leken? Finn tre konkrete tips."
+ }
+];
+
+const DELTA = {"god":22,"middels":6,"dårlig":-16};
+const VERDICT = {"god":"God relasjonsbygging","middels":"På vei","dårlig":"Dette skapte avstand"};
+const CLS = {"god":"good","middels":"mid","dårlig":"bad"};
+const MOOD = t => t>=80?"😊":t>=60?"🙂":t>=40?"😐":t>=20?"😟":"😢";
+
+const TERMS = [
+ ["Anerkjennelse","Å se og bekrefte følelsene til den andre, i stedet for å avvise dem."],
+ ["Aktiv lytting","Å vise at du lytter: blikkontakt, gjenta med egne ord og la den andre snakke ferdig."],
+ ["Åpne spørsmål","Spørsmål som starter med hva, hvordan eller fortell, og som ikke kan besvares med ja eller nei."],
+ ["Brukermedvirkning","Retten til å være med og bestemme over sin egen hverdag."],
+ ["Validering","Å si at følelsen er forståelig, før du kommer med råd eller løsninger."],
+ ["Kroppsspråk","Det du viser uten ord: hvor du står, ansiktsuttrykk, tonefall og avstand."],
+ ["Mangfold som ressurs","Å se språk og kultur som noe som beriker fellesskapet."],
+ ["Ærlighet og tillit","Ikke lov det du ikke kan holde. Tillit bygges når du er tydelig og ærlig."]
+];
+
+let S = {screen:"start", sc:null, step:0, trust:50, picked:null, order:[], log:[], results:{}};
+const app = document.getElementById("app");
+const shuffle = a => {a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;};
+const stars = t => t>=85?3:t>=60?2:t>=35?1:0;
+const starStr = n => "★".repeat(n)+"☆".repeat(3-n);
+
+function render(){
+  if(S.screen==="start") renderStart();
+  else if(S.screen==="menu") renderMenu();
+  else if(S.screen==="talk") renderTalk();
+  else if(S.screen==="sum") renderSum();
+  else if(S.screen==="end") renderEnd();
+  window.scrollTo({top:0});
+}
+
+function renderStart(){
+  app.innerHTML = `<div class="card hero">
+    <div class="hero-faces">🧑‍🎓 <span class="bubble">Hva sier jeg nå?</span> 🧒</div>
+    <span class="eyebrow">Kommunikasjon og samhandling · Vg1 Helse og oppvekst</span>
+    <h1>Samtalesimulatoren</h1>
+    <p>Du er i praksis og møter fire personer som trenger deg. Velg hva du sier og gjør, og se hvordan tilliten mellom dere vokser eller blir mindre. Det finnes ikke alltid ett perfekt svar, men noen valg bygger relasjoner bedre enn andre.</p>
+    <button class="btn" onclick="go('menu')">Start →</button>
+  </div>`;
+}
+
+function renderMenu(){
+  const done = Object.keys(S.results).length;
+  app.innerHTML = `<div class="card">
+    <span class="eyebrow">Velg en samtale · ${done} av ${SCENARIOS.length} fullført</span>
+    <h2>Hvem vil du møte?</h2>
+    <p class="muted" style="margin:0;font-size:14.5px;">Du kan ta samtalene i den rekkefølgen du vil.</p>
+    <div class="pick-grid">
+      ${SCENARIOS.map((s,i)=>{const r=S.results[s.id];return `<button class="pick ${r?'done':''}" onclick="startSc(${i})">
+        <span class="av">${s.av}</span>
+        <span><strong>${s.name}</strong><span>${s.place}</span>${r?`<span class="stars">${starStr(stars(r.trust))} · prøv igjen</span>`:''}</span>
+      </button>`;}).join('')}
+    </div>
+    ${done===SCENARIOS.length?`<div class="row-end"><button class="btn" onclick="go('end')">Se oppsummeringen →</button></div>`:''}
+  </div>`;
+}
+
+function startSc(i){
+  S.sc=i; S.step=0; S.trust=50; S.picked=null; S.log=[];
+  S.order = SCENARIOS[i].steps.map(st=>shuffle(st.choices.map((_,k)=>k)));
+  go('talk');
+}
+
+function bubble(c,nw){
+  let h="";
+  if(c.act) h+=`<div class="msg action ${nw}">${c.act}</div>`;
+  if(c.say) h+=`<div class="msg me ${nw}">${c.say.replace(/^«|»$/g,'')}</div>`;
+  return h;
+}
+
+function renderTalk(){
+  const sc = SCENARIOS[S.sc], st = sc.steps[S.step];
+  const fresh = S.picked!==null;
+  let chat = `<div class="msg them ${S.log.length===0?'new':''}">${sc.opening}</div>`;
+  S.log.forEach((e,i)=>{ const nw = (fresh && i===S.log.length-1)?'new':''; chat += bubble(e.c,nw) + `<div class="msg them ${nw}">${e.c.reply}</div>`; });
+  const answered = S.picked!==null;
+  const pc = answered ? st.choices[S.picked] : null;
+  app.innerHTML = `<div class="card">
+    <div class="topbar">
+      <span class="eyebrow" style="margin:0">${sc.place} · Steg ${S.step+1} av ${sc.steps.length}</span>
+      <div class="meter-wrap"><div class="meter-lbl"><span>Tillit</span><span>${S.trust}%</span></div><div class="meter"><div class="meter-fill" style="width:${S.trust}%"></div></div></div>
+    </div>
+    <div class="person"><div class="face">${sc.av}<span class="mood">${MOOD(S.trust)}</span></div><div><h2>${sc.name}</h2><div class="sub">${sc.place}</div></div></div>
+    ${S.step===0?`<div class="situation">${sc.intro}</div>`:''}
+    <div class="chat">${chat}</div>
+    ${!answered ? `<div class="q">${st.q}</div><div class="choices">
+      ${S.order[S.step].map(k=>{const c=st.choices[k];return `<button class="choice" onclick="pick(${k})">${c.act?`<span class="kind">${c.act}</span>`:''}${c.say||'<em>(sier ingenting)</em>'}</button>`;}).join('')}
+    </div>` : `<div class="fb ${CLS[pc.kind]}"><span class="verdict">${VERDICT[pc.kind]}</span>${pc.fb}<br><span class="knagg">Faglig knagg: ${pc.term}</span></div>
+      <div class="row-end"><button class="btn" onclick="next()">${S.step<sc.steps.length-1?'Fortsett samtalen →':'Avslutt samtalen →'}</button></div>`}
+  </div>`;
+}
+
+function pick(k){
+  const st = SCENARIOS[S.sc].steps[S.step], c = st.choices[k];
+  S.picked=k; S.trust=Math.max(0,Math.min(100,S.trust+DELTA[c.kind]));
+  S.log.push({c, q:st.q});
+  render();
+  requestAnimationFrame(()=>{const f=document.querySelector('.fb'); if(f) f.scrollIntoView({behavior:'smooth',block:'center'});});
+}
+
+function next(){
+  const sc = SCENARIOS[S.sc];
+  if(S.step<sc.steps.length-1){ S.step++; S.picked=null; render(); }
+  else { S.results[sc.id]={trust:S.trust, log:S.log}; go('sum'); }
+}
+
+function renderSum(){
+  const sc = SCENARIOS[S.sc], n = stars(S.trust);
+  const head = n===3?"Dere fikk god kontakt!":n===2?"God kontakt, med litt å øve på":n===1?"Kontakten ble skjør":"Samtalen skapte avstand";
+  app.innerHTML = `<div class="card">
+    <span class="eyebrow">Ute av rollen · ${sc.name}</span>
+    <div class="sum-stars" style="color:var(--pink)">${starStr(n)}</div>
+    <h2 style="text-align:center">${head}</h2>
+    <p class="muted" style="text-align:center;margin:0">Tillit til slutt: <strong>${S.trust}%</strong></p>
+    <ul class="recap">
+      ${S.log.map(e=>`<li><span class="dot ${CLS[e.c.kind]}"></span><span><strong>${e.c.term}:</strong> ${e.c.say?e.c.say:e.c.act} <span class="muted">– ${VERDICT[e.c.kind].toLowerCase()}</span></span></li>`).join('')}
+    </ul>
+    <div class="reflect"><strong>Snakk med sidemannen</strong>${sc.reflect}</div>
+    <div class="row-end">
+      <button class="btn ghost" onclick="startSc(${S.sc})">Prøv samtalen igjen</button>
+      <button class="btn" onclick="go('menu')">Velg neste samtale →</button>
+    </div>
+  </div>`;
+}
+
+function renderEnd(){
+  const ids = SCENARIOS.map(s=>s.id), total = ids.reduce((a,id)=>a+stars(S.results[id].trust),0);
+  const kinds = ids.flatMap(id=>S.results[id].log.map(e=>e.c.kind));
+  const good = kinds.filter(k=>k==="god").length;
+  const emoji = total>=10?"🌟":total>=6?"💗":"🌱";
+  const msg = total>=10?"Du bygger relasjoner med omtanke: du ser følelsene, lytter og tar den andre med på valgene.":
+              total>=6?"Du har mange gode grep. Se på de gule og røde valgene: Hva kunne du sagt i stedet?":
+              "Relasjonsbygging er noe vi øver på hele livet. Prøv samtalene igjen og se hva som skjer når du velger annerledes.";
+  app.innerHTML = `<div class="card">
+    <div style="text-align:center;font-size:52px">${emoji}</div>
+    <h2 style="text-align:center">${total} av ${SCENARIOS.length*3} stjerner</h2>
+    <p class="muted" style="text-align:center;margin:0 0 6px">${good} av ${kinds.length} valg bygde god relasjon</p>
+    <p style="line-height:1.55;text-align:center">${msg}</p>
+    <ul class="recap">${SCENARIOS.map(s=>`<li><span style="font-size:22px">${s.av}</span><span><strong>${s.name}</strong> · ${s.place}<br><span style="color:var(--pink);font-weight:700">${starStr(stars(S.results[s.id].trust))}</span> <span class="muted">tillit ${S.results[s.id].trust}%</span></span></li>`).join('')}</ul>
+    <h3 style="margin-top:22px">Begreper du har øvd på</h3>
+    <div class="terms">${TERMS.map(t=>`<div class="term"><b>${t[0]}</b>${t[1]}</div>`).join('')}</div>
+    <div class="row-end"><button class="btn ghost" onclick="restart()">Spill på nytt</button></div>
+  </div>`;
+}
+
+function go(s){ S.screen=s; render(); }
+function restart(){ S={screen:"start",sc:null,step:0,trust:50,picked:null,order:[],log:[],results:{}}; render(); }
+render();
+</script>
+</body>
+</html>
